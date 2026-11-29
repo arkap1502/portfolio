@@ -115,7 +115,7 @@
 
   /* ------------------------------------------------------- ledger shuffle */
 
-  /* The five project rows on the Work page start as a slightly overlapped
+  /* The six project rows on the Work page start as a slightly overlapped
      deck and fan into the exact ledger as it rises into view. Progress comes
      from scroll position, so scrolling back up reverses the shuffle exactly.
      Only transforms are written — flow height, links and type stay put. */

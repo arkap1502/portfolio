@@ -783,7 +783,7 @@ html.hero-scroll .home-hero__grid {
 
 /* -------------------------------------------------- ledger card shuffle --- */
 
-/* The five Work rows begin as a shallow, slightly turned deck and fan into
+/* The six Work rows begin as a shallow, slightly turned deck and fan into
    the exact ledger as the section rises. Only transforms are written, so
    widths, type, flow height and links never move. JS adds .has-deck, so
    without scripting (or with reduced motion) the ledger stays untouched. */

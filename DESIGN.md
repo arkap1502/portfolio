@@ -20,7 +20,7 @@ Five pages, one stylesheet and one deferred script. Each page has one fixed look
 2. **There is no landing page.** The cream editorial landing page was removed. `index.html` is the Home page and the site entry point; `home.html` does not exist.
 3. **No Certificates button in the nav bar.** The nav holds Work, About, Contact and the Resume button. Certificates is reached only from the certificate portion of the Home page. The Certificates page keeps the standard nav plus a mono `← BACK TO HOME` link above its title.
 4. **Certificates order:** the Thiranex **internship certificate first**, the **Deloitte cyber job simulation second and shown as the main credential after it**, then the remaining credentials.
-5. **Featured project:** **Website Security Copilot**, shown with one internship certificate (Thiranex) on Home.
+5. **Featured project:** **UniBridge**, shown with one internship certificate (Thiranex) on Home. Website Security Copilot moves to the Work ledger.
 6. **The Work page must not list** ALTRON Password Inspector. URL Scanner (Sentinel ML) **is** listed, as ledger row 02.
 7. **The About page carries two skills sections** — the working matrix and the technical skills ledger — in the brutalist style, with the live interaction described in 7.4.
 8. **The Home hero must fill the first screen** (viewport height minus the header) and drives the scroll transition in section 8.
@@ -192,7 +192,7 @@ Every page except Contact ends in the footer; Home's footer repeats the same rou
 ## 5. Content
 
 ### Featured project
-**Website Security Copilot**: clay mono label `FEATURED`, title, one-paragraph description, tech chips, **View project ↗** and **GitHub ↗** buttons.
+**UniBridge**: clay mono label `FEATURED`, title, one-paragraph description, tech chips, **View project ↗** and **GitHub ↗** buttons.
 
 ### Work ledger (below the featured block)
 
@@ -203,8 +203,9 @@ Every page except Contact ends in the footer; Home's footer repeats the same rou
 | 03 | NexVault | Secure vault for notes and credentials. | WEB APP ↗ |
 | 04 | Humanize AI | Turns AI text into natural writing. | LIVE ↗ / GITHUB ↗ |
 | 05 | Assembly | Multi-agent AI workspace that cross-examines models for cited answers. | LIVE ↗ / GITHUB ↗ |
+| 06 | Website Security Copilot | Checks headers, TLS and phishing signals; blocks harmful pages. | LIVE ↗ / GITHUB ↗ |
 
-**Excluded:** ALTRON Password Inspector. Row 05 carries the `CONTRIBUTOR` tag and the disclosure line under the ledger.
+**Excluded:** ALTRON Password Inspector. Row 05 carries the `CONTRIBUTOR` tag and the disclosure line under the ledger; row 06 is Website Security Copilot.
 
 ### Certificates
 1. **Thiranex internship certificate** (ID `THX-AUG0426-563`): first and main.
@@ -220,15 +221,15 @@ Every page except Contact ends in the footer; Home's footer repeats the same rou
 
 ### 6.1 Home (`index.html`) — pine hero + sand sheet
 1. **Hero (one screen):** described in 3 "Home hero". Below 1024 it stacks: copy first, then the portrait card (max 470px) with the stats panel; mobile spacing is 24/28px with a 40px row gap so the hero still fits a 390 × 844 screen.
-2. **Selected work:** mono label `SELECTED WORK`, heading *Built to be checked, not trusted.*, one `--pine-2` panel with the `FEATURED` label, **Website Security Copilot**, description, tech line (mono, sage), and a clay **View project ↗** button.
+2. **Selected work:** mono label `SELECTED WORK`, heading *Built to be checked, not trusted.*, one `--pine-2` panel with the `FEATURED` label, **UniBridge**, description, tech line (mono, sage), and a clay **View project ↗** button.
 3. **Certificate portion** (the only entry point to certificates): label `CERTIFICATES`, heading *Credentials, verified.*, one line; the Thiranex card (preview + issuer + date + ID + View certificate ↗), then the Deloitte card; clay button **View all certificates ↗**.
 4. **About / Contact pair:** two `--pine-2` panels, each a label, heading, one line and a clay link.
 5. **Footer.**
 
 ### 6.2 Work (`projects.html`) — brutalist
 1. Black nav band (99px), then the title **WORK** (Arial 700, 120px).
-2. Featured panel: Website Security Copilot (1px `--black` border on `--stone`), chips, solid + ghost buttons.
-3. Ledger with the black header strip, hover row, and rows Netraksha, URL Scanner, NexVault, Humanize AI, Assembly (the last with a `CONTRIBUTOR` tag and the disclosure line below the ledger).
+2. Featured panel: UniBridge (1px `--black` border on `--stone`), chips, solid + ghost buttons.
+3. Ledger with the black header strip, hover row, and rows Netraksha, URL Scanner, NexVault, Humanize AI, Assembly (with a `CONTRIBUTOR` tag and the disclosure line below the ledger), and Website Security Copilot.
 4. **Footer.**
 
 ### 6.3 About (`about.html`) — brutalist
@@ -382,7 +383,7 @@ assets/Thiranex_Certificate_Arka_Patra_THX-AUG0426-563.pdf
 - [ ] Scroll down/up plays the reveal symmetrically with no empty stretch of pine
 - [ ] Home certificate portion shows Thiranex then Deloitte, with a View all certificates button
 - [ ] Certificates page order: Thiranex, Deloitte, then the vault
-- [ ] Work page: Website Security Copilot featured; ledger rows Netraksha, URL Scanner, NexVault, Humanize AI, Assembly; no ALTRON Password Inspector
+- [ ] Work page: UniBridge featured; ledger rows Netraksha, URL Scanner, NexVault, Humanize AI, Assembly, Website Security Copilot; no ALTRON Password Inspector
 - [ ] About page: matrix (three columns, readout bar, keyboard-selectable chips) and all six technical groups
 - [ ] Footer present on Home, Work, About, Certificates; absent on Contact; Back to top returns to the hero
 - [ ] Marquee strip is static; reduced motion verified
