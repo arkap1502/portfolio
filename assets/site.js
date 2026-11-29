@@ -267,38 +267,37 @@
   /* Builds that exist on the Work page carry an href, so the readout can link
      to them. Everything else is plain text. */
   var builds = {
+    unibridge: { title: 'UniBridge', href: 'projects.html#project-unibridge' },
     netraksha: { title: 'Netraksha', href: 'projects.html#project-netraksha' },
     nexvault: { title: 'NexVault', href: 'projects.html#project-nexvault' },
     humanize: { title: 'Humanize AI', href: 'projects.html#project-humanize' },
     urlScanner: { title: 'URL Scanner', href: 'projects.html#project-url-scanner' },
-    altron: { title: 'ALTRON' },
-    quishing: { title: 'Quishing Guard' },
-    prompt: { title: 'Hidden-Prompt Scanner' },
-    portfolio: { title: 'Portfolio' },
-    prototype: { title: 'Prototype Safety Check' }
+    assembly: { title: 'Assembly', href: 'projects.html#project-assembly' }
   };
 
   /* Which builds each skill chip points at. A chip with no entry falls back to
      its column's USED IN builds (the data-used attribute). */
   var skillBuilds = {
-    'Threat detection': ['urlScanner', 'quishing'],
-    'Password audit': ['altron', 'nexvault'],
-    'Network recon': ['urlScanner'],
-    'Phishing analysis': ['quishing', 'netraksha'],
-    'URL scanning': ['urlScanner', 'quishing'],
+    'Threat detection': ['netraksha', 'urlScanner'],
+    'Password audit': ['unibridge', 'nexvault'],
+    'Network recon': ['urlScanner', 'netraksha'],
+    'Phishing analysis': ['netraksha', 'urlScanner'],
+    'URL scanning': ['urlScanner', 'netraksha'],
+    'Access control': ['unibridge', 'nexvault'],
 
-    'HTML5': ['portfolio', 'nexvault'],
-    'CSS3': ['portfolio', 'nexvault'],
-    'JavaScript': ['portfolio', 'nexvault', 'humanize'],
-    'Responsive UI': ['portfolio', 'nexvault'],
-    'Accessibility': ['portfolio', 'nexvault'],
+    'HTML5': ['unibridge', 'nexvault'],
+    'CSS3': ['unibridge', 'nexvault'],
+    'JavaScript': ['unibridge', 'nexvault', 'humanize'],
+    'TypeScript': ['unibridge', 'nexvault'],
+    'Responsive UI': ['unibridge', 'nexvault'],
+    'Accessibility': ['unibridge', 'nexvault'],
 
-    'Python': ['prompt'],
-    'Prompt design': ['humanize', 'prompt'],
-    'ML basics': ['netraksha', 'prompt'],
-    'Text analysis': ['humanize', 'prompt'],
-    'Forensics': ['netraksha'],
-    'Automation': ['prototype']
+    'Python': ['netraksha', 'humanize'],
+    'Prompt design': ['humanize', 'assembly'],
+    'ML basics': ['netraksha'],
+    'Text analysis': ['humanize', 'netraksha'],
+    'Multi-agent': ['assembly'],
+    'Automation': ['assembly', 'netraksha']
   };
 
   var DEFAULT_NAME = 'Awaiting input';

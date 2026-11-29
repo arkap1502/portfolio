@@ -242,9 +242,11 @@ Order: hero, marquee strip, profile and record, **skills matrix**, **technical s
 
      | | Title | Line | Chips | Used in |
      |---|---|---|---|---|
-     | 01 | Security | Find, test and explain risk. | Threat detection, Password audit, Network recon, Phishing analysis, URL scanning, Wi-Fi security | URL Scanner · ALTRON · Quishing Guard |
-     | 02 | Web & UI | Interfaces that look sharp and stay safe. | HTML5, CSS3, JavaScript, Figma, Responsive UI, Accessibility | Portfolio · NexVault · URL Scanner |
-     | 03 | AI & Automation | Small tools that think for you. | Python, Prompt design, ML basics, Text analysis, Forensics, Automation | Humanize AI · Hidden-Prompt Scanner |
+     | 01 | Security | Find, test and explain risk. | Threat detection, Password audit, Network recon, Phishing analysis, URL scanning, Access control | Netraksha · URL Scanner · NexVault · UniBridge |
+     | 02 | Web & UI | Interfaces that look sharp and stay safe. | HTML5, CSS3, JavaScript, TypeScript, Responsive UI, Accessibility | UniBridge · NexVault · Humanize AI |
+     | 03 | AI & Automation | Small tools that think for you. | Python, Prompt design, ML basics, Text analysis, Multi-agent, Automation | Netraksha · Humanize AI · Assembly |
+
+   - `USED IN` builds link to their row on the Work page (the featured UniBridge article or a ledger row); the readout capsules link the same way.
 
    - **Related-builds readout** (black strip under the columns). Default: left cell `AWAITING INPUT` over mono `RELATED BUILDS`, right cell *Select a skill chip to see the builds that use it.* On select: the left cell shows the chip name and the right cell lists related builds as `--on-dark` outline capsules. Builds on the Work page link with ↗; other names are plain text. Clicking the chip again, or Escape, resets it.
    - **Behaviour:** one chip selected at a time; `aria-pressed` on chips; the readout is `aria-live="polite"`; Enter and Space work. A chip with no mapping of its own falls back to its column's `USED IN` builds (the column's `data-used` attribute). The chip → build mapping is the `skillBuilds` object in `assets/site.js`.
@@ -252,9 +254,9 @@ Order: hero, marquee strip, profile and record, **skills matrix**, **technical s
 
    | Group | Chips |
    |---|---|
-   | Programming | Python, JavaScript, HTML, CSS, SQL |
-   | Cybersecurity | Web security, Phishing awareness, Password security, Security analysis, Security fundamentals |
-   | Development | Flask, SQLite, Frontend, Responsive UI, REST / API concepts |
+   | Programming | Python, JavaScript, TypeScript, SQL, HTML, CSS |
+   | Cybersecurity | Web security, Phishing awareness, Password security, Argon2id hashing, Session security, Role-based access, CSP & nonces, Security analysis |
+   | Development | Next.js, Tailwind CSS, Prisma, PostgreSQL, Flask, SQLite, Frontend, Responsive UI, REST / API concepts |
    | Operating systems | Windows 11, Linux |
    | Tools | VS Code, Git, GitHub, Vercel, Render, Microsoft Office |
    | Soft skills | Problem solving, Communication, Teamwork, Logical thinking, Continuous learning |

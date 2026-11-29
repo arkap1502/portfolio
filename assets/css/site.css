@@ -1063,6 +1063,13 @@ html.hero-scroll .home-hero__grid {
   font: 400 15px/1.5 var(--mono);
   color: var(--black);
 }
+.matrix__used a {
+  color: var(--black);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.matrix__used a:hover { background: var(--black); color: var(--on-dark); }
 
 .readout {
   display: grid;
