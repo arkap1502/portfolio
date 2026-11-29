@@ -267,7 +267,6 @@
   /* Builds that exist on the Work page carry an href, so the readout can link
      to them. Everything else is plain text. */
   var builds = {
-    copilot: { title: 'Website Security Copilot', href: 'projects.html#project-copilot' },
     netraksha: { title: 'Netraksha', href: 'projects.html#project-netraksha' },
     nexvault: { title: 'NexVault', href: 'projects.html#project-nexvault' },
     humanize: { title: 'Humanize AI', href: 'projects.html#project-humanize' },
@@ -284,9 +283,9 @@
   var skillBuilds = {
     'Threat detection': ['urlScanner', 'quishing'],
     'Password audit': ['altron', 'nexvault'],
-    'Network recon': ['urlScanner', 'copilot'],
+    'Network recon': ['urlScanner'],
     'Phishing analysis': ['quishing', 'netraksha'],
-    'URL scanning': ['urlScanner', 'quishing', 'copilot'],
+    'URL scanning': ['urlScanner', 'quishing'],
 
     'HTML5': ['portfolio', 'nexvault'],
     'CSS3': ['portfolio', 'nexvault'],
@@ -294,12 +293,12 @@
     'Responsive UI': ['portfolio', 'nexvault'],
     'Accessibility': ['portfolio', 'nexvault'],
 
-    'Python': ['copilot', 'prompt'],
+    'Python': ['prompt'],
     'Prompt design': ['humanize', 'prompt'],
     'ML basics': ['netraksha', 'prompt'],
     'Text analysis': ['humanize', 'prompt'],
-    'Forensics': ['copilot', 'netraksha'],
-    'Automation': ['copilot', 'prototype']
+    'Forensics': ['netraksha'],
+    'Automation': ['prototype']
   };
 
   var DEFAULT_NAME = 'Awaiting input';

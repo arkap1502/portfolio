@@ -20,7 +20,7 @@ Five pages, one stylesheet and one deferred script. Each page has one fixed look
 2. **There is no landing page.** The cream editorial landing page was removed. `index.html` is the Home page and the site entry point; `home.html` does not exist.
 3. **No Certificates button in the nav bar.** The nav holds Work, About, Contact and the Resume button. Certificates is reached only from the certificate portion of the Home page. The Certificates page keeps the standard nav plus a mono `← BACK TO HOME` link above its title.
 4. **Certificates order:** the Thiranex **internship certificate first**, the **Deloitte cyber job simulation second and shown as the main credential after it**, then the remaining credentials.
-5. **Featured project:** **UniBridge**, shown with one internship certificate (Thiranex) on Home. Website Security Copilot moves to the Work ledger.
+5. **Featured project:** **UniBridge**, shown with one internship certificate (Thiranex) on Home.
 6. **The Work page must not list** ALTRON Password Inspector. URL Scanner (Sentinel ML) **is** listed, as ledger row 02.
 7. **The About page carries two skills sections** — the working matrix and the technical skills ledger — in the brutalist style, with the live interaction described in 7.4.
 8. **The Home hero must fill the first screen** (viewport height minus the header) and drives the scroll transition in section 8.
@@ -203,9 +203,8 @@ Every page except Contact ends in the footer; Home's footer repeats the same rou
 | 03 | NexVault | Secure vault for notes and credentials. | WEB APP ↗ |
 | 04 | Humanize AI | Turns AI text into natural writing. | LIVE ↗ / GITHUB ↗ |
 | 05 | Assembly | Multi-agent AI workspace that cross-examines models for cited answers. | LIVE ↗ / GITHUB ↗ |
-| 06 | Website Security Copilot | Checks headers, TLS and phishing signals; blocks harmful pages. | LIVE ↗ / GITHUB ↗ |
 
-**Excluded:** ALTRON Password Inspector. Row 05 carries the `CONTRIBUTOR` tag and the disclosure line under the ledger; row 06 is Website Security Copilot.
+**Excluded:** ALTRON Password Inspector and Website Security Copilot. Row 05 carries the `CONTRIBUTOR` tag and the disclosure line under the ledger.
 
 ### Certificates
 1. **Thiranex internship certificate** (ID `THX-AUG0426-563`): first and main.
@@ -229,7 +228,7 @@ Every page except Contact ends in the footer; Home's footer repeats the same rou
 ### 6.2 Work (`projects.html`) — brutalist
 1. Black nav band (99px), then the title **WORK** (Arial 700, 120px).
 2. Featured panel: UniBridge (1px `--black` border on `--stone`), chips, solid + ghost buttons.
-3. Ledger with the black header strip, hover row, and rows Netraksha, URL Scanner, NexVault, Humanize AI, Assembly (with a `CONTRIBUTOR` tag and the disclosure line below the ledger), and Website Security Copilot.
+3. Ledger with the black header strip, hover row, and rows Netraksha, URL Scanner, NexVault, Humanize AI and Assembly (with a `CONTRIBUTOR` tag and the disclosure line below the ledger).
 4. **Footer.**
 
 ### 6.3 About (`about.html`) — brutalist
@@ -245,7 +244,7 @@ Order: hero, marquee strip, profile and record, **skills matrix**, **technical s
      |---|---|---|---|---|
      | 01 | Security | Find, test and explain risk. | Threat detection, Password audit, Network recon, Phishing analysis, URL scanning, Wi-Fi security | URL Scanner · ALTRON · Quishing Guard |
      | 02 | Web & UI | Interfaces that look sharp and stay safe. | HTML5, CSS3, JavaScript, Figma, Responsive UI, Accessibility | Portfolio · NexVault · URL Scanner |
-     | 03 | AI & Automation | Small tools that think for you. | Python, Prompt design, ML basics, Text analysis, Forensics, Automation | Humanize AI · Hidden-Prompt Scanner · Copilot |
+     | 03 | AI & Automation | Small tools that think for you. | Python, Prompt design, ML basics, Text analysis, Forensics, Automation | Humanize AI · Hidden-Prompt Scanner |
 
    - **Related-builds readout** (black strip under the columns). Default: left cell `AWAITING INPUT` over mono `RELATED BUILDS`, right cell *Select a skill chip to see the builds that use it.* On select: the left cell shows the chip name and the right cell lists related builds as `--on-dark` outline capsules. Builds on the Work page link with ↗; other names are plain text. Clicking the chip again, or Escape, resets it.
    - **Behaviour:** one chip selected at a time; `aria-pressed` on chips; the readout is `aria-live="polite"`; Enter and Space work. A chip with no mapping of its own falls back to its column's `USED IN` builds (the column's `data-used` attribute). The chip → build mapping is the `skillBuilds` object in `assets/site.js`.
@@ -383,7 +382,7 @@ assets/Thiranex_Certificate_Arka_Patra_THX-AUG0426-563.pdf
 - [ ] Scroll down/up plays the reveal symmetrically with no empty stretch of pine
 - [ ] Home certificate portion shows Thiranex then Deloitte, with a View all certificates button
 - [ ] Certificates page order: Thiranex, Deloitte, then the vault
-- [ ] Work page: UniBridge featured; ledger rows Netraksha, URL Scanner, NexVault, Humanize AI, Assembly, Website Security Copilot; no ALTRON Password Inspector
+- [ ] Work page: UniBridge featured; ledger rows Netraksha, URL Scanner, NexVault, Humanize AI, Assembly; no ALTRON Password Inspector or Website Security Copilot
 - [ ] About page: matrix (three columns, readout bar, keyboard-selectable chips) and all six technical groups
 - [ ] Footer present on Home, Work, About, Certificates; absent on Contact; Back to top returns to the hero
 - [ ] Marquee strip is static; reduced motion verified
