@@ -6,6 +6,117 @@
 (function () {
   'use strict';
 
+  /* --------------------------------------------------------- opening intro */
+
+  /* The stylesheet runs the sequence; this controller only unlocks the page,
+     handles Skip/Escape, and removes the overlay when the reveal is done. */
+
+  var introOverlay = document.getElementById('intro');
+  var introRoot = document.documentElement;
+
+  if (introOverlay && introRoot.classList.contains('intro-play')) {
+    var introSkip = document.getElementById('introSkip');
+    var introTimers = [];
+    var introRevealed = false;
+    var introCleaned = false;
+    var introReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var introInert = [
+      document.querySelector('.site-head'),
+      document.querySelector('main'),
+      document.querySelector('.site-footer'),
+      document.querySelector('.skip-link')
+    ];
+
+    function introLater(callback, delay) {
+      introTimers.push(window.setTimeout(callback, delay));
+    }
+
+    function introClearTimers() {
+      introTimers.forEach(function (timer) { window.clearTimeout(timer); });
+      introTimers = [];
+    }
+
+    function introSetInert() {
+      if (introReduced.matches) return;
+      introInert.forEach(function (element) {
+        if (element) element.setAttribute('inert', '');
+      });
+    }
+
+    function introMeasureScrollbar() {
+      var probe = document.createElement('div');
+      probe.style.cssText =
+        'position:absolute;top:-9999px;left:-9999px;width:100px;height:100px;overflow:scroll;';
+      document.body.appendChild(probe);
+      var width = probe.offsetWidth - probe.clientWidth;
+      document.body.removeChild(probe);
+      introRoot.style.setProperty('--intro-scrollbar', Math.max(width, 0) + 'px');
+    }
+
+    function introClearInert() {
+      introInert.forEach(function (element) {
+        if (element) element.removeAttribute('inert');
+      });
+    }
+
+    function introRemoveOverlay() {
+      if (introOverlay.parentNode) introOverlay.parentNode.removeChild(introOverlay);
+      introRoot.classList.add('intro-unlocked');
+    }
+
+    function introCleanup() {
+      if (introCleaned) return;
+      introCleaned = true;
+      introClearTimers();
+      introRemoveOverlay();
+      introClearInert();
+      introRoot.classList.remove('intro-play', 'intro-reveal', 'intro-skip', 'intro-unlocked');
+      introRoot.style.removeProperty('--intro-scrollbar');
+    }
+
+    function introReveal(instant) {
+      if (introRevealed) return;
+      introRevealed = true;
+
+      introClearTimers();
+      introClearInert();
+      introRoot.classList.add('intro-reveal');
+      introOverlay.classList.add('is-leaving');
+
+      if (instant) {
+        introRoot.classList.add('intro-skip');
+        introOverlay.classList.add('is-skipping');
+        introLater(introRemoveOverlay, 450);
+      } else {
+        introLater(introRemoveOverlay, 1000);
+      }
+
+      introLater(introCleanup, 1600);
+    }
+
+    introMeasureScrollbar();
+    introSetInert();
+    introLater(function () { introReveal(false); }, 2000);
+
+    if (introSkip) {
+      introSkip.addEventListener('click', function () { introReveal(true); });
+    }
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !introRevealed) introReveal(true);
+    });
+
+    function introMotionChanged() {
+      if (introReduced.matches) introReveal(true);
+    }
+
+    if (introReduced.addEventListener) {
+      introReduced.addEventListener('change', introMotionChanged);
+    } else if (introReduced.addListener) {
+      introReduced.addListener(introMotionChanged);
+    }
+  }
+
   /* ----------------------------------------------------------------- menu */
 
   var head = document.querySelector('.site-head');

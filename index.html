@@ -7,9 +7,46 @@
 <meta name="description" content="Arka Patra — cybersecurity student and developer. Full-stack apps, security tools and applied AI. Selected work and verified certificates.">
 <meta name="theme-color" content="#0B0B0B">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/site.css?v=26">
+<script>
+/* Arm the opening sequence before the first paint, but only when the session
+   has not seen it, motion is welcome, and the page opens at the top. */
+(function () {
+  try {
+    var seen = window.sessionStorage.getItem('ap-intro-seen-v1');
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!seen && !reduced && !window.location.hash && !document.hidden) {
+      document.documentElement.classList.add('intro-play');
+      window.sessionStorage.setItem('ap-intro-seen-v1', '1');
+    }
+  } catch (error) {}
+})();
+</script>
+<link rel="stylesheet" href="assets/css/site.css?v=27">
 </head>
 <body class="page-brutal" id="top">
+
+<div class="intro" id="intro" role="region" aria-label="Introduction">
+  <button class="intro__skip" id="introSkip" type="button">Skip intro <span aria-hidden="true">↗</span></button>
+  <span class="intro__glow" aria-hidden="true"></span>
+  <div class="intro__stage">
+    <p class="intro__monogram" aria-hidden="true">AP</p>
+    <span class="intro__rule" aria-hidden="true"></span>
+    <p class="intro__name"><span>Arka Patra</span></p>
+    <p class="intro__tagline"><span>Build it right. <em>Secure it first.</em></span></p>
+    <p class="intro__disciplines">
+      <span>Cybersecurity</span>
+      <i aria-hidden="true">•</i>
+      <span>UI/UX</span>
+      <i aria-hidden="true">•</i>
+      <span>Applied AI</span>
+    </p>
+  </div>
+  <div class="intro__meta" aria-hidden="true">
+    <span>Portfolio — 2026</span>
+    <span>Kolkata, India</span>
+  </div>
+  <span class="intro__progress" aria-hidden="true"></span>
+</div>
 
 <a class="skip-link" href="#main">Skip to content</a>
 
@@ -189,6 +226,6 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=14" defer></script>
+<script src="assets/site.js?v=15" defer></script>
 </body>
 </html>
