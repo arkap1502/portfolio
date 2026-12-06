@@ -21,7 +21,22 @@
   } catch (error) {}
 })();
 </script>
-<link rel="stylesheet" href="assets/css/site.css?v=27">
+<script>
+/* Motion layer: state is armed before first paint, and a failsafe keeps every
+   surface visible if the interaction script never arrives. */
+(function () {
+  var root = document.documentElement;
+  try {
+    if (!root.classList.contains('intro-play')) root.classList.add('no-intro');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    root.classList.add('motion-ready');
+    window.setTimeout(function () {
+      if (!window.__apMotion) root.classList.add('motion-fallback');
+    }, 3500);
+  } catch (error) {}
+})();
+</script>
+<link rel="stylesheet" href="assets/css/site.css?v=29">
 </head>
 <body class="page-brutal" id="top">
 
@@ -122,10 +137,10 @@
 
   <div class="home-flow">
 
-  <section class="wrap home-section" aria-labelledby="workTitle">
-    <p class="label home-hero__label">Selected work</p>
-    <h2 id="workTitle">Built to be checked, not trusted.</h2>
-    <div class="panel-pine" style="margin-top:34px">
+  <section class="wrap home-section" aria-labelledby="workTitle" data-stagger="90">
+    <p class="label home-hero__label" data-reveal="fade">Selected work</p>
+    <h2 id="workTitle" data-reveal="mask">Built to be checked, not trusted.</h2>
+    <div class="panel-pine" style="margin-top:34px" data-reveal="scale">
       <p class="label">Featured</p>
       <h3>UniBridge</h3>
       <p>Connects students, colleges and placement cells in one platform — resumes, daily practice and job matching. Built secure by default with Argon2id passwords, server-side sessions and role-based access.</p>
@@ -134,14 +149,14 @@
     </div>
   </section>
 
-  <section class="wrap home-section home-certs" id="certificates" aria-labelledby="certTitle">
-    <p class="label home-hero__label">Certificates</p>
-    <h2 id="certTitle">Credentials, verified.</h2>
-    <p class="home-section__sub">The internship certificate leads the record, with the Deloitte cyber job simulation right behind it.</p>
+  <section class="wrap home-section home-certs" id="certificates" aria-labelledby="certTitle" data-stagger="80">
+    <p class="label home-hero__label" data-reveal="fade">Certificates</p>
+    <h2 id="certTitle" data-reveal="mask">Credentials, verified.</h2>
+    <p class="home-section__sub" data-reveal="up">The internship certificate leads the record, with the Deloitte cyber job simulation right behind it.</p>
 
-    <div class="home-certs__list">
+    <div class="home-certs__list" data-stagger="100">
 
-      <article class="pine-card pine-card--wide">
+      <article class="pine-card pine-card--wide" data-reveal="scale">
         <a href="assets/Thiranex_Certificate_Arka_Patra_THX-AUG0426-563.pdf" target="_blank" rel="noopener" aria-label="Open the Thiranex internship certificate PDF">
           <img src="assets/cert-thiranex-preview.webp" alt="Thiranex certificate of achievement awarded to Arka Patra for completing a cyber security internship" width="1287" height="910" loading="lazy" decoding="async">
         </a>
@@ -153,7 +168,7 @@
         </div>
       </article>
 
-      <article class="pine-card">
+      <article class="pine-card" data-reveal="up">
         <div>
           <p class="pine-card__issuer">Deloitte · Forage</p>
           <h3>Deloitte Cyber Job Simulation</h3>
@@ -164,17 +179,17 @@
 
     </div>
 
-    <a class="btn btn--solid" href="certificates.html">View all certificates <span aria-hidden="true">↗</span></a>
+    <a class="btn btn--solid" href="certificates.html" data-reveal="fade">View all certificates <span aria-hidden="true">↗</span></a>
   </section>
 
-  <section class="wrap home-section home-pair" aria-label="About and contact">
-    <article class="panel-pine">
+  <section class="wrap home-section home-pair" aria-label="About and contact" data-stagger="110">
+    <article class="panel-pine" data-reveal="left">
       <p class="label">About</p>
       <h3>Build it right. Secure it first.</h3>
       <p>A cybersecurity student and developer from Kolkata. If a person can’t understand a screen in five seconds, it needs another pass.</p>
       <a class="btn btn--solid" href="about.html">More about me <span aria-hidden="true">↗</span></a>
     </article>
-    <article class="panel-pine">
+    <article class="panel-pine" data-reveal="right">
       <p class="label">Contact</p>
       <h3>Let’s build something secure.</h3>
       <p>Open to internships, entry-level roles, collaboration and cybersecurity conversations.</p>
@@ -186,8 +201,8 @@
 
 </main>
 
-<footer class="site-footer">
-  <div class="wrap site-footer__grid">
+<footer class="site-footer" data-stagger="100">
+  <div class="wrap site-footer__grid" data-reveal="fade">
     <div class="site-footer__brand">
       <span class="site-footer__logo" aria-hidden="true">AP</span>
       <p class="site-footer__tagline">Open to internships, entry-level roles, collaboration and cybersecurity conversations.</p>
@@ -217,7 +232,7 @@
     </div>
   </div>
 
-  <div class="site-footer__base">
+  <div class="site-footer__base" data-reveal="fade">
     <div class="wrap">
       <span class="site-footer__copy">© 2026 Arka Patra</span>
       <span class="site-footer__place">Kolkata, India • Built with care</span>
@@ -226,6 +241,6 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=15" defer></script>
+<script src="assets/site.js?v=17" defer></script>
 </body>
 </html>

@@ -7,7 +7,22 @@
 <meta name="description" content="About Arka Patra — cybersecurity student at GNIT Kolkata. Profile and record, the working skills matrix, the technical stack and the five-level journey.">
 <meta name="theme-color" content="#E4E2DD">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/site.css?v=26">
+<script>
+/* Motion layer: state is armed before first paint, and a failsafe keeps every
+   surface visible if the interaction script never arrives. */
+(function () {
+  var root = document.documentElement;
+  try {
+    if (!root.classList.contains('intro-play')) root.classList.add('no-intro');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    root.classList.add('motion-ready');
+    window.setTimeout(function () {
+      if (!window.__apMotion) root.classList.add('motion-fallback');
+    }, 3500);
+  } catch (error) {}
+})();
+</script>
+<link rel="stylesheet" href="assets/css/site.css?v=29">
 </head>
 <body class="page-brutal" id="top">
 
@@ -43,11 +58,11 @@
   <div class="wrap">
     <section class="about-hero" aria-labelledby="aboutTitle">
       <div>
-        <h1 id="aboutTitle">Arka<br>Patra</h1>
-        <p class="about-hero__intro">Cybersecurity student and developer building security tools, full-stack apps and AI-assisted systems.</p>
-        <a class="btn btn--solid" href="projects.html">Explore work <span aria-hidden="true">↗</span></a>
+        <h1 id="aboutTitle" data-reveal="mask">Arka<br>Patra</h1>
+        <p class="about-hero__intro" data-reveal="up" data-delay="90">Cybersecurity student and developer building security tools, full-stack apps and AI-assisted systems.</p>
+        <a class="btn btn--solid" href="projects.html" data-reveal="fade" data-delay="170">Explore work <span aria-hidden="true">↗</span></a>
       </div>
-      <figure class="about-hero__figure">
+      <figure class="about-hero__figure" data-reveal="right" data-delay="140">
         <div class="about-hero__photo">
           <img src="assets/arka-patra-about.webp?v=2" alt="Arka Patra standing outdoors in a light shirt and dark tie" width="963" height="1280" fetchpriority="high" decoding="async">
         </div>
@@ -56,37 +71,37 @@
     </section>
   </div>
 
-  <div class="marquee" aria-hidden="true">
+  <div class="marquee" aria-hidden="true" data-reveal="fade">
     <p>Secure by design ✦ Build with intent ✦ Ship with care ✦ Secure by design ✦ Build with intent ✦ Ship with care</p>
   </div>
 
   <div class="wrap">
 
     <section class="section" id="profile" aria-labelledby="profileTitle">
-      <p class="label section-label">Profile and record</p>
-      <h2 class="section-title" id="profileTitle">A short record.</h2>
+      <p class="label section-label" data-reveal="fade">Profile and record</p>
+      <h2 class="section-title" id="profileTitle" data-reveal="mask">A short record.</h2>
 
       <div class="profile-grid">
         <div class="profile-grid__bio">
-          <p>I’m a cybersecurity student and developer from Kolkata. My rule: if a person can’t understand a screen in five seconds, it needs another pass. I design clear interfaces, build them with plain web technology and test them the way an attacker would.</p>
+          <p data-reveal="up">I’m a cybersecurity student and developer from Kolkata. My rule: if a person can’t understand a screen in five seconds, it needs another pass. I design clear interfaces, build them with plain web technology and test them the way an attacker would.</p>
 
-          <dl class="profile-facts">
-            <div class="profile-facts__row">
+          <dl class="profile-facts" data-stagger="70">
+            <div class="profile-facts__row" data-reveal="row">
               <dt>Based in</dt>
               <dd>Kolkata, India</dd>
             </div>
-            <div class="profile-facts__row">
+            <div class="profile-facts__row" data-reveal="row">
               <dt>Focus</dt>
               <dd>Security tooling, clear web interfaces, applied AI</dd>
             </div>
-            <div class="profile-facts__row">
+            <div class="profile-facts__row" data-reveal="row">
               <dt>Résumé</dt>
               <dd><a href="assets/Arka_Patra_CV_2026.pdf" target="_blank" rel="noopener">Open the PDF <span aria-hidden="true">↗</span></a></dd>
             </div>
           </dl>
         </div>
 
-        <div class="two-col-ledger">
+        <div class="two-col-ledger" data-reveal="right">
           <div class="two-col-ledger__head">
             <span>Education</span>
             <span>Record</span>
@@ -108,23 +123,23 @@
     </section>
 
     <section class="section" id="skills" aria-labelledby="matrixTitle">
-      <p class="label section-label">Skills</p>
-      <h2 class="section-title" id="matrixTitle">A working matrix.</h2>
-      <p class="section-line">Every capability is tied to a build you can open. Select a badge to see the builds that use it.</p>
+      <p class="label section-label" data-reveal="fade">Skills</p>
+      <h2 class="section-title" id="matrixTitle" data-reveal="mask">A working matrix.</h2>
+      <p class="section-line" data-reveal="up">Every capability is tied to a build you can open. Select a badge to see the builds that use it.</p>
 
-      <div class="matrix">
+      <div class="matrix" data-stagger="120">
 
-        <section class="matrix__col" data-used="unibridge netraksha urlScanner nexvault" aria-labelledby="matrixSecurity">
+        <section class="matrix__col" data-used="unibridge netraksha urlScanner nexvault" aria-labelledby="matrixSecurity" data-reveal="up">
           <span class="matrix__index" aria-hidden="true">01</span>
           <h3 id="matrixSecurity">Security</h3>
           <p class="matrix__sub">Find, test and explain risk.</p>
-          <div class="chip-grid">
-            <button class="chip-btn" type="button" aria-pressed="false" data-skill="Threat detection">Threat detection</button>
-            <button class="chip-btn" type="button" aria-pressed="false" data-skill="Password audit">Password audit</button>
-            <button class="chip-btn" type="button" aria-pressed="false" data-skill="Network recon">Network recon</button>
-            <button class="chip-btn" type="button" aria-pressed="false" data-skill="Phishing analysis">Phishing analysis</button>
-            <button class="chip-btn" type="button" aria-pressed="false" data-skill="URL scanning">URL scanning</button>
-            <button class="chip-btn" type="button" aria-pressed="false" data-skill="Access control">Access control</button>
+          <div class="chip-grid" data-stagger="45">
+            <button class="chip-btn" type="button" aria-pressed="false" data-skill="Threat detection" data-reveal="chip">Threat detection</button>
+            <button class="chip-btn" type="button" aria-pressed="false" data-skill="Password audit" data-reveal="chip">Password audit</button>
+            <button class="chip-btn" type="button" aria-pressed="false" data-skill="Network recon" data-reveal="chip">Network recon</button>
+            <button class="chip-btn" type="button" aria-pressed="false" data-skill="Phishing analysis" data-reveal="chip">Phishing analysis</button>
+            <button class="chip-btn" type="button" aria-pressed="false" data-skill="URL scanning" data-reveal="chip">URL scanning</button>
+            <button class="chip-btn" type="button" aria-pressed="false" data-skill="Access control" data-reveal="chip">Access control</button>
           </div>
           <div class="matrix__used">
             <span class="label">Used in</span>
@@ -137,17 +152,17 @@
           </div>
         </section>
 
-        <section class="matrix__col" data-used="unibridge nexvault humanize" aria-labelledby="matrixWeb">
+        <section class="matrix__col" data-used="unibridge nexvault humanize" aria-labelledby="matrixWeb" data-reveal="up">
           <span class="matrix__index" aria-hidden="true">02</span>
           <h3 id="matrixWeb">Web &amp; UI</h3>
           <p class="matrix__sub">Interfaces that look sharp and stay safe.</p>
-          <div class="chip-grid">
-            <button class="chip-btn" type="button" aria-pressed="false" data-skill="HTML5">HTML5</button>
-            <button class="chip-btn" type="button" aria-pressed="false" data-skill="CSS3">CSS3</button>
-            <button class="chip-btn" type="button" aria-pressed="false" data-skill="JavaScript">JavaScript</button>
-            <button class="chip-btn" type="button" aria-pressed="false" data-skill="TypeScript">TypeScript</button>
-            <button class="chip-btn" type="button" aria-pressed="false" data-skill="Responsive UI">Responsive UI</button>
-            <button class="chip-btn" type="button" aria-pressed="false" data-skill="Accessibility">Accessibility</button>
+          <div class="chip-grid" data-stagger="45">
+            <button class="chip-btn" type="button" aria-pressed="false" data-skill="HTML5" data-reveal="chip">HTML5</button>
+            <button class="chip-btn" type="button" aria-pressed="false" data-skill="CSS3" data-reveal="chip">CSS3</button>
+            <button class="chip-btn" type="button" aria-pressed="false" data-skill="JavaScript" data-reveal="chip">JavaScript</button>
+            <button class="chip-btn" type="button" aria-pressed="false" data-skill="TypeScript" data-reveal="chip">TypeScript</button>
+            <button class="chip-btn" type="button" aria-pressed="false" data-skill="Responsive UI" data-reveal="chip">Responsive UI</button>
+            <button class="chip-btn" type="button" aria-pressed="false" data-skill="Accessibility" data-reveal="chip">Accessibility</button>
           </div>
           <div class="matrix__used">
             <span class="label">Used in</span>
@@ -159,17 +174,17 @@
           </div>
         </section>
 
-        <section class="matrix__col" data-used="netraksha humanize assembly" aria-labelledby="matrixAI">
+        <section class="matrix__col" data-used="netraksha humanize assembly" aria-labelledby="matrixAI" data-reveal="up">
           <span class="matrix__index" aria-hidden="true">03</span>
           <h3 id="matrixAI">AI &amp; Automation</h3>
           <p class="matrix__sub">Small tools that think for you.</p>
-          <div class="chip-grid">
-            <button class="chip-btn" type="button" aria-pressed="false" data-skill="Python">Python</button>
-            <button class="chip-btn" type="button" aria-pressed="false" data-skill="Prompt design">Prompt design</button>
-            <button class="chip-btn" type="button" aria-pressed="false" data-skill="ML basics">ML basics</button>
-            <button class="chip-btn" type="button" aria-pressed="false" data-skill="Text analysis">Text analysis</button>
-            <button class="chip-btn" type="button" aria-pressed="false" data-skill="Multi-agent">Multi-agent</button>
-            <button class="chip-btn" type="button" aria-pressed="false" data-skill="Automation">Automation</button>
+          <div class="chip-grid" data-stagger="45">
+            <button class="chip-btn" type="button" aria-pressed="false" data-skill="Python" data-reveal="chip">Python</button>
+            <button class="chip-btn" type="button" aria-pressed="false" data-skill="Prompt design" data-reveal="chip">Prompt design</button>
+            <button class="chip-btn" type="button" aria-pressed="false" data-skill="ML basics" data-reveal="chip">ML basics</button>
+            <button class="chip-btn" type="button" aria-pressed="false" data-skill="Text analysis" data-reveal="chip">Text analysis</button>
+            <button class="chip-btn" type="button" aria-pressed="false" data-skill="Multi-agent" data-reveal="chip">Multi-agent</button>
+            <button class="chip-btn" type="button" aria-pressed="false" data-skill="Automation" data-reveal="chip">Automation</button>
           </div>
           <div class="matrix__used">
             <span class="label">Used in</span>
@@ -183,7 +198,7 @@
 
       </div>
 
-      <div class="readout" aria-live="polite">
+      <div class="readout" aria-live="polite" data-reveal="up" data-delay="120">
         <div class="readout__label">
           <b id="skillReadoutName">Awaiting input</b>
           <span class="readout__sub">Related builds</span>
@@ -193,17 +208,17 @@
     </section>
 
     <section class="section" id="technical-skills" aria-labelledby="techTitle">
-      <p class="label section-label">Technical skills</p>
-      <h2 class="section-title" id="techTitle">The stack behind the builds.</h2>
-      <p class="section-line">Grouped the way it reads on my CV — languages, platforms and tools.</p>
+      <p class="label section-label" data-reveal="fade">Technical skills</p>
+      <h2 class="section-title" id="techTitle" data-reveal="mask">The stack behind the builds.</h2>
+      <p class="section-line" data-reveal="up">Grouped the way it reads on my CV — languages, platforms and tools.</p>
 
       <div class="ledger tech-ledger">
-        <div class="ledger__head" aria-hidden="true">
+        <div class="ledger__head" aria-hidden="true" data-reveal="fade">
           <span>Group</span>
           <span>Skills</span>
         </div>
-        <div class="ledger__rows">
-          <div class="ledger__row">
+        <div class="ledger__rows" data-stagger="60">
+          <div class="ledger__row" data-reveal="row">
             <span class="ledger__group">Programming</span>
             <div class="chip-list">
               <span class="chip">Python</span>
@@ -214,7 +229,7 @@
               <span class="chip">CSS</span>
             </div>
           </div>
-          <div class="ledger__row">
+          <div class="ledger__row" data-reveal="row">
             <span class="ledger__group">Cybersecurity</span>
             <div class="chip-list">
               <span class="chip">Web security</span>
@@ -227,7 +242,7 @@
               <span class="chip">Security analysis</span>
             </div>
           </div>
-          <div class="ledger__row">
+          <div class="ledger__row" data-reveal="row">
             <span class="ledger__group">Development</span>
             <div class="chip-list">
               <span class="chip">Next.js</span>
@@ -241,14 +256,14 @@
               <span class="chip">REST / API concepts</span>
             </div>
           </div>
-          <div class="ledger__row">
+          <div class="ledger__row" data-reveal="row">
             <span class="ledger__group">Operating systems</span>
             <div class="chip-list">
               <span class="chip">Windows 11</span>
               <span class="chip">Linux</span>
             </div>
           </div>
-          <div class="ledger__row">
+          <div class="ledger__row" data-reveal="row">
             <span class="ledger__group">Tools</span>
             <div class="chip-list">
               <span class="chip">VS Code</span>
@@ -259,7 +274,7 @@
               <span class="chip">Microsoft Office</span>
             </div>
           </div>
-          <div class="ledger__row">
+          <div class="ledger__row" data-reveal="row">
             <span class="ledger__group">Soft skills</span>
             <div class="chip-list">
               <span class="chip">Problem solving</span>
@@ -274,32 +289,32 @@
     </section>
 
     <section class="section" id="journey" aria-labelledby="journeyTitle">
-      <p class="label section-label">Journey</p>
-      <h2 class="section-title" id="journeyTitle">Five levels, one direction.</h2>
+      <p class="label section-label" data-reveal="fade">Journey</p>
+      <h2 class="section-title" id="journeyTitle" data-reveal="mask">Five levels, one direction.</h2>
 
       <div class="ledger journey">
-        <div class="ledger__rows">
-          <div class="ledger__row">
+        <div class="ledger__rows" data-stagger="70">
+          <div class="ledger__row" data-reveal="left">
             <span class="ledger__no">01</span>
             <span class="ledger__project">Fundamentals</span>
             <span class="ledger__what">Core security concepts and safe habits.</span>
           </div>
-          <div class="ledger__row">
+          <div class="ledger__row" data-reveal="left">
             <span class="ledger__no">02</span>
             <span class="ledger__project">Networks &amp; Linux</span>
             <span class="ledger__what">How systems talk and how to read them.</span>
           </div>
-          <div class="ledger__row">
+          <div class="ledger__row" data-reveal="left">
             <span class="ledger__no">03</span>
             <span class="ledger__project">Web security</span>
             <span class="ledger__what">Attacks, defences and hardened builds.</span>
           </div>
-          <div class="ledger__row">
+          <div class="ledger__row" data-reveal="left">
             <span class="ledger__no">04</span>
             <span class="ledger__project">Builds &amp; tools</span>
             <span class="ledger__what">Scanners, inspectors and utilities.</span>
           </div>
-          <div class="ledger__row">
+          <div class="ledger__row" data-reveal="left">
             <span class="ledger__no">05</span>
             <span class="ledger__project">AI-powered security</span>
             <span class="ledger__what">Models that detect and explain threats.</span>
@@ -311,8 +326,8 @@
   </div>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap site-footer__grid">
+<footer class="site-footer" data-stagger="100">
+  <div class="wrap site-footer__grid" data-reveal="fade">
     <div class="site-footer__brand">
       <span class="site-footer__logo" aria-hidden="true">AP</span>
       <p class="site-footer__tagline">Open to internships, entry-level roles, collaboration and cybersecurity conversations.</p>
@@ -342,7 +357,7 @@
     </div>
   </div>
 
-  <div class="site-footer__base">
+  <div class="site-footer__base" data-reveal="fade">
     <div class="wrap">
       <span class="site-footer__copy">© 2026 Arka Patra</span>
       <span class="site-footer__place">Kolkata, India • Built with care</span>
@@ -351,6 +366,6 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=14" defer></script>
+<script src="assets/site.js?v=17" defer></script>
 </body>
 </html>

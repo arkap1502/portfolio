@@ -7,7 +7,22 @@
 <meta name="description" content="Contact Arka Patra for internships, entry-level security roles, collaboration and cybersecurity conversations.">
 <meta name="theme-color" content="#0B0B0B">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/site.css?v=26">
+<script>
+/* Motion layer: state is armed before first paint, and a failsafe keeps every
+   surface visible if the interaction script never arrives. */
+(function () {
+  var root = document.documentElement;
+  try {
+    if (!root.classList.contains('intro-play')) root.classList.add('no-intro');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    root.classList.add('motion-ready');
+    window.setTimeout(function () {
+      if (!window.__apMotion) root.classList.add('motion-fallback');
+    }, 3500);
+  } catch (error) {}
+})();
+</script>
+<link rel="stylesheet" href="assets/css/site.css?v=29">
 </head>
 <body class="page-brutal page-dark" id="top">
 
@@ -42,22 +57,22 @@
   <div class="wrap contact-grid">
 
     <div>
-      <p class="label contact-label">Contact / 06</p>
-      <h1 class="contact-title">Let’s build <em>something secure.</em></h1>
-      <p class="contact-intro">Open to internships, entry-level roles, collaboration and cybersecurity conversations.</p>
+      <p class="label contact-label" data-reveal="fade">Contact / 06</p>
+      <h1 class="contact-title" data-reveal="mask">Let’s build <em>something secure.</em></h1>
+      <p class="contact-intro" data-reveal="up" data-delay="90">Open to internships, entry-level roles, collaboration and cybersecurity conversations.</p>
 
-      <div class="link-ledger">
-        <a href="mailto:arkap1502@gmail.com">
+      <div class="link-ledger" data-stagger="70">
+        <a href="mailto:arkap1502@gmail.com" data-reveal="row">
           <span class="label">Email</span>
           <span class="value">arkap1502@gmail.com</span>
           <span class="arrow" aria-hidden="true">↗</span>
         </a>
-        <a href="https://github.com/arkap1502" target="_blank" rel="noopener">
+        <a href="https://github.com/arkap1502" target="_blank" rel="noopener" data-reveal="row">
           <span class="label">GitHub</span>
           <span class="value">github.com/arkap1502</span>
           <span class="arrow" aria-hidden="true">↗</span>
         </a>
-        <a href="https://www.linkedin.com/in/arka-patra-579110422/" target="_blank" rel="noopener">
+        <a href="https://www.linkedin.com/in/arka-patra-579110422/" target="_blank" rel="noopener" data-reveal="row">
           <span class="label">LinkedIn</span>
           <span class="value">linkedin.com/in/arka-patra-579110422</span>
           <span class="arrow" aria-hidden="true">↗</span>
@@ -65,7 +80,7 @@
       </div>
     </div>
 
-    <section class="form-panel" aria-labelledby="formTitle">
+    <section class="form-panel" aria-labelledby="formTitle" data-reveal="right" data-delay="140">
       <p class="label" id="formTitle">Send a message</p>
       <form class="form" id="contactForm" novalidate>
         <div class="field">
@@ -91,8 +106,8 @@
   </div>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap site-footer__grid">
+<footer class="site-footer" data-stagger="100">
+  <div class="wrap site-footer__grid" data-reveal="fade">
     <div class="site-footer__brand">
       <span class="site-footer__logo" aria-hidden="true">AP</span>
       <p class="site-footer__tagline">Open to internships, entry-level roles, collaboration and cybersecurity conversations.</p>
@@ -122,7 +137,7 @@
     </div>
   </div>
 
-  <div class="site-footer__base">
+  <div class="site-footer__base" data-reveal="fade">
     <div class="wrap">
       <span class="site-footer__copy">© 2026 Arka Patra</span>
       <span class="site-footer__place">Kolkata, India • Built with care</span>
@@ -131,6 +146,6 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=14" defer></script>
+<script src="assets/site.js?v=17" defer></script>
 </body>
 </html>

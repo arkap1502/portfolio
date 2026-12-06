@@ -2102,3 +2102,228 @@ html.intro-play.intro-reveal .home-hero__portrait {
   html.intro-play .home-hero__media,
   html.intro-play .hero-bar { opacity: 1; }
 }
+
+/* ==========================================================================
+   Scroll motion layer
+   Additive only. Everything animates opacity / transform / clip-path and
+   lands on its original resting state, so the design is unchanged when the
+   motion is not running. The opening sequence above is never targeted.
+   ========================================================================== */
+
+html {
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+/* --------------------------------------------------- hero load reveal ---- */
+
+/* Only runs when the session did not arm the opening sequence. `no-intro` is
+   written by the small head script before first paint, so the opening
+   animation keeps its own untouched reveal on first visits. */
+
+@media (prefers-reduced-motion: no-preference) {
+  html.no-intro .home-hero__copy > .home-hero__label {
+    animation: motion-hero 0.7s var(--motion-ease) 0.04s both;
+  }
+  html.no-intro .home-hero h1 {
+    animation: motion-hero 0.9s var(--motion-ease) 0.1s both;
+  }
+  html.no-intro .home-hero__intro {
+    animation: motion-hero 0.85s var(--motion-ease) 0.18s both;
+  }
+  html.no-intro .home-hero__actions {
+    animation: motion-hero 0.85s var(--motion-ease) 0.26s both;
+  }
+  html.no-intro .home-hero__skills {
+    animation: motion-hero 0.85s var(--motion-ease) 0.34s both;
+  }
+  html.no-intro .home-hero__media {
+    animation: motion-hero-media 1s var(--motion-ease) 0.12s both;
+  }
+  html.no-intro .hero-bar {
+    animation: motion-hero 0.85s var(--motion-ease) 0.4s both;
+  }
+}
+
+@keyframes motion-hero {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes motion-hero-media {
+  from { opacity: 0; transform: translate3d(0, 24px, 0) scale(0.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+/* ---------------------------------------------------- scroll reveals ----- */
+
+html.motion-ready [data-reveal] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+html.motion-ready [data-reveal].is-revealed {
+  animation-name: motion-up;
+  animation-duration: var(--reveal-duration, 0.9s);
+  animation-timing-function: var(--motion-ease);
+  animation-delay: var(--reveal-delay, 0ms);
+  animation-fill-mode: both;
+  pointer-events: auto;
+}
+
+/* Durations keep the heavier, larger surfaces a little slower. */
+html.motion-ready [data-reveal="fade"] { --reveal-duration: 0.85s; }
+html.motion-ready [data-reveal="up"] { --reveal-duration: 0.9s; }
+html.motion-ready [data-reveal="left"],
+html.motion-ready [data-reveal="right"] { --reveal-duration: 0.95s; }
+html.motion-ready [data-reveal="row"] { --reveal-duration: 0.75s; }
+html.motion-ready [data-reveal="scale"] { --reveal-duration: 0.95s; }
+html.motion-ready [data-reveal="mask"] { --reveal-duration: 1s; }
+html.motion-ready [data-reveal="media"] { --reveal-duration: 1.1s; }
+html.motion-ready [data-reveal="chip"] { --reveal-duration: 0.55s; }
+
+html.motion-ready [data-reveal="fade"].is-revealed { animation-name: motion-fade; }
+html.motion-ready [data-reveal="left"].is-revealed { animation-name: motion-left; }
+html.motion-ready [data-reveal="right"].is-revealed { animation-name: motion-right; }
+html.motion-ready [data-reveal="row"].is-revealed { animation-name: motion-row; }
+html.motion-ready [data-reveal="scale"].is-revealed { animation-name: motion-scale; }
+html.motion-ready [data-reveal="mask"].is-revealed { animation-name: motion-mask; }
+html.motion-ready [data-reveal="media"].is-revealed { animation-name: motion-media; }
+html.motion-ready [data-reveal="chip"].is-revealed { animation-name: motion-chip; }
+
+@keyframes motion-up {
+  from { opacity: 0; transform: translate3d(0, 30px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes motion-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes motion-left {
+  from { opacity: 0; transform: translate3d(-32px, 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes motion-right {
+  from { opacity: 0; transform: translate3d(32px, 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes motion-row {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes motion-scale {
+  from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.975); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes motion-mask {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.45em, 0);
+    clip-path: inset(-0.3em -0.15em 100% -0.15em);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(-0.3em -0.15em -0.3em -0.15em);
+  }
+}
+
+@keyframes motion-media {
+  from { opacity: 0; transform: scale(1.045); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes motion-chip {
+  from { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.94); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+/* ------------------------------------------------------- hero depth ----- */
+
+/* The home hero already scrubs its copy on scroll. These two properties add
+   a little counter-drift inside the orbit, driven by the same rAF frame. */
+
+/* Scoped to the pinned layout: below 1024px the hero scrolls away normally,
+   so it keeps its plain resting position. */
+
+@media (min-width: 1024px) {
+  html.hero-scroll .home-hero__portrait {
+    transform: translate3d(0, calc(var(--hero-depth, 0) * 26px), 0);
+  }
+
+  html.hero-scroll .hero-orbit__ring--outer {
+    transform: translate3d(0, calc(var(--hero-depth, 0) * -12px), 0);
+  }
+  html.hero-scroll .hero-orbit__ring--mid {
+    transform: translate3d(0, calc(var(--hero-depth, 0) * -8px), 0);
+  }
+  html.hero-scroll .hero-orbit__ring--inner {
+    transform: translate3d(0, calc(var(--hero-depth, 0) * -4px), 0);
+  }
+  html.hero-scroll .home-hero__place {
+    transform: translate3d(0, calc(var(--hero-depth, 0) * -18px), 0);
+  }
+}
+
+/* --------------------------------------------------------- card tilt ---- */
+
+[data-tilt] {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  transition: transform 0.45s var(--motion-ease);
+}
+
+/* The transform only exists while the pointer is over the card, so the resting
+   surface stays pixel-identical to the original. */
+[data-tilt].is-tilting {
+  transform: perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition-duration: 0.12s;
+}
+
+/* ------------------------------------------------------- safety net ----- */
+
+/* If the interaction script never arrives, or reduced motion is requested,
+   every revealed surface returns to its untouched state. */
+
+html.motion-fallback [data-reveal],
+html.motion-fallback [data-reveal].is-revealed {
+  opacity: 1 !important;
+  clip-path: none !important;
+  animation: none !important;
+  pointer-events: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.motion-ready [data-reveal],
+  html.motion-ready [data-reveal].is-revealed {
+    opacity: 1 !important;
+    clip-path: none !important;
+    animation: none !important;
+    pointer-events: auto !important;
+  }
+
+  html.no-intro .home-hero__copy > *,
+  html.no-intro .home-hero__media,
+  html.no-intro .hero-bar {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  [data-tilt] {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  html.hero-scroll .home-hero__portrait,
+  html.hero-scroll .hero-orbit__ring,
+  html.hero-scroll .home-hero__place {
+    transform: none !important;
+  }
+}

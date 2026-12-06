@@ -6,6 +6,169 @@
 (function () {
   'use strict';
 
+  /* ------------------------------------------------------- scroll motion */
+
+  /* Reveals, stagger and pointer depth. This runs first so a later failure in
+     the interaction layer can never leave content hidden; the head script
+     keeps a second failsafe for the case where this file never arrives. */
+
+  (function () {
+    var root = document.documentElement;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    try {
+      if (root.classList.contains('motion-fallback') || reduced.matches) {
+        root.classList.remove('motion-ready');
+        window.__apMotion = true;
+        return;
+      }
+
+      if (!('IntersectionObserver' in window)) {
+        root.classList.add('motion-fallback');
+        window.__apMotion = true;
+        return;
+      }
+
+      var revealNodes = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+
+      /* `data-stagger` turns a group into measured delays on its direct reveal
+         children. A `data-delay` on the child still wins. */
+      Array.prototype.forEach.call(document.querySelectorAll('[data-stagger]'), function (group) {
+        var step = parseFloat(group.getAttribute('data-stagger')) || 80;
+        var index = 0;
+
+        Array.prototype.forEach.call(group.children, function (child) {
+          if (!child.hasAttribute('data-reveal')) return;
+          child.style.setProperty('--reveal-delay', Math.min(index * step, 700) + 'ms');
+          index += 1;
+        });
+      });
+
+      revealNodes.forEach(function (node) {
+        var delay = node.getAttribute('data-delay');
+        if (delay) node.style.setProperty('--reveal-delay', delay + 'ms');
+      });
+
+      var observer;
+
+      function reveal(node) {
+        if (node.classList.contains('is-revealed')) return;
+        observer.unobserve(node);
+        node.style.willChange = 'opacity, transform';
+        node.addEventListener('animationend', function () {
+          node.style.willChange = '';
+        }, { once: true });
+        node.classList.add('is-revealed');
+      }
+
+      observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) reveal(entry.target);
+        });
+      }, { rootMargin: '0px 0px 2% 0px', threshold: 0.01 });
+
+      /* Keyboard focus can land inside a card before it has scrolled into the
+         reveal zone; bring it in rather than leaving a focused blank. */
+      document.addEventListener('focusin', function (event) {
+        var target = event.target && event.target.closest ? event.target.closest('[data-reveal]') : null;
+        if (target) reveal(target);
+      });
+
+      var started = false;
+
+      function start() {
+        if (started) return;
+        started = true;
+        window.requestAnimationFrame(function () {
+          revealNodes.forEach(function (node) { observer.observe(node); });
+        });
+      }
+
+      /* The opening sequence keeps the scroll locked, and nothing below the
+         hero may animate until its curtain has lifted. */
+      if (!root.classList.contains('intro-play')) {
+        start();
+      } else {
+        var introWatch = new MutationObserver(function () {
+          if (root.classList.contains('intro-unlocked') || !root.classList.contains('intro-play')) {
+            introWatch.disconnect();
+            start();
+          }
+        });
+        introWatch.observe(root, { attributes: true, attributeFilter: ['class'] });
+
+        /* If the opening controller ever fails to hand back, the sections
+           still become visible rather than staying masked. */
+        window.setTimeout(function () {
+          if (started) return;
+          introWatch.disconnect();
+          start();
+        }, 6000);
+      }
+
+      if (reduced.addEventListener) {
+        reduced.addEventListener('change', function () {
+          if (!reduced.matches) return;
+          observer.disconnect();
+          root.classList.remove('motion-ready');
+          revealNodes.forEach(function (node) {
+            node.style.removeProperty('--reveal-delay');
+            node.style.willChange = '';
+            node.classList.add('is-revealed');
+          });
+        });
+      }
+
+      /* Subtle depth on the featured project card. Coarse pointers and
+         reduced motion never bind it. */
+      var tiltNodes = Array.prototype.slice.call(document.querySelectorAll('[data-tilt]'));
+      var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+      tiltNodes.forEach(function (node) {
+        var frame = 0;
+        var nextX = 0;
+        var nextY = 0;
+
+        function paintTilt() {
+          frame = 0;
+          node.style.setProperty('--tilt-y', nextX.toFixed(2) + 'deg');
+          node.style.setProperty('--tilt-x', nextY.toFixed(2) + 'deg');
+        }
+
+        node.addEventListener('pointermove', function (event) {
+          if (!finePointer.matches || reduced.matches) return;
+          if (!node.classList.contains('is-revealed')) return;
+
+          var box = node.getBoundingClientRect();
+          if (!box.width || !box.height) return;
+
+          var px = (event.clientX - box.left) / box.width - 0.5;
+          var py = (event.clientY - box.top) / box.height - 0.5;
+          nextX = px * 3.2;
+          nextY = -py * 2.6;
+
+          if (!node.classList.contains('is-tilting')) node.classList.add('is-tilting');
+          if (!frame) frame = window.requestAnimationFrame(paintTilt);
+        });
+
+        node.addEventListener('pointerleave', function () {
+          if (frame) {
+            window.cancelAnimationFrame(frame);
+            frame = 0;
+          }
+          node.classList.remove('is-tilting');
+          node.style.setProperty('--tilt-x', '0deg');
+          node.style.setProperty('--tilt-y', '0deg');
+        });
+      });
+
+      window.__apMotion = true;
+    } catch (error) {
+      root.classList.add('motion-fallback');
+      window.__apMotion = true;
+    }
+  })();
+
   /* --------------------------------------------------------- opening intro */
 
   /* The stylesheet runs the sequence; this controller only unlocks the page,
@@ -181,6 +344,10 @@
         'translate3d(0, ' + (-progress * max * 0.3).toFixed(2) + 'px, 0)' +
         ' scale(' + (1 - progress * 0.035).toFixed(3) + ')';
       heroInner.style.opacity = (1 - fade).toFixed(3);
+
+      /* Same frame, one extra custom property: the portrait and rings drift
+         against the copy for a little depth. At the top it resolves to zero. */
+      hero.style.setProperty('--hero-depth', progress.toFixed(3));
     }
 
     function queueHero() {

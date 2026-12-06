@@ -7,7 +7,22 @@
 <meta name="description" content="Verified certificates by Arka Patra — the Thiranex internship certificate, the Deloitte cyber job simulation and eight more credentials.">
 <meta name="theme-color" content="#E4E2DD">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/site.css?v=26">
+<script>
+/* Motion layer: state is armed before first paint, and a failsafe keeps every
+   surface visible if the interaction script never arrives. */
+(function () {
+  var root = document.documentElement;
+  try {
+    if (!root.classList.contains('intro-play')) root.classList.add('no-intro');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    root.classList.add('motion-ready');
+    window.setTimeout(function () {
+      if (!window.__apMotion) root.classList.add('motion-fallback');
+    }, 3500);
+  } catch (error) {}
+})();
+</script>
+<link rel="stylesheet" href="assets/css/site.css?v=29">
 </head>
 <body class="page-brutal" id="top">
 
@@ -41,10 +56,10 @@
 <main id="main">
   <div class="wrap">
 
-    <a class="back-link" href="index.html">← Back to home</a>
-    <h1 class="cert-title">Certificates</h1>
+    <a class="back-link" href="index.html" data-reveal="fade">← Back to home</a>
+    <h1 class="cert-title" data-reveal="mask">Certificates</h1>
 
-    <article class="cert" aria-labelledby="certThiranex">
+    <article class="cert" aria-labelledby="certThiranex" data-reveal="scale">
       <a href="assets/Thiranex_Certificate_Arka_Patra_THX-AUG0426-563.pdf" target="_blank" rel="noopener" aria-label="Open the Thiranex internship certificate PDF">
         <img src="assets/cert-thiranex-preview.webp" alt="Thiranex certificate of achievement awarded to Arka Patra for completing a cyber security internship" width="1287" height="910" fetchpriority="high" decoding="async">
       </a>
@@ -60,7 +75,7 @@
       </div>
     </article>
 
-    <article class="cert cert--text" aria-labelledby="certDeloitte">
+    <article class="cert cert--text" aria-labelledby="certDeloitte" data-reveal="up" data-delay="110">
       <div>
         <p class="cert__issuer">Main credential · Deloitte · Forage</p>
         <h2 id="certDeloitte">Deloitte Cyber Job Simulation</h2>
@@ -73,63 +88,63 @@
       </div>
     </article>
 
-    <div class="vault-head" id="vault">
+    <div class="vault-head" id="vault" data-reveal="fade">
       <p class="label">Vault</p>
       <span>08 more credentials</span>
     </div>
 
-    <div class="vault">
+    <div class="vault" data-stagger="80">
 
-      <a class="cert-card" href="assets/cert-cisco-intro-cybersecurity.pdf" target="_blank" rel="noopener">
+      <a class="cert-card" data-reveal="scale" href="assets/cert-cisco-intro-cybersecurity.pdf" target="_blank" rel="noopener">
         <span class="cert-card__issuer">Cisco Networking Academy</span>
         <span class="cert-card__title">Introduction to Cybersecurity</span>
         <span class="cert-card__meta">2025 · Foundational security credential</span>
         <span class="cert-card__open">View certificate ↗</span>
       </a>
 
-      <a class="cert-card" href="assets/cert-cisco-hardware-basics.pdf" target="_blank" rel="noopener">
+      <a class="cert-card" data-reveal="scale" href="assets/cert-cisco-hardware-basics.pdf" target="_blank" rel="noopener">
         <span class="cert-card__issuer">Cisco Networking Academy</span>
         <span class="cert-card__title">Computer Hardware Basics</span>
         <span class="cert-card__meta">2025 · Hardware and systems fundamentals</span>
         <span class="cert-card__open">View certificate ↗</span>
       </a>
 
-      <a class="cert-card" href="assets/cert-wscube-ethical-hacker-2026.pdf" target="_blank" rel="noopener">
+      <a class="cert-card" data-reveal="scale" href="assets/cert-wscube-ethical-hacker-2026.pdf" target="_blank" rel="noopener">
         <span class="cert-card__issuer">WsCube Tech</span>
         <span class="cert-card__title">Certified Ethical Hacker</span>
         <span class="cert-card__meta">Oct 2026 · Offensive security training</span>
         <span class="cert-card__open">View certificate ↗</span>
       </a>
 
-      <a class="cert-card" href="assets/cert-forage-technical-interviews.pdf" target="_blank" rel="noopener">
+      <a class="cert-card" data-reveal="scale" href="assets/cert-forage-technical-interviews.pdf" target="_blank" rel="noopener">
         <span class="cert-card__issuer">Forage</span>
         <span class="cert-card__title">Mastering Technical Interviews</span>
         <span class="cert-card__meta">Jul 2026 · Interview practice</span>
         <span class="cert-card__open">View certificate ↗</span>
       </a>
 
-      <a class="cert-card" href="assets/cert-commbank-cybersecurity.pdf" target="_blank" rel="noopener">
+      <a class="cert-card" data-reveal="scale" href="assets/cert-commbank-cybersecurity.pdf" target="_blank" rel="noopener">
         <span class="cert-card__issuer">Commonwealth Bank</span>
         <span class="cert-card__title">Cybersecurity Job Simulation</span>
         <span class="cert-card__meta">Jul 2026 · Threat response simulation</span>
         <span class="cert-card__open">View certificate ↗</span>
       </a>
 
-      <a class="cert-card" href="assets/cert-datacom-ai-workplace.pdf" target="_blank" rel="noopener">
+      <a class="cert-card" data-reveal="scale" href="assets/cert-datacom-ai-workplace.pdf" target="_blank" rel="noopener">
         <span class="cert-card__issuer">Datacom</span>
         <span class="cert-card__title">Partnering with AI in the Workplace</span>
         <span class="cert-card__meta">Jul 2026 · Applied AI simulation</span>
         <span class="cert-card__open">View certificate ↗</span>
       </a>
 
-      <a class="cert-card" href="assets/cert-nul-career-readiness.pdf" target="_blank" rel="noopener">
+      <a class="cert-card" data-reveal="scale" href="assets/cert-nul-career-readiness.pdf" target="_blank" rel="noopener">
         <span class="cert-card__issuer">National Urban League</span>
         <span class="cert-card__title">Career Readiness Job Simulation</span>
         <span class="cert-card__meta">Jul 2026 · Professional skills</span>
         <span class="cert-card__open">View certificate ↗</span>
       </a>
 
-      <a class="cert-card" href="assets/cert-bclp-interview-success.pdf" target="_blank" rel="noopener">
+      <a class="cert-card" data-reveal="scale" href="assets/cert-bclp-interview-success.pdf" target="_blank" rel="noopener">
         <span class="cert-card__issuer">BCLP</span>
         <span class="cert-card__title">Interview Success Job Simulation</span>
         <span class="cert-card__meta">Jul 2026 · Client interview practice</span>
@@ -138,13 +153,13 @@
 
     </div>
 
-    <p class="cert-note">10 credentials in total · PDFs verified</p>
+    <p class="cert-note" data-reveal="fade">10 credentials in total · PDFs verified</p>
 
   </div>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap site-footer__grid">
+<footer class="site-footer" data-stagger="100">
+  <div class="wrap site-footer__grid" data-reveal="fade">
     <div class="site-footer__brand">
       <span class="site-footer__logo" aria-hidden="true">AP</span>
       <p class="site-footer__tagline">Open to internships, entry-level roles, collaboration and cybersecurity conversations.</p>
@@ -174,7 +189,7 @@
     </div>
   </div>
 
-  <div class="site-footer__base">
+  <div class="site-footer__base" data-reveal="fade">
     <div class="wrap">
       <span class="site-footer__copy">© 2026 Arka Patra</span>
       <span class="site-footer__place">Kolkata, India • Built with care</span>
@@ -183,6 +198,6 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=14" defer></script>
+<script src="assets/site.js?v=17" defer></script>
 </body>
 </html>
