@@ -2368,3 +2368,192 @@ html.motion-fallback [data-reveal].is-revealed {
     transition: none;
   }
 }
+
+/* ==========================================================================
+   Hanging portrait — About page
+   The About photograph is suspended from a small metal pin and key ring. The
+   print swings as one rigid piece from the photo's top centre, while the pin
+   and ring stay fixed to the wall. Everything here is scoped to the About
+   figure; no other page, section or motion layer is touched.
+   ========================================================================== */
+
+.about-hero__figure {
+  --about-photo-w: 386px;
+  --about-photo-h: 481px;
+  --about-photo-center: 193px;
+  --about-cap-gap: 14px;
+  --about-pivot-y: calc(var(--about-photo-h) + var(--about-cap-gap));
+  position: relative;
+  perspective: 1100px;
+  perspective-origin: var(--about-photo-center) 50%;
+}
+
+/* Where the 386px print is wider than its column the page already clips the
+   overflow on the body. The swing can still widen the document by a few
+   pixels, so clip the document horizontally too — on this page only. Nothing
+   visible changes; the print is cut by the viewport edge either way. */
+
+html:has(.about-hero) {
+  overflow-x: clip;
+}
+
+/* The print and its caption are separate boxes (the caption must stay a direct
+   child of the figure), so both rotate around the same physical point: the
+   centre of the photo's top edge. The print also sits above the rig, so the
+   ring's lower arc disappears behind the paper as if threaded through it. */
+
+.about-swing {
+  position: relative;
+  z-index: 1;
+  transform-origin: var(--about-photo-center) 0;
+}
+
+.about-hero__figure figcaption {
+  transform-origin: var(--about-photo-center) calc(-1 * var(--about-pivot-y));
+}
+
+/* Soft cast shadow, rendered once on a pseudo-element so the swing only
+   composites a transform and an opacity change. */
+
+.about-swing::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--about-photo-w);
+  height: var(--about-photo-h);
+  border-radius: 28px;
+  background: transparent;
+  box-shadow:
+    0 30px 36px -28px rgba(32, 30, 26, 0.6),
+    0 8px 18px -12px rgba(32, 30, 26, 0.24);
+  opacity: 0.82;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ---------------------------------------------------------- pin + ring ---- */
+
+.about-hang {
+  position: absolute;
+  left: var(--about-photo-center);
+  top: 0;
+  width: 44px;
+  height: 29px;
+  margin-left: -22px;
+  margin-top: -29px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.about-hang__pin {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 42% 36%,
+      #f5f2eb 0%,
+      #dfdad0 22%,
+      #beb9af 45%,
+      #928d84 64%,
+      #736f67 74%,
+      #979289 82%,
+      #c2bdb3 90%,
+      #6d6961 100%);
+  box-shadow:
+    0 1.5px 2.5px rgba(38, 35, 31, 0.45),
+    0 0 0 0.5px rgba(48, 45, 40, 0.45);
+  z-index: 2;
+}
+
+.about-hang__ring {
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  width: 30px;
+  height: 30px;
+  margin-left: -15px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle closest-side,
+      rgba(255, 255, 255, 0) 0 82%,
+      rgba(255, 255, 255, 0.5) 86%,
+      rgba(255, 255, 255, 0.04) 92%,
+      rgba(0, 0, 0, 0.38) 97%,
+      rgba(0, 0, 0, 0.5) 100%),
+    conic-gradient(from 210deg,
+      #4a4742 0deg,
+      #b0aba1 36deg,
+      #e8e4dc 70deg,
+      #7d7971 110deg,
+      #45423d 156deg,
+      #9d988e 204deg,
+      #dcd8d0 246deg,
+      #66625b 298deg,
+      #4a4742 360deg);
+  -webkit-mask: radial-gradient(circle closest-side, transparent 0 84%, #000 86%);
+  mask: radial-gradient(circle closest-side, transparent 0 84%, #000 86%);
+  filter:
+    drop-shadow(0 0 0.5px rgba(40, 38, 34, 0.6))
+    drop-shadow(0 1px 1.5px rgba(38, 35, 31, 0.45));
+  transform-origin: 50% 0;
+  z-index: 1;
+}
+
+/* ------------------------------------------------------------- animation --- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-swing,
+  .about-hero__figure figcaption {
+    animation:
+      about-breeze 13.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite,
+      about-drift 17.3s ease-in-out infinite;
+  }
+
+  .about-hang__ring {
+    animation: about-ring 9.7s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  }
+
+  .about-swing::before {
+    animation: about-print-shadow 13.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  }
+}
+
+@keyframes about-breeze {
+  0%   { transform: rotate(-0.12deg) rotateY(0.2deg); }
+  11%  { transform: rotate(1.05deg) rotateY(-0.9deg); }
+  25%  { transform: rotate(0.32deg) rotateY(-0.3deg); }
+  38%  { transform: rotate(-0.82deg) rotateY(0.7deg); }
+  51%  { transform: rotate(-0.18deg) rotateY(0.15deg); }
+  64%  { transform: rotate(0.9deg) rotateY(-0.7deg); }
+  77%  { transform: rotate(1.22deg) rotateY(-1deg); }
+  89%  { transform: rotate(0.24deg) rotateY(-0.2deg); }
+  100% { transform: rotate(-0.12deg) rotateY(0.2deg); }
+}
+
+@keyframes about-drift {
+  0%, 100% { rotate: 0deg; }
+  25% { rotate: 0.26deg; }
+  75% { rotate: -0.26deg; }
+}
+
+@keyframes about-ring {
+  0%, 100% { transform: rotate(-1.2deg); }
+  35% { transform: rotate(0.9deg); }
+  68% { transform: rotate(-0.4deg); }
+}
+
+@keyframes about-print-shadow {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.82; }
+  11% { transform: translate3d(-4px, 1px, 0); opacity: 0.9; }
+  25% { transform: translate3d(-1px, 0, 0); opacity: 0.85; }
+  38% { transform: translate3d(4px, 1px, 0); opacity: 0.88; }
+  51% { transform: translate3d(1px, 0, 0); opacity: 0.84; }
+  64% { transform: translate3d(-3px, 1px, 0); opacity: 0.89; }
+  77% { transform: translate3d(-5px, 1px, 0); opacity: 0.93; }
+  89% { transform: translate3d(-1px, 0, 0); opacity: 0.85; }
+}
