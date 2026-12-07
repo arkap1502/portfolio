@@ -2696,6 +2696,7 @@ html.motion-ready [data-reveal="line"].is-revealed {
 .showcase__plate {
   position: relative;
   display: flex;
+  flex: 1 1 auto;
   align-items: flex-end;
   justify-content: space-between;
   gap: 18px;

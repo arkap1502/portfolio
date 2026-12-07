@@ -222,7 +222,7 @@ Every page except Contact ends in the footer; Home's footer repeats the same rou
 
 ### 6.1 Home (`index.html`) — pine hero + sand sheet
 1. **Hero (one screen):** described in 3 "Home hero". Below 1024 it stacks: copy first, then the portrait card (max 470px) with the stats panel; mobile spacing is 24/28px with a 40px row gap so the hero still fits a 390 × 844 screen.
-2. **Selected work:** animated section rule, mono label `SELECTED WORK`, heading *Built to be checked, not trusted.*, one intro line, then the showcase — **UniBridge** as the full-width lead card (a screenshot of its landing page on the dark plate, with the mono index, the `UB` monogram and the category line kept around it; body right) and **Netraksha** and **URL Scanner** beneath it. Each card carries a mono category line with a clay status dot, the project title, its description as written on the Work page, the technology line where one is documented (UniBridge only), and real actions (Live demo, GitHub, View project). Below the grid, a **Full archive ↗** button to Work.
+2. **Selected work:** animated section rule, mono label `SELECTED WORK`, heading *Built to be checked, not trusted.*, one intro line, then the showcase — **UniBridge** as the full-width lead card (a screenshot of its landing page on the dark plate, with the mono index, the `UB` monogram and the category line kept around it; body right) and **Netraksha** and **URL Scanner** beneath it. **URL Scanner** carries a screenshot of its Sentinel ML page in the same framed treatment; **Netraksha** keeps its typographic plate (index, `NK` monogram, category) with no imagery, because no screenshot of that build is published. Plates grow to fill a stretched card, so a row of cards keeps one bottom edge. Each card carries a mono category line with a clay status dot, the project title, its description as written on the Work page, the technology line where one is documented (UniBridge only), and real actions (Live demo, GitHub, View project). Below the grid, a **Full archive ↗** button to Work.
 3. **Shell, "Ask the shell.":** label `SHELL`, heading, one line, then a `--black` terminal panel — mono title bar with a clay status dot, a scrollable log (`role="log"`), a prompt row (`arka@portfolio:~$`, input, **Run ↵**), one hint line and six command capsules. Commands: `help`, `whoami`, `skills`, `projects`, `certs`, `contact`, `open <name>`, `clear`, plus a `sudo` refusal. Every answer is built from the site's own record with `textContent`; the shell makes no network calls and has no system access.
 4. **Certificate portion** (the only entry point to certificates): label `CERTIFICATES`, heading *Credentials, verified.*, one line; the Thiranex card (preview + issuer + date + ID + View certificate ↗), then the Deloitte card; clay button **View all certificates ↗**.
 5. **About / Contact pair:** two `--pine-2` panels, each a label, heading, one line and a clay link.
@@ -299,6 +299,7 @@ One system, shared by every page, all of it transform/opacity only:
 | Scroll reveals | Every section | `data-reveal` values: `fade`, `up`, `left`, `right`, `row`, `scale`, `mask`, `media`, `chip`, `line`; `data-stagger` sets measured delays |
 | Section rules | Home, About | 1px hairline in the section gap that draws in with `scaleX` |
 | Card tilt | Featured project, showcase cards | ≤ 3.2° on fine pointers only |
+| Showcase screenshot | UniBridge and URL Scanner plates | 1.02 scale on fine pointers only |
 | Magnetic buttons | Every `.btn` | ≤ 8px pull toward the cursor, easing back on leave |
 | Nav indicator | Every page | 1px line that slides between Work / About / Contact and rests on the current page |
 | Image parallax | Certificate previews | ≤ 14px counter-drift inside a clipped frame |
@@ -379,6 +380,10 @@ assets/hero-particles.js WebGL portrait particle field (Home only)
 assets/arka-patra.webp   Portrait
 assets/cert-thiranex-preview.webp
                          Thiranex certificate preview
+assets/unibridge-preview.webp
+                         UniBridge showcase plate screenshot
+assets/url-scanner-preview.webp
+                         URL Scanner showcase plate screenshot
 assets/favicon.svg       Wordmark mark
 assets/Arka_Patra_CV2.pdf
                          Downloadable résumé

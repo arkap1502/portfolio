@@ -52,6 +52,10 @@ assets/hero-particles.js WebGL portrait particle field (Home only)
 assets/arka-patra.webp   Portrait
 assets/cert-thiranex-preview.webp
                          Thiranex certificate preview
+assets/unibridge-preview.webp
+                         UniBridge showcase plate screenshot
+assets/url-scanner-preview.webp
+                         URL Scanner showcase plate screenshot
 assets/favicon.svg       Wordmark mark
 assets/Arka_Patra_CV2.pdf
                          Downloadable résumé
