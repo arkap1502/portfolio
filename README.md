@@ -6,11 +6,11 @@ The interface follows the page-by-page design in `DESIGN.md`: a pine home page, 
 
 ## Pages
 
-- [Home](index.html) — pine hero with portrait, builds badge and stats, selected work, the certificate portion (internship + Deloitte) and an about/contact pair
+- [Home](index.html) — hero with the WebGL portrait field, selected work showcase, the certificate portion (internship + Deloitte) and an about/contact pair
 - [Work](projects.html) — featured UniBridge and the six-row project ledger
-- [About](about.html) — hero, marquee strip, profile and record, the working skills matrix with related-builds readout, technical skills ledger and the five-level journey
+- [About](about.html) — hero, marquee strip, profile and record, the working skills matrix with related-builds readout and highlighted projects, technical skills ledger and the five-level journey timeline
 - [Certificates](certificates.html) — the Thiranex internship certificate first, the Deloitte cyber job simulation second, then eight more credentials
-- [Contact](contact.html) — direct links and a validated message form
+- [Contact](contact.html) — availability indicator, copy-email card, direct links and a validated message form
 
 ## Design system
 
@@ -29,8 +29,8 @@ Then open <http://localhost:8000>.
 
 ## Performance notes
 
-- One stylesheet and one deferred script for the whole site; no libraries, no web fonts requested from a third party.
-- No blur filters, no canvas, no continuous animations. Hover and focus states only, all disabled for `prefers-reduced-motion`.
+- One stylesheet and one deferred script for the whole site, plus the Home-only particle field; no libraries, no web fonts requested from a third party.
+- Motion is transform/opacity only and disabled for `prefers-reduced-motion`; the particle field picks its point count from device memory, core count and width, and stops requesting frames when the field is at rest.
 - Images are WebP, served at their display size, and the certificate preview and portrait are sized in the markup to avoid layout shift.
 
 ## Project structure
@@ -42,8 +42,10 @@ about.html               Profile, skills matrix, technical ledger, journey
 certificates.html        Internship and Deloitte credentials plus the vault
 contact.html             Direct links and message form
 
-assets/css/site.css      Tokens per page palette, components, layouts, responsive rules
-assets/site.js           Mobile menu, skill readout and contact form
+assets/css/site.css      Tokens per page palette, components, layouts, motion, responsive rules
+assets/site.js           Mobile menu, skill readout, nav indicator, magnetic buttons,
+                         image parallax, page fade, contact form, copy-email
+assets/hero-particles.js WebGL portrait particle field (Home only)
 assets/arka-patra.webp   Portrait
 assets/cert-thiranex-preview.webp
                          Thiranex certificate preview

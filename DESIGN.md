@@ -220,7 +220,7 @@ Every page except Contact ends in the footer; Home's footer repeats the same rou
 
 ### 6.1 Home (`index.html`) — pine hero + sand sheet
 1. **Hero (one screen):** described in 3 "Home hero". Below 1024 it stacks: copy first, then the portrait card (max 470px) with the stats panel; mobile spacing is 24/28px with a 40px row gap so the hero still fits a 390 × 844 screen.
-2. **Selected work:** mono label `SELECTED WORK`, heading *Built to be checked, not trusted.*, one `--pine-2` panel with the `FEATURED` label, **UniBridge**, description, tech line (mono, sage), and a clay **View project ↗** button.
+2. **Selected work:** animated section rule, mono label `SELECTED WORK`, heading *Built to be checked, not trusted.*, one intro line, then the showcase — **UniBridge** as the full-width lead card (typographic plate left, body right) and **Netraksha** and **URL Scanner** beneath it. Each card carries a mono category line with a clay status dot, the project title, its description as written on the Work page, the technology line where one is documented (UniBridge only), and real actions (Live demo, GitHub, View project). Below the grid, a **Full archive ↗** button to Work.
 3. **Certificate portion** (the only entry point to certificates): label `CERTIFICATES`, heading *Credentials, verified.*, one line; the Thiranex card (preview + issuer + date + ID + View certificate ↗), then the Deloitte card; clay button **View all certificates ↗**.
 4. **About / Contact pair:** two `--pine-2` panels, each a label, heading, one line and a clay link.
 5. **Footer.**
@@ -261,7 +261,7 @@ Order: hero, marquee strip, profile and record, **skills matrix**, **technical s
    | Tools | VS Code, Git, GitHub, Vercel, Render, Microsoft Office |
    | Soft skills | Problem solving, Communication, Teamwork, Logical thinking, Continuous learning |
 
-6. **Journey:** a ledger of five numbered rows (mono index, Arial 700 title, one line each).
+6. **Journey:** a timeline — a 1px spine at the left with a hollow node per row, mono index, Arial 700 title and one line each. The five rows keep their original order, wording and numbering; each row reveals in sequence as the section rises.
 7. **Footer.**
 
 ### 6.4 Certificates (`certificates.html`) — brutalist
@@ -269,7 +269,7 @@ Black nav band, mono `← BACK TO HOME`, title **CERTIFICATES**, Main card 1: Th
 
 ### 6.5 Contact (`contact.html`) — pine and lime
 - **No footer on this page.**
-- Left column: mono label `CONTACT / 06`; Calibri **Let's build** (`--text-c`) over Cambria Italic **something secure.** (`--lime`); intro *Open to internships, entry-level roles, collaboration and cybersecurity conversations.* in `--sage`; a link ledger below (rows about 67px; mono label, Calibri 18px value, lime ↗ at the right end, 1px dark-green rules): `EMAIL arkap1502@gmail.com`, `GITHUB github.com/arkap1502`, `LINKEDIN linkedin.com/in/arka-patra-579110422`.
+- Left column: mono label `CONTACT / 06`; Calibri **Let's build** (`--text-c`) over Cambria Italic **something secure.** (`--lime`); intro *Open to internships, entry-level roles, collaboration and cybersecurity conversations.* in `--sage`; an availability pill with a pulsing clay dot (`Open to work · 2026`); the **email card** — bordered panel with the address and a **Copy email** capsule that writes to the clipboard and announces `Copied` in its own status line, falling back to a legacy copy on engines without the Clipboard API; then the link ledger (rows about 67px; mono label, Calibri 18px value, lime ↗ at the right end, 1px dark-green rules) for `GITHUB github.com/arkap1502` and `LINKEDIN linkedin.com/in/arka-patra-579110422`.
 - Right: form panel `--panel` fill, 1px border, 40–44px padding. Mono labels `SEND A MESSAGE`, `NAME`, `EMAIL`, `MESSAGE`; fields in `--field` with a 1px `--field-border` (name and email 57px tall, message 100px); lime submit **Send message →**.
 - Validation messages in `--text-c` with a lime marker (clay marker on send failure).
 
@@ -277,7 +277,28 @@ Black nav band, mono `← BACK TO HOME`, title **CERTIFICATES**, Main card 1: Th
 
 ## 7. Motion and accessibility
 
-- Hover and focus states only, plus the Home scroll transition in section 8. No parallax, no canvas; the marquee strip is static.
+- Hover and focus states, the Home scroll transition in section 8, and the motion layer below. The marquee strip is static.
+
+### 7.1 Motion layer
+
+One system, shared by every page, all of it transform/opacity only:
+
+| Effect | Where | Notes |
+|---|---|---|
+| Opening sequence | Home, once per session | Unchanged; the hero's particle and reveal layers wait for it to clean up |
+| WebGL portrait field | Home hero | ~18k–90k points sampled from the portrait, cursor displacement with spring-back, adaptive count by cores/memory/width, sleeps at rest |
+| Scroll reveals | Every section | `data-reveal` values: `fade`, `up`, `left`, `right`, `row`, `scale`, `mask`, `media`, `chip`, `line`; `data-stagger` sets measured delays |
+| Section rules | Home, About | 1px hairline in the section gap that draws in with `scaleX` |
+| Card tilt | Featured project, showcase cards | ≤ 3.2° on fine pointers only |
+| Magnetic buttons | Every `.btn` | ≤ 8px pull toward the cursor, easing back on leave |
+| Nav indicator | Every page | 1px line that slides between Work / About / Contact and rests on the current page |
+| Image parallax | Certificate previews | ≤ 14px counter-drift inside a clipped frame |
+| Page transitions | Internal links | 0.22s fade of `main` and footer on the way out |
+| Status dots | Hero bar, showcase, Contact | Slow pulse ring, no neon |
+
+- A reveal releases its animation once it has played (`is-settled`), so the element's own `transform` is free for tilt and magnetism.
+- `html` and `body` clip horizontally, so a horizontal reveal can never widen the document.
+- Every effect is off under `prefers-reduced-motion`, and `html.motion-fallback` restores all revealed surfaces if the script never arrives.
 - Everything animated is disabled under `prefers-reduced-motion: reduce`.
 - Visible focus ring on every interactive element; skip-to-content link; semantic landmarks; labelled form fields; alt text on every image.
 - Hover rules for the nav links are scoped with `:not(.nav-cv)` so the Resume capsule keeps its own fill/text pair on hover.
@@ -338,7 +359,10 @@ certificates.html        Certificates (internship, Deloitte, vault, footer)
 contact.html             Contact (no footer)
 
 assets/css/site.css      Tokens per page palette, components, layouts, scroll stage, footer, responsive rules
-assets/site.js           Mobile menu, hero scroll scrub, skills readout, contact form
+assets/site.js           Mobile menu, hero scroll scrub, skills readout, nav indicator,
+                         magnetic buttons, image parallax, page fade, contact form,
+                         copy-email
+assets/hero-particles.js WebGL portrait particle field (Home only)
 assets/arka-patra.webp   Portrait
 assets/cert-thiranex-preview.webp
                          Thiranex certificate preview

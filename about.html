@@ -22,7 +22,7 @@
   } catch (error) {}
 })();
 </script>
-<link rel="stylesheet" href="assets/css/site.css?v=31">
+<link rel="stylesheet" href="assets/css/site.css?v=32">
 </head>
 <body class="page-brutal" id="top">
 
@@ -84,6 +84,7 @@
   <div class="wrap">
 
     <section class="section" id="profile" aria-labelledby="profileTitle">
+      <span class="section-rule" data-reveal="line" aria-hidden="true"></span>
       <p class="label section-label" data-reveal="fade">Profile and record</p>
       <h2 class="section-title" id="profileTitle" data-reveal="mask">A short record.</h2>
 
@@ -129,6 +130,7 @@
     </section>
 
     <section class="section" id="skills" aria-labelledby="matrixTitle">
+      <span class="section-rule" data-reveal="line" aria-hidden="true"></span>
       <p class="label section-label" data-reveal="fade">Skills</p>
       <h2 class="section-title" id="matrixTitle" data-reveal="mask">A working matrix.</h2>
       <p class="section-line" data-reveal="up">Every capability is tied to a build you can open. Select a badge to see the builds that use it.</p>
@@ -214,6 +216,7 @@
     </section>
 
     <section class="section" id="technical-skills" aria-labelledby="techTitle">
+      <span class="section-rule" data-reveal="line" aria-hidden="true"></span>
       <p class="label section-label" data-reveal="fade">Technical skills</p>
       <h2 class="section-title" id="techTitle" data-reveal="mask">The stack behind the builds.</h2>
       <p class="section-line" data-reveal="up">Grouped the way it reads on my CV — languages, platforms and tools.</p>
@@ -295,38 +298,42 @@
     </section>
 
     <section class="section" id="journey" aria-labelledby="journeyTitle">
+      <span class="section-rule" data-reveal="line" aria-hidden="true"></span>
       <p class="label section-label" data-reveal="fade">Journey</p>
       <h2 class="section-title" id="journeyTitle" data-reveal="mask">Five levels, one direction.</h2>
 
-      <div class="ledger journey">
-        <div class="ledger__rows" data-stagger="70">
-          <div class="ledger__row" data-reveal="left">
-            <span class="ledger__no">01</span>
-            <span class="ledger__project">Fundamentals</span>
-            <span class="ledger__what">Core security concepts and safe habits.</span>
-          </div>
-          <div class="ledger__row" data-reveal="left">
-            <span class="ledger__no">02</span>
-            <span class="ledger__project">Networks &amp; Linux</span>
-            <span class="ledger__what">How systems talk and how to read them.</span>
-          </div>
-          <div class="ledger__row" data-reveal="left">
-            <span class="ledger__no">03</span>
-            <span class="ledger__project">Web security</span>
-            <span class="ledger__what">Attacks, defences and hardened builds.</span>
-          </div>
-          <div class="ledger__row" data-reveal="left">
-            <span class="ledger__no">04</span>
-            <span class="ledger__project">Builds &amp; tools</span>
-            <span class="ledger__what">Scanners, inspectors and utilities.</span>
-          </div>
-          <div class="ledger__row" data-reveal="left">
-            <span class="ledger__no">05</span>
-            <span class="ledger__project">AI-powered security</span>
-            <span class="ledger__what">Models that detect and explain threats.</span>
-          </div>
-        </div>
-      </div>
+      <ol class="timeline" data-stagger="90">
+        <li class="timeline__item" data-reveal="left">
+          <span class="timeline__node" aria-hidden="true"></span>
+          <span class="timeline__no">01</span>
+          <h3 class="timeline__title">Fundamentals</h3>
+          <p class="timeline__what">Core security concepts and safe habits.</p>
+        </li>
+        <li class="timeline__item" data-reveal="left">
+          <span class="timeline__node" aria-hidden="true"></span>
+          <span class="timeline__no">02</span>
+          <h3 class="timeline__title">Networks &amp; Linux</h3>
+          <p class="timeline__what">How systems talk and how to read them.</p>
+        </li>
+        <li class="timeline__item" data-reveal="left">
+          <span class="timeline__node" aria-hidden="true"></span>
+          <span class="timeline__no">03</span>
+          <h3 class="timeline__title">Web security</h3>
+          <p class="timeline__what">Attacks, defences and hardened builds.</p>
+        </li>
+        <li class="timeline__item" data-reveal="left">
+          <span class="timeline__node" aria-hidden="true"></span>
+          <span class="timeline__no">04</span>
+          <h3 class="timeline__title">Builds &amp; tools</h3>
+          <p class="timeline__what">Scanners, inspectors and utilities.</p>
+        </li>
+        <li class="timeline__item" data-reveal="left">
+          <span class="timeline__node" aria-hidden="true"></span>
+          <span class="timeline__no">05</span>
+          <h3 class="timeline__title">AI-powered security</h3>
+          <p class="timeline__what">Models that detect and explain threats.</p>
+        </li>
+      </ol>
     </section>
 
   </div>
@@ -372,6 +379,6 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=17" defer></script>
+<script src="assets/site.js?v=18" defer></script>
 </body>
 </html>

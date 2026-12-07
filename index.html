@@ -36,7 +36,7 @@
   } catch (error) {}
 })();
 </script>
-<link rel="stylesheet" href="assets/css/site.css?v=31">
+<link rel="stylesheet" href="assets/css/site.css?v=32">
 </head>
 <body class="page-brutal" id="top">
 
@@ -139,18 +139,73 @@
   <div class="home-flow">
 
   <section class="wrap home-section" aria-labelledby="workTitle" data-stagger="90">
+    <span class="section-rule" data-reveal="line" aria-hidden="true"></span>
     <p class="label home-hero__label" data-reveal="fade">Selected work</p>
     <h2 id="workTitle" data-reveal="mask">Built to be checked, not trusted.</h2>
-    <div class="panel-pine" style="margin-top:34px" data-reveal="scale">
-      <p class="label">Featured</p>
-      <h3>UniBridge</h3>
-      <p>Connects students, colleges and placement cells in one platform — resumes, daily practice and job matching. Built secure by default with Argon2id passwords, server-side sessions and role-based access.</p>
-      <p class="tech">Next.js · TypeScript · Prisma · PostgreSQL · Argon2id</p>
-      <a class="btn btn--solid" href="projects.html#project-unibridge">View project <span aria-hidden="true">↗</span></a>
+    <p class="home-section__sub" data-reveal="up">Three builds lead the archive — a campus platform, a screening engine and a link scanner. The rest of the ledger lives on the Work page.</p>
+
+    <div class="showcase" data-stagger="110">
+
+      <article class="showcase__card showcase__card--lead" data-reveal="scale" data-tilt>
+        <div class="showcase__plate" aria-hidden="true">
+          <span class="showcase__index">01</span>
+          <span class="showcase__mark">UB</span>
+          <span class="showcase__plate-meta">Campus platform</span>
+        </div>
+        <div class="showcase__body">
+          <p class="showcase__meta"><span class="status-dot" aria-hidden="true"></span>Featured · Full-stack</p>
+          <h3 class="showcase__title">UniBridge</h3>
+          <p class="showcase__desc">Connects students, colleges and placement cells in one platform — resumes, daily practice and job matching. Built secure by default with Argon2id passwords, server-side sessions and role-based access.</p>
+          <p class="showcase__tech">Next.js · TypeScript · Prisma · PostgreSQL · Argon2id</p>
+          <div class="showcase__actions">
+            <a class="showcase__link" href="https://uni-bridge-psi.vercel.app/" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
+            <a class="showcase__link" href="https://github.com/arkap1502/UniBridge" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+            <a class="showcase__link" href="projects.html#project-unibridge">View project <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="showcase__card" data-reveal="up" data-tilt>
+        <div class="showcase__plate" aria-hidden="true">
+          <span class="showcase__index">02</span>
+          <span class="showcase__mark">NK</span>
+          <span class="showcase__plate-meta">Screening</span>
+        </div>
+        <div class="showcase__body">
+          <p class="showcase__meta"><span class="status-dot" aria-hidden="true"></span>Security · Applied AI · SIH 2026</p>
+          <h3 class="showcase__title">Netraksha</h3>
+          <p class="showcase__desc">AI fake-identity and document screening.</p>
+          <div class="showcase__actions">
+            <a class="showcase__link" href="projects.html#project-netraksha">View project <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="showcase__card" data-reveal="up" data-tilt>
+        <div class="showcase__plate" aria-hidden="true">
+          <span class="showcase__index">03</span>
+          <span class="showcase__mark">US</span>
+          <span class="showcase__plate-meta">Threat detection</span>
+        </div>
+        <div class="showcase__body">
+          <p class="showcase__meta"><span class="status-dot" aria-hidden="true"></span>Security · Deployed tool</p>
+          <h3 class="showcase__title">URL Scanner</h3>
+          <p class="showcase__desc">Scores a link for phishing risk and traces its hosting IP.</p>
+          <div class="showcase__actions">
+            <a class="showcase__link" href="https://sentinel-ml-isuc.onrender.com/" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
+            <a class="showcase__link" href="https://github.com/arkap1502/URL-Scanner" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+            <a class="showcase__link" href="projects.html#project-url-scanner">View project <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+
     </div>
+
+    <a class="btn btn--ghost" href="projects.html" data-reveal="fade">Full archive <span aria-hidden="true">↗</span></a>
   </section>
 
   <section class="wrap home-section home-certs" id="certificates" aria-labelledby="certTitle" data-stagger="80">
+    <span class="section-rule" data-reveal="line" aria-hidden="true"></span>
     <p class="label home-hero__label" data-reveal="fade">Certificates</p>
     <h2 id="certTitle" data-reveal="mask">Credentials, verified.</h2>
     <p class="home-section__sub" data-reveal="up">The internship certificate leads the record, with the Deloitte cyber job simulation right behind it.</p>
@@ -158,8 +213,8 @@
     <div class="home-certs__list" data-stagger="100">
 
       <article class="pine-card pine-card--wide" data-reveal="scale">
-        <a href="assets/Thiranex_Certificate_Arka_Patra_THX-AUG0426-563.pdf" target="_blank" rel="noopener" aria-label="Open the Thiranex internship certificate PDF">
-          <img src="assets/cert-thiranex-preview.webp" alt="Thiranex certificate of achievement awarded to Arka Patra for completing a cyber security internship" width="1287" height="910" loading="lazy" decoding="async">
+        <a class="parallax-frame" href="assets/Thiranex_Certificate_Arka_Patra_THX-AUG0426-563.pdf" target="_blank" rel="noopener" aria-label="Open the Thiranex internship certificate PDF">
+          <img src="assets/cert-thiranex-preview.webp" alt="Thiranex certificate of achievement awarded to Arka Patra for completing a cyber security internship" width="1287" height="910" loading="lazy" decoding="async" data-parallax="1">
         </a>
         <div>
           <p class="pine-card__issuer">Thiranex Skill Development &amp; Future Tech</p>
@@ -242,7 +297,7 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=17" defer></script>
+<script src="assets/site.js?v=18" defer></script>
 <script src="assets/hero-particles.js?v=4" defer></script>
 </body>
 </html>

@@ -55,8 +55,14 @@
         if (node.classList.contains('is-revealed')) return;
         observer.unobserve(node);
         node.style.willChange = 'opacity, transform';
-        node.addEventListener('animationend', function () {
+        node.addEventListener('animationend', function (event) {
+          if (event.target !== node) return;
           node.style.willChange = '';
+          /* The reveal fills forwards, and an animation's transform outranks
+             the element's own declarations — so a card would stay pinned to
+             the keyframe and its tilt could never run. Once the entrance has
+             played, hand the transform back to the element. */
+          node.classList.add('is-settled');
         }, { once: true });
         node.classList.add('is-revealed');
       }
@@ -114,7 +120,7 @@
           revealNodes.forEach(function (node) {
             node.style.removeProperty('--reveal-delay');
             node.style.willChange = '';
-            node.classList.add('is-revealed');
+            node.classList.add('is-revealed', 'is-settled');
           });
         });
       }
@@ -618,6 +624,45 @@
     });
   }
 
+  /* Related-build highlighting: the USED IN line of every column marks the
+     builds the selected skill points at, and dims the rest. The mapping is
+     the same one the readout uses, so the two can never disagree. */
+  var usedLinks = Array.prototype.slice.call(document.querySelectorAll('.matrix__used a'));
+
+  function clearUsed() {
+    usedLinks.forEach(function (link) {
+      link.classList.remove('is-related', 'is-dimmed');
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.matrix__col.is-active'), function (column) {
+      column.classList.remove('is-active');
+    });
+  }
+
+  function highlightUsed(ids) {
+    clearUsed();
+    if (!ids.length) return;
+
+    var related = [];
+
+    ids.forEach(function (id) {
+      var build = builds[id];
+      if (!build) return;
+      usedLinks.forEach(function (link) {
+        if (link.getAttribute('href') !== build.href) return;
+        link.classList.add('is-related');
+        related.push(link);
+      });
+    });
+
+    usedLinks.forEach(function (link) {
+      if (related.indexOf(link) === -1) link.classList.add('is-dimmed');
+    });
+
+    if (related.length && related[0].closest('.matrix__col')) {
+      related[0].closest('.matrix__col').classList.add('is-active');
+    }
+  }
+
   if (chips.length && readoutName && readoutBody) {
     chips.forEach(function (chip) {
       chip.addEventListener('click', function () {
@@ -625,6 +670,7 @@
 
         if (active) {
           resetReadout();
+          clearUsed();
           return;
         }
 
@@ -640,14 +686,284 @@
         }
 
         renderBuilds(ids);
+        highlightUsed(ids);
       });
     });
 
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape' && readoutName.textContent !== DEFAULT_NAME) {
         resetReadout();
+        clearUsed();
         var selected = document.querySelector('.chip-btn[aria-pressed="true"]');
         if (selected) selected.focus();
+      }
+    });
+  }
+
+  /* ------------------------------------------------ premium interactions */
+
+  /* Magnetic buttons, the nav indicator, image parallax and the page-leave
+     fade. All of it is bound only when motion is welcome; every listener is
+     passive, every write is batched into one frame, and every write lands on
+     a transform or an opacity so nothing here triggers layout. */
+
+  (function () {
+    var root = document.documentElement;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+    var teardown = [];
+    var bound = false;
+
+    function on(target, type, handler, options) {
+      target.addEventListener(type, handler, options);
+      teardown.push(function () { target.removeEventListener(type, handler, options); });
+    }
+
+    /* ------------------------------------------------ magnetic buttons */
+
+    var magnets = Array.prototype.slice.call(document.querySelectorAll('.btn'));
+
+    magnets.forEach(function (button) {
+      var frame = 0;
+      var x = 0;
+      var y = 0;
+
+      function paint() {
+        frame = 0;
+        button.style.setProperty('--mag-x', x.toFixed(1) + 'px');
+        button.style.setProperty('--mag-y', y.toFixed(1) + 'px');
+      }
+
+      on(button, 'pointermove', function (event) {
+        if (!fine.matches || reduced.matches) return;
+        var box = button.getBoundingClientRect();
+        if (!box.width || !box.height) return;
+
+        x = ((event.clientX - box.left) / box.width - 0.5) * 8;
+        y = ((event.clientY - box.top) / box.height - 0.5) * 6;
+
+        if (!frame) frame = window.requestAnimationFrame(paint);
+      }, { passive: true });
+
+      on(button, 'pointerleave', function () {
+        if (frame) {
+          window.cancelAnimationFrame(frame);
+          frame = 0;
+        }
+        button.style.setProperty('--mag-x', '0px');
+        button.style.setProperty('--mag-y', '0px');
+      });
+    });
+
+    /* -------------------------------------------------- nav indicator */
+
+    var navLinks = document.querySelector('.nav-links');
+
+    if (navLinks) {
+      var items = Array.prototype.slice.call(
+        navLinks.querySelectorAll('a:not(.nav-cv)')
+      );
+      var indicator = document.createElement('span');
+      indicator.className = 'nav-indicator';
+      indicator.setAttribute('aria-hidden', 'true');
+      navLinks.appendChild(indicator);
+      navLinks.classList.add('has-indicator');
+
+      var current = null;
+
+      items.forEach(function (link) {
+        if (link.getAttribute('aria-current') === 'page') current = link;
+      });
+
+      function moveTo(link) {
+        if (!link) {
+          indicator.classList.remove('is-visible');
+          return;
+        }
+        var box = link.getBoundingClientRect();
+        var base = navLinks.getBoundingClientRect();
+        indicator.style.setProperty('--nav-x', (box.left - base.left + box.width / 2).toFixed(1) + 'px');
+        indicator.style.setProperty('--nav-y', (box.top - base.top + box.height + 7).toFixed(1) + 'px');
+        indicator.style.setProperty('--nav-w', Math.max(box.width, 18).toFixed(1) + 'px');
+        indicator.classList.add('is-visible');
+      }
+
+      items.forEach(function (link) {
+        on(link, 'pointerenter', function () { moveTo(link); }, { passive: true });
+        on(link, 'focus', function () { moveTo(link); });
+      });
+
+      on(navLinks, 'pointerleave', function () { moveTo(current); });
+
+      function place() { moveTo(current); }
+      on(window, 'resize', place, { passive: true });
+      place();
+    }
+
+    /* -------------------------------------------------- image parallax */
+
+    var frames = Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
+
+    if (frames.length) {
+      var depth = 14;
+      var parallaxQueued = false;
+      var lastY = [];
+
+      function paintParallax() {
+        parallaxQueued = false;
+        var viewport = window.innerHeight || 1;
+
+        frames.forEach(function (img, index) {
+          var box = img.parentNode.getBoundingClientRect();
+          if (box.bottom < -200 || box.top > viewport + 200) return;
+
+          /* -1 at the top of the travel, 1 at the bottom, 0 mid-screen. */
+          var mid = box.top + box.height / 2;
+          var progress = Math.min(Math.max((mid - viewport / 2) / viewport, -1), 1);
+          var shift = Math.round(-progress * depth * 2) / 2;
+
+          if (lastY[index] === shift) return;
+          lastY[index] = shift;
+          img.style.setProperty('--px-y', shift + 'px');
+        });
+      }
+
+      function queueParallax() {
+        if (parallaxQueued) return;
+        parallaxQueued = true;
+        window.requestAnimationFrame(paintParallax);
+      }
+
+      on(window, 'scroll', queueParallax, { passive: true });
+      on(window, 'resize', function () { lastY = []; queueParallax(); }, { passive: true });
+      queueParallax();
+    }
+
+    /* ------------------------------------------------ page transitions */
+
+    var leaving = false;
+
+    function isInternal(anchor) {
+      if (!anchor || anchor.target === '_blank') return false;
+      if (anchor.hasAttribute('download')) return false;
+
+      var href = anchor.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#') return false;
+      if (href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0) return false;
+
+      var url;
+      try { url = new URL(href, window.location.href); } catch (error) { return false; }
+      if (url.origin !== window.location.origin) return false;
+      if (url.pathname === window.location.pathname && url.hash) return false;
+
+      return true;
+    }
+
+    function leave(anchor, event) {
+      if (leaving || reduced.matches) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+      leaving = true;
+      root.classList.add('is-page-leaving');
+
+      /* The navigation still happens through the link itself; this only
+         gives the outgoing page a moment to fade before it is replaced. */
+      window.setTimeout(function () {
+        root.classList.remove('is-page-leaving');
+        leaving = false;
+      }, 1400);
+    }
+
+    on(document, 'click', function (event) {
+      if (event.defaultPrevented || event.button !== 0) return;
+      var anchor = event.target && event.target.closest ? event.target.closest('a[href]') : null;
+      if (!isInternal(anchor)) return;
+      leave(anchor, event);
+    });
+
+    /* Returning through the back/forward cache must never land on a faded
+       page. */
+    on(window, 'pageshow', function () {
+      root.classList.remove('is-page-leaving');
+      leaving = false;
+    });
+
+    /* ---------------------------------------------- reduced-motion exit */
+
+    if (reduced.addEventListener) {
+      on(reduced, 'change', function () {
+        if (!reduced.matches) return;
+        magnets.forEach(function (button) {
+          button.style.removeProperty('--mag-x');
+          button.style.removeProperty('--mag-y');
+        });
+        frames.forEach(function (img) { img.style.removeProperty('--px-y'); });
+      });
+    }
+
+    bound = true;
+
+    /* Exposed for the failsafe below, which drops every new effect if the
+       layer ever has to stand down. */
+    window.__apTeardown = function () {
+      if (!bound) return;
+      bound = false;
+      teardown.forEach(function (off) { off(); });
+      teardown = [];
+      root.classList.remove('is-page-leaving');
+    };
+  })();
+
+  /* ------------------------------------------------------- copy email */
+
+  var copyButton = document.getElementById('copyEmail');
+  var copyStatus = document.getElementById('copyStatus');
+
+  if (copyButton && copyStatus) {
+    var copyLabel = copyButton.querySelector('.contact-mail__copy-label');
+    var copyTimer = 0;
+
+    copyButton.addEventListener('click', function () {
+      var value = copyButton.dataset.copy || '';
+      if (!value) return;
+
+      function confirmCopy(ok) {
+        copyButton.classList.toggle('is-copied', ok);
+        copyStatus.textContent = ok
+          ? 'Copied — ' + value + ' is on your clipboard.'
+          : 'Copy failed. Select the address above instead.';
+        if (copyLabel) copyLabel.textContent = ok ? 'Copied' : 'Copy email';
+
+        window.clearTimeout(copyTimer);
+        copyTimer = window.setTimeout(function () {
+          copyButton.classList.remove('is-copied');
+          if (copyLabel) copyLabel.textContent = 'Copy email';
+          copyStatus.textContent = '';
+        }, 2600);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(function () {
+          confirmCopy(true);
+        }, function () {
+          confirmCopy(false);
+        });
+        return;
+      }
+
+      /* Older engines: a hidden field and the legacy command. */
+      try {
+        var field = document.createElement('textarea');
+        field.value = value;
+        field.setAttribute('readonly', '');
+        field.style.cssText = 'position:absolute;left:-9999px;top:0;';
+        document.body.appendChild(field);
+        field.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(field);
+        confirmCopy(ok);
+      } catch (error) {
+        confirmCopy(false);
       }
     });
   }

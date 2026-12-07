@@ -22,7 +22,7 @@
   } catch (error) {}
 })();
 </script>
-<link rel="stylesheet" href="assets/css/site.css?v=31">
+<link rel="stylesheet" href="assets/css/site.css?v=32">
 </head>
 <body class="page-brutal page-dark" id="top">
 
@@ -61,12 +61,21 @@
       <h1 class="contact-title" data-reveal="mask">Let’s build <em>something secure.</em></h1>
       <p class="contact-intro" data-reveal="up" data-delay="90">Open to internships, entry-level roles, collaboration and cybersecurity conversations.</p>
 
+      <p class="contact-status" data-reveal="fade" data-delay="140"><span class="status-dot" aria-hidden="true"></span>Open to work · 2026</p>
+
+      <div class="contact-mail" data-reveal="up" data-delay="170">
+        <p class="label contact-mail__label">Email</p>
+        <div class="contact-mail__row">
+          <a class="contact-mail__value" href="mailto:arkap1502@gmail.com">arkap1502@gmail.com</a>
+          <button class="contact-mail__copy" id="copyEmail" type="button" data-copy="arkap1502@gmail.com" aria-label="Copy email address arkap1502@gmail.com">
+            <span class="contact-mail__copy-label">Copy email</span>
+            <span class="contact-mail__icon" aria-hidden="true">⧉</span>
+          </button>
+        </div>
+        <p class="contact-mail__status" id="copyStatus" role="status" aria-live="polite"></p>
+      </div>
+
       <div class="link-ledger" data-stagger="70">
-        <a href="mailto:arkap1502@gmail.com" data-reveal="row">
-          <span class="label">Email</span>
-          <span class="value">arkap1502@gmail.com</span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
         <a href="https://github.com/arkap1502" target="_blank" rel="noopener" data-reveal="row">
           <span class="label">GitHub</span>
           <span class="value">github.com/arkap1502</span>
@@ -146,6 +155,6 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=17" defer></script>
+<script src="assets/site.js?v=18" defer></script>
 </body>
 </html>
