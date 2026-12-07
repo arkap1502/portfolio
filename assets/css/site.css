@@ -2735,6 +2735,42 @@ html.motion-ready [data-reveal="line"].is-revealed {
   text-align: right;
 }
 
+/* The lead plate carries a real screenshot of the build; the mono index, the
+   monogram and the category line keep the plate's own identity around it. */
+.showcase__plate--shot {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+  padding: 44px 18px 18px;
+}
+
+.showcase__shot {
+  display: block;
+  align-self: center;
+  width: 100%;
+  max-width: 460px;
+  margin: auto 0;
+  border: 1px solid rgba(245, 241, 234, 0.18);
+  overflow: hidden;
+}
+
+.showcase__shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.55s var(--motion-ease);
+}
+
+.showcase__plate-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  width: 100%;
+  padding-top: 16px;
+}
+
 .showcase__body {
   display: flex;
   flex-direction: column;
@@ -2815,6 +2851,7 @@ html.motion-ready [data-reveal="line"].is-revealed {
     transform: translate3d(5px, -3px, 0);
     color: var(--clay);
   }
+  .showcase__card:hover .showcase__shot img { transform: scale(1.02); }
 }
 
 /* -------------------------------------------------------- journey line --- */
@@ -3077,6 +3114,7 @@ html.is-page-leaving .site-footer { opacity: 0; }
     border-right: 0;
     border-bottom: 1px solid var(--black);
   }
+  .showcase__plate--shot { padding: 48px 24px 20px; }
 
   .cert .parallax-frame { max-width: 520px; }
 }
@@ -3100,6 +3138,7 @@ html.is-page-leaving .site-footer { opacity: 0; }
 
   .showcase__body { padding: 22px; }
   .showcase__plate { min-height: 128px; padding: 16px 20px; }
+  .showcase__plate--shot { padding: 42px 20px 16px; }
   .showcase__index { top: 16px; left: 20px; }
 
   .timeline { padding-left: 30px; }
@@ -3773,5 +3812,7 @@ html.is-page-leaving .site-footer { opacity: 0; }
   .arch__flow,
   .studies__tab,
   .terminal__chip,
-  .terminal__submit { transition: none; }
+  .terminal__submit,
+  .showcase__shot img { transition: none; }
+  .showcase__card:hover .showcase__shot img { transform: none; }
 }
