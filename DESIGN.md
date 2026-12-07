@@ -232,12 +232,7 @@ Every page except Contact ends in the footer; Home's footer repeats the same rou
 1. Black nav band (99px), then the title **WORK** (Arial 700, 120px).
 2. Featured panel: UniBridge (1px `--black` border on `--stone`), chips, solid + ghost buttons.
 3. Ledger with the black header strip, hover row, and rows Netraksha, URL Scanner, NexVault, Humanize AI and Assembly (with a `CONTRIBUTOR` tag and the disclosure line below the ledger).
-4. **Case studies, "How three of them fit together."** Pill tabs in the chip language (`01 UniBridge`, `02 Netraksha`, `03 URL Scanner`, black fill on the selected tab) over a two-column panel: copy left (mono `BRIEF`, `SECURITY DECISIONS` / `WHAT THE BUILD DOES`, `STACK` chips, outline action capsules), an **architecture map** right.
-   - The map is a bordered figure holding a vertical flow of square-cornered blocks (`BROWSER → NEXT.JS → PRISMA → POSTGRESQL`, and three blocks for the other two builds) with rotated arrows between them. Blocks are buttons: selecting one inverts it to `--black` / `--on-dark` and rewrites the readout under the flow. The first block starts selected.
-   - Tabs follow the ARIA tabs pattern: `aria-selected`, roving `tabindex`, Arrow Left/Right, Home and End; panels use `hidden`.
-   - Case-study copy only states what the site already documents. Netraksha says it has no public deployment; URL Scanner notes the free Render tier; UniBridge lists Argon2id, server-side sessions, role checks and the CSP nonce.
-5. **Live signal, "Straight from the commit log."** A ledger-headed block read from the public GitHub API on load: state line with a clay dot, profile link, three stats (public repos, account age, last activity) and up to four rows (repository, what moved, relative time). If the API cannot answer, the state line and a sentence say so and the profile link remains.
-6. **Footer.**
+4. **Footer.**
 
 ### 6.3 About (`about.html`) — brutalist
 Order: hero, marquee strip, profile and record, **skills matrix**, **technical skills ledger**, **currently exploring**, journey, footer.
@@ -304,14 +299,13 @@ One system, shared by every page, all of it transform/opacity only:
 | Nav indicator | Every page | 1px line that slides between Work / About / Contact and rests on the current page |
 | Image parallax | Certificate previews | ≤ 14px counter-drift inside a clipped frame |
 | Page transitions | Internal links | 0.22s fade of `main` and footer on the way out |
-| Status dots | Hero bar, showcase, Contact, shell, exploring, GitHub feed | Slow pulse ring, no neon |
+| Status dots | Hero bar, showcase, Contact, shell, exploring | Slow pulse ring, no neon |
 | Footer progress | Every footer | 2px hairline on the footer edge, `scaleX` from scroll position |
-| Tab and diagram state | Work case studies | Instant swaps and inversions, no transition to wait on |
 
 - A reveal releases its animation once it has played (`is-settled`), so the element's own `transform` is free for tilt and magnetism.
 - `html` and `body` clip horizontally, so a horizontal reveal can never widen the document.
 - Every effect is off under `prefers-reduced-motion`, and `html.motion-fallback` restores all revealed surfaces if the script never arrives.
-- Everything animated is disabled under `prefers-reduced-motion: reduce`. The additions (shell, tabs, architecture map, GitHub feed, exploring cards, footer motion) add no animation of their own: they change state instantly, so they stay fully usable with motion off.
+- Everything animated is disabled under `prefers-reduced-motion: reduce`. The additions (shell, exploring cards, footer motion) add no animation of their own: they change state instantly, so they stay fully usable with motion off.
 - Visible focus ring on every interactive element; skip-to-content link; semantic landmarks; labelled form fields; alt text on every image.
 - Hover rules for the nav links are scoped with `:not(.nav-cv)` so the Resume capsule keeps its own fill/text pair on hover.
 
@@ -357,7 +351,6 @@ The page body never scrolls sideways.
 - One stylesheet (`assets/css/site.css`) and one deferred script (`assets/site.js`).
 - System fonts only; no libraries, no blur, no canvas, no continuous animation.
 - Images are WebP at display size, with width and height in markup.
-- The GitHub feed is two public API reads on the Work page, drawn with `textContent` only, aborted after 8s and replaced by a sentence and the profile link when it cannot answer. No key, no storage, no retry loop.
 - Assets are requested with a version query (`site.css?v=34`, `site.js?v=19`); bump the matching one whenever the CSS or JS changes.
 
 ---
@@ -374,8 +367,7 @@ contact.html             Contact (no footer)
 assets/css/site.css      Tokens per page palette, components, layouts, scroll stage, footer, responsive rules
 assets/site.js           Mobile menu, hero scroll scrub, skills readout, nav indicator,
                          magnetic buttons, image parallax, footer progress, page fade,
-                         contact form, copy-email, demo shell, case-study tabs,
-                         architecture maps, GitHub feed
+                         contact form, copy-email, demo shell
 assets/hero-particles.js WebGL portrait particle field (Home only)
 assets/arka-patra.webp   Portrait
 assets/cert-thiranex-preview.webp
@@ -430,7 +422,5 @@ assets/Thiranex_Certificate_Arka_Patra_THX-AUG0426-563.pdf
 - [ ] About page: matrix (three columns, readout bar, keyboard-selectable chips) and all six technical groups
 - [ ] Footer present on Home, Work, About, Certificates; absent on Contact; Back to top returns to the hero
 - [ ] Shell answers only from the site record, with no fabricated scan output
-- [ ] Work case studies: tabs selectable by pointer and keyboard; every diagram block selects and updates the readout
-- [ ] GitHub feed shows live rows, or says so and leaves the profile link, when the API is unreachable
 - [ ] Marquee strip is static; reduced motion verified
 - [ ] Mobile layout checked at 375px
