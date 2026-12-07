@@ -36,7 +36,7 @@
   } catch (error) {}
 })();
 </script>
-<link rel="stylesheet" href="assets/css/site.css?v=32">
+<link rel="stylesheet" href="assets/css/site.css?v=34">
 </head>
 <body class="page-brutal" id="top">
 
@@ -204,6 +204,42 @@
     <a class="btn btn--ghost" href="projects.html" data-reveal="fade">Full archive <span aria-hidden="true">↗</span></a>
   </section>
 
+  <section class="wrap home-section home-terminal" aria-labelledby="terminalTitle" data-stagger="90">
+    <span class="section-rule" data-reveal="line" aria-hidden="true"></span>
+    <p class="label home-hero__label" data-reveal="fade">Shell</p>
+    <h2 id="terminalTitle" data-reveal="mask">Ask the shell.</h2>
+    <p class="home-section__sub" data-reveal="up">A small read-only shell over this site. It answers from the same record the pages do — no system access, no scanning, nothing sent anywhere.</p>
+
+    <div class="terminal" data-terminal data-reveal="scale">
+      <div class="terminal__bar">
+        <span class="terminal__bar-name">AP-SHELL — demo session</span>
+        <span class="terminal__bar-state"><span class="status-dot" aria-hidden="true"></span>read-only</span>
+      </div>
+
+      <div class="terminal__log" data-terminal-log role="log" aria-live="polite" aria-label="Terminal output" tabindex="0">
+        <p class="terminal__line terminal__line--muted">AP-SHELL 1.0 — demo shell. No system access.</p>
+        <p class="terminal__line terminal__line--muted">Type <b>help</b> and press Enter, or pick a command below.</p>
+      </div>
+
+      <form class="terminal__form" data-terminal-form autocomplete="off">
+        <span class="terminal__prompt" aria-hidden="true">arka@portfolio:~$</span>
+        <input class="terminal__input" id="terminalInput" data-terminal-input type="text" name="command" aria-label="Terminal command" spellcheck="false" autocapitalize="none" autocorrect="off" aria-describedby="terminalHint">
+        <button class="terminal__submit" type="submit">Run <span aria-hidden="true">↵</span></button>
+      </form>
+
+      <p class="terminal__hint" id="terminalHint">Try help, whoami, skills, projects, certs, contact or clear.</p>
+
+      <div class="terminal__hints">
+        <button class="terminal__chip" type="button" data-command="help">help</button>
+        <button class="terminal__chip" type="button" data-command="whoami">whoami</button>
+        <button class="terminal__chip" type="button" data-command="projects">projects</button>
+        <button class="terminal__chip" type="button" data-command="certs">certs</button>
+        <button class="terminal__chip" type="button" data-command="contact">contact</button>
+        <button class="terminal__chip" type="button" data-command="clear">clear</button>
+      </div>
+    </div>
+  </section>
+
   <section class="wrap home-section home-certs" id="certificates" aria-labelledby="certTitle" data-stagger="80">
     <span class="section-rule" data-reveal="line" aria-hidden="true"></span>
     <p class="label home-hero__label" data-reveal="fade">Certificates</p>
@@ -297,7 +333,7 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=18" defer></script>
+<script src="assets/site.js?v=19" defer></script>
 <script src="assets/hero-particles.js?v=4" defer></script>
 </body>
 </html>

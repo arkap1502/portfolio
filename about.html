@@ -22,7 +22,7 @@
   } catch (error) {}
 })();
 </script>
-<link rel="stylesheet" href="assets/css/site.css?v=32">
+<link rel="stylesheet" href="assets/css/site.css?v=34">
 </head>
 <body class="page-brutal" id="top">
 
@@ -297,6 +297,36 @@
       </div>
     </section>
 
+    <section class="section" id="exploring" aria-labelledby="exploringTitle">
+      <span class="section-rule" data-reveal="line" aria-hidden="true"></span>
+      <p class="label section-label" data-reveal="fade">Currently exploring</p>
+      <h2 class="section-title" id="exploringTitle" data-reveal="mask">What I’m reading into next.</h2>
+      <p class="section-line" data-reveal="up">Self-directed study, in progress — notes and experiments, not shipped work.</p>
+
+      <div class="explore" data-stagger="120">
+        <article class="explore__card" data-reveal="up">
+          <p class="explore__state"><span class="status-dot" aria-hidden="true"></span>In progress</p>
+          <h3 class="explore__title">Adversarial ML</h3>
+          <p class="explore__body">How a phishing detector breaks when the page it scores is written to fool it. Grows out of the URL Scanner and Netraksha work.</p>
+          <p class="explore__tag">Threat modelling</p>
+        </article>
+
+        <article class="explore__card" data-reveal="up">
+          <p class="explore__state"><span class="status-dot" aria-hidden="true"></span>In progress</p>
+          <h3 class="explore__title">Session hardening</h3>
+          <p class="explore__body">Token rotation, device binding and the failure modes of long-lived sessions. Follows the auth model built into UniBridge.</p>
+          <p class="explore__tag">Web security</p>
+        </article>
+
+        <article class="explore__card" data-reveal="up">
+          <p class="explore__state"><span class="status-dot" aria-hidden="true"></span>In progress</p>
+          <h3 class="explore__title">Agentic tooling</h3>
+          <p class="explore__body">Multi-model workspaces that disagree before they answer, and where their citations actually come from. Following the Assembly project.</p>
+          <p class="explore__tag">Applied AI</p>
+        </article>
+      </div>
+    </section>
+
     <section class="section" id="journey" aria-labelledby="journeyTitle">
       <span class="section-rule" data-reveal="line" aria-hidden="true"></span>
       <p class="label section-label" data-reveal="fade">Journey</p>
@@ -379,6 +409,6 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=18" defer></script>
+<script src="assets/site.js?v=19" defer></script>
 </body>
 </html>

@@ -839,6 +839,40 @@
       queueParallax();
     }
 
+    /* ------------------------------------------------- footer progress */
+
+    /* The footer carries a hairline of the page's scroll progress. It is
+       written on the footer's own custom property so the stylesheet stays
+       in charge of where the line lives. */
+
+    var footer = document.querySelector('.site-footer');
+
+    if (footer) {
+      var progressQueued = false;
+      var lastProgress = -1;
+
+      function paintProgress() {
+        progressQueued = false;
+        var scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        var value = scrollable > 0 ? Math.min(Math.max(window.scrollY / scrollable, 0), 1) : 0;
+        value = Math.round(value * 1000) / 1000;
+        if (value === lastProgress) return;
+        lastProgress = value;
+        footer.style.setProperty('--page-progress', String(value));
+      }
+
+      function queueProgress() {
+        if (progressQueued) return;
+        progressQueued = true;
+        window.requestAnimationFrame(paintProgress);
+      }
+
+      on(window, 'scroll', queueProgress, { passive: true });
+      on(window, 'resize', queueProgress, { passive: true });
+      on(window, 'load', queueProgress);
+      queueProgress();
+    }
+
     /* ------------------------------------------------ page transitions */
 
     var leaving = false;
@@ -1060,4 +1094,510 @@
         });
     });
   }
+
+  /* ------------------------------------------------ interactive shell */
+
+  /* A read-only demo shell over the site's own record. It never touches the
+     system, the network or the DOM of the page: every answer is a string, a
+     link that already exists elsewhere on the site, or nothing. */
+
+  (function () {
+    var terminal = document.querySelector('[data-terminal]');
+    if (!terminal) return;
+
+    var log = terminal.querySelector('[data-terminal-log]');
+    var form = terminal.querySelector('[data-terminal-form]');
+    var input = terminal.querySelector('[data-terminal-input]');
+    if (!log || !form || !input) return;
+
+    var PROMPT = 'arka@portfolio:~$';
+
+    var builds = [
+      { no: '01', title: 'UniBridge', slug: 'unibridge', note: 'campus-to-career platform' },
+      { no: '02', title: 'Netraksha', slug: 'netraksha', note: 'identity and document screening' },
+      { no: '03', title: 'URL Scanner', slug: 'url-scanner', note: 'phishing risk scores' },
+      { no: '04', title: 'NexVault', slug: 'nexvault', note: 'notes and credential vault' },
+      { no: '05', title: 'Humanize AI', slug: 'humanize', note: 'natural rewriting' },
+      { no: '06', title: 'Assembly', slug: 'assembly', note: 'multi-agent workspace' }
+    ];
+
+    var pages = {
+      home: 'index.html',
+      work: 'projects.html',
+      projects: 'projects.html',
+      about: 'about.html',
+      contact: 'contact.html',
+      certs: 'certificates.html',
+      certificates: 'certificates.html'
+    };
+
+    function addLine(text, variant) {
+      var line = document.createElement('p');
+      line.className = 'terminal__line' + (variant ? ' terminal__line--' + variant : '');
+      line.textContent = text;
+      log.appendChild(line);
+      return line;
+    }
+
+    function pair(key, value) {
+      var line = document.createElement('p');
+      line.className = 'terminal__line terminal__pair';
+
+      var name = document.createElement('b');
+      name.textContent = key;
+
+      var text = document.createElement('span');
+      text.textContent = value;
+
+      line.appendChild(name);
+      line.appendChild(text);
+      log.appendChild(line);
+    }
+
+    function addLink(label, href, external) {
+      var line = document.createElement('p');
+      line.className = 'terminal__line';
+
+      var link = document.createElement('a');
+      link.href = href;
+      link.textContent = label;
+      if (external) {
+        link.target = '_blank';
+        link.rel = 'noopener';
+      }
+
+      line.appendChild(link);
+      log.appendChild(line);
+    }
+
+    function addBuild(build) {
+      var line = document.createElement('p');
+      line.className = 'terminal__line';
+
+      var no = document.createElement('span');
+      no.className = 'terminal__no';
+      no.textContent = build.no;
+
+      var link = document.createElement('a');
+      link.href = 'projects.html#project-' + build.slug;
+      link.textContent = build.title;
+
+      var note = document.createElement('span');
+      note.className = 'terminal__note';
+      note.textContent = build.note;
+
+      line.appendChild(no);
+      line.appendChild(link);
+      line.appendChild(note);
+      log.appendChild(line);
+    }
+
+    function scrollLog() {
+      log.scrollTop = log.scrollHeight;
+    }
+
+    var commands = {
+      help: function () {
+        addLine('Available commands', 'muted');
+        pair('help', 'this list');
+        pair('whoami', 'who is behind the shell');
+        pair('skills', 'the working stack, by area');
+        pair('projects', 'the six builds, with links');
+        pair('certs', 'the certificate record');
+        pair('contact', 'email, GitHub and LinkedIn');
+        pair('open <name>', 'jump to a page or a build');
+        pair('clear', 'wipe the screen');
+      },
+
+      whoami: function () {
+        addLine('Arka Patra');
+        addLine('Cybersecurity student — B.Sc. Cyber Security, GNIT Kolkata.');
+        addLine('Builds secure software, clear interfaces and applied-AI tools.', 'muted');
+      },
+
+      skills: function () {
+        pair('security', 'threat detection · phishing analysis · URL scanning · access control');
+        pair('web', 'HTML · CSS · JavaScript · TypeScript · responsive UI');
+        pair('ai', 'Python · prompt design · ML basics · text analysis');
+        pair('tools', 'Git · GitHub · VS Code · Vercel · Render · Linux');
+      },
+
+      projects: function () {
+        addLine('Six builds on the Work page:', 'muted');
+        builds.forEach(addBuild);
+      },
+
+      certs: function () {
+        addLine('10 credentials on file.');
+        addLine('Thiranex internship · Deloitte simulation · Cisco ×2 · WsCube · Forage · CommBank · Datacom · NUL · BCLP', 'muted');
+        addLink('Open the certificate record ↗', 'certificates.html');
+      },
+
+      contact: function () {
+        addLink('arkap1502@gmail.com', 'mailto:arkap1502@gmail.com');
+        addLink('github.com/arkap1502 ↗', 'https://github.com/arkap1502', true);
+        addLink('linkedin.com/in/arka-patra-579110422 ↗', 'https://www.linkedin.com/in/arka-patra-579110422/', true);
+      },
+
+      open: function (argument) {
+        var target = (argument || '').trim().toLowerCase();
+
+        if (!target) {
+          addLine('usage: open <unibridge|netraksha|url-scanner|nexvault|humanize|assembly|work|about|contact|certs>', 'muted');
+          return;
+        }
+
+        if (pages[target]) {
+          addLine('Opening ' + pages[target] + '…');
+          window.location.href = pages[target];
+          return;
+        }
+
+        var match = null;
+        builds.forEach(function (build) {
+          if (build.slug === target) match = build;
+        });
+
+        if (match) {
+          addLine('Opening ' + match.title + '…');
+          window.location.href = 'projects.html#project-' + match.slug;
+          return;
+        }
+
+        addLine('open: no such target — ' + target, 'error');
+      },
+
+      sudo: function () {
+        addLine('Nice try. This shell has no privileges — it only reads the site record.', 'muted');
+      }
+    };
+
+    var history = [];
+    var cursor = 0;
+
+    function run(raw) {
+      var text = (raw || '').replace(/\s+/g, ' ').trim();
+      if (!text) return;
+
+      var echo = document.createElement('p');
+      echo.className = 'terminal__line terminal__echo';
+
+      var prompt = document.createElement('span');
+      prompt.textContent = PROMPT;
+
+      var typed = document.createElement('b');
+      typed.textContent = text;
+
+      echo.appendChild(prompt);
+      echo.appendChild(typed);
+      log.appendChild(echo);
+
+      var parts = text.split(' ');
+      var name = parts[0].toLowerCase();
+      var argument = parts.slice(1).join(' ');
+
+      if (name === 'clear') {
+        log.textContent = '';
+        return;
+      }
+
+      if (commands[name]) {
+        commands[name](argument);
+      } else {
+        addLine(name + ': command not found — type help.', 'error');
+      }
+
+      scrollLog();
+    }
+
+    function submit(raw) {
+      var text = (raw || '').trim();
+      if (!text) return;
+
+      history.push(text);
+      cursor = history.length;
+      run(text);
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      submit(input.value);
+      input.value = '';
+    });
+
+    input.addEventListener('keydown', function (event) {
+      if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+      if (!history.length) return;
+
+      event.preventDefault();
+
+      if (event.key === 'ArrowUp') cursor = Math.max(cursor - 1, 0);
+      else cursor = Math.min(cursor + 1, history.length);
+
+      input.value = cursor === history.length ? '' : history[cursor];
+    });
+
+    Array.prototype.forEach.call(terminal.querySelectorAll('[data-command]'), function (chip) {
+      chip.addEventListener('click', function () {
+        var command = chip.getAttribute('data-command') || '';
+        submit(command);
+        input.focus({ preventScroll: true });
+      });
+    });
+
+    /* Clicking the shell anywhere that is not a link or a control puts the
+       caret back in the prompt, the way a real terminal behaves. */
+    terminal.addEventListener('click', function (event) {
+      var target = event.target;
+      if (!target || !target.closest) return;
+      if (target.closest('a, button, input')) return;
+      input.focus({ preventScroll: true });
+    });
+  })();
+
+  /* --------------------------------------------------- case studies */
+
+  (function () {
+    var root = document.querySelector('[data-studies]');
+    if (!root) return;
+
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+    if (!tabs.length) return;
+
+    function select(tab, moveFocus) {
+      tabs.forEach(function (item) {
+        var active = item === tab;
+        item.setAttribute('aria-selected', active ? 'true' : 'false');
+        item.tabIndex = active ? 0 : -1;
+
+        var panel = document.getElementById(item.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !active;
+      });
+
+      if (moveFocus) tab.focus();
+    }
+
+    tabs.forEach(function (tab, index) {
+      tab.addEventListener('click', function () { select(tab); });
+
+      tab.addEventListener('keydown', function (event) {
+        var next = -1;
+
+        if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = tabs.length - 1;
+
+        if (next < 0) return;
+        event.preventDefault();
+        select(tabs[next], true);
+      });
+    });
+
+    select(tabs[0]);
+  })();
+
+  /* ------------------------------------------- architecture diagrams */
+
+  (function () {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-arch]'), function (figure) {
+      var nodes = Array.prototype.slice.call(figure.querySelectorAll('[data-arch-node]'));
+      var nameOut = figure.querySelector('[data-arch-name-out]');
+      var bodyOut = figure.querySelector('[data-arch-body]');
+
+      if (!nodes.length || !nameOut || !bodyOut) return;
+
+      function show(node) {
+        nodes.forEach(function (item) {
+          item.setAttribute('aria-pressed', item === node ? 'true' : 'false');
+        });
+
+        nameOut.textContent = node.getAttribute('data-arch-name') || '';
+        bodyOut.textContent = node.getAttribute('data-arch-desc') || '';
+      }
+
+      nodes.forEach(function (node) {
+        node.addEventListener('click', function () { show(node); });
+      });
+
+      show(nodes[0]);
+    });
+  })();
+
+  /* ------------------------------------------------- live GitHub feed */
+
+  /* Two public API reads, rendered only with text nodes. If the API is down,
+     rate-limited or the page is opened from file://, the section says so and
+     the profile link stays as the way through. */
+
+  (function () {
+    var root = document.querySelector('[data-gh-root]');
+    if (!root) return;
+
+    var stateOut = root.querySelector('[data-gh-state]');
+    var statsOut = root.querySelector('[data-gh-stats]');
+    var rowsOut = root.querySelector('[data-gh-rows]');
+    var noteOut = root.querySelector('[data-gh-note]');
+    if (!stateOut || !statsOut || !rowsOut || !noteOut) return;
+
+    var USER = 'arkap1502';
+    var controller = typeof window.AbortController === 'function' ? new window.AbortController() : null;
+    var options = { headers: { Accept: 'application/vnd.github+json' } };
+    if (controller) options.signal = controller.signal;
+
+    var timer = window.setTimeout(function () {
+      if (controller) controller.abort();
+    }, 8000);
+
+    function stop() {
+      window.clearTimeout(timer);
+    }
+
+    function fail(message) {
+      stop();
+      stateOut.textContent = message;
+      noteOut.textContent = 'This feed is read live in the browser from the public GitHub API. When it cannot answer, the profile link above still works.';
+    }
+
+    function request(url) {
+      return window.fetch(url, options).then(function (response) {
+        if (!response.ok) throw new Error('github ' + response.status);
+        return response.json();
+      });
+    }
+
+    function ago(iso) {
+      var date = new Date(iso);
+      if (isNaN(date.getTime())) return '';
+
+      var seconds = (Date.now() - date.getTime()) / 1000;
+      if (seconds < 60) return 'just now';
+      if (seconds < 3600) return Math.round(seconds / 60) + 'm ago';
+      if (seconds < 86400) return Math.round(seconds / 3600) + 'h ago';
+      if (seconds < 2592000) return Math.round(seconds / 86400) + 'd ago';
+
+      return date.toLocaleDateString(undefined, { year: 'numeric', month: 'short' });
+    }
+
+    function describe(event) {
+      var payload = event.payload || {};
+
+      if (event.type === 'PushEvent') {
+        var commits = (payload.commits && payload.commits.length) || 1;
+        return 'Pushed ' + commits + (commits === 1 ? ' commit' : ' commits');
+      }
+
+      if (event.type === 'CreateEvent') {
+        if (payload.ref_type === 'repository') return 'Created the repository';
+        return 'Created ' + (payload.ref_type || 'a ref') + (payload.ref ? ' ' + payload.ref : '');
+      }
+
+      if (event.type === 'PullRequestEvent') {
+        return 'Pull request #' + payload.number + ' ' + (payload.action || 'updated');
+      }
+
+      if (event.type === 'IssuesEvent') {
+        return 'Issue #' + (payload.issue ? payload.issue.number : '') + ' ' + (payload.action || 'updated');
+      }
+
+      if (event.type === 'WatchEvent') return 'Starred a repository';
+      if (event.type === 'ForkEvent') return 'Forked a repository';
+      if (event.type === 'ReleaseEvent') return 'Published a release';
+      if (event.type === 'PublicEvent') return 'Made a repository public';
+
+      return 'Public activity';
+    }
+
+    function stat(value, label) {
+      var cell = document.createElement('div');
+      cell.className = 'gh__stat';
+
+      var number = document.createElement('b');
+      number.textContent = value;
+
+      var caption = document.createElement('span');
+      caption.textContent = label;
+
+      cell.appendChild(number);
+      cell.appendChild(caption);
+      return cell;
+    }
+
+    function row(event) {
+      var item = document.createElement('li');
+      item.className = 'gh__row';
+
+      var repo = document.createElement('p');
+      repo.className = 'gh__repo';
+
+      var link = document.createElement('a');
+      link.href = 'https://github.com/' + event.repo.name;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = event.repo.name;
+      repo.appendChild(link);
+
+      var what = document.createElement('p');
+      what.className = 'gh__what';
+      what.textContent = describe(event);
+
+      var when = document.createElement('p');
+      when.className = 'gh__when';
+      when.textContent = ago(event.created_at);
+
+      item.appendChild(repo);
+      item.appendChild(what);
+      item.appendChild(when);
+      return item;
+    }
+
+    if (!window.fetch) {
+      fail('Feed unavailable');
+      return;
+    }
+
+    request('https://api.github.com/users/' + USER)
+      .then(function (user) {
+        return request('https://api.github.com/users/' + USER + '/events/public?per_page=12')
+          .then(function (events) {
+            return { user: user, events: events };
+          });
+      })
+      .then(function (data) {
+        stop();
+
+        var repos = data.user.public_repos || 0;
+        var events = data.events || [];
+        stateOut.textContent = 'Connected · ' + repos + ' public repos';
+
+        statsOut.appendChild(stat(String(repos), 'Public repos'));
+        statsOut.appendChild(
+          stat(String(new Date(data.user.created_at).getFullYear()), 'On GitHub since')
+        );
+        statsOut.appendChild(stat(events.length ? ago(events[0].created_at) : '—', 'Last public activity'));
+        statsOut.hidden = false;
+
+        var seen = {};
+        var latest = events.filter(function (event) {
+          var name = event.repo && event.repo.name;
+          if (!name || seen[name]) return false;
+          seen[name] = true;
+          return true;
+        }).slice(0, 4);
+
+        if (!latest.length) {
+          noteOut.textContent = 'No public events in the last 90 days. The repositories are on the profile.';
+          return;
+        }
+
+        latest.forEach(function (event) {
+          rowsOut.appendChild(row(event));
+        });
+
+        noteOut.textContent = 'Newest first, one line per repository. Refreshes on every page load.';
+      })
+      .catch(function () {
+        fail('GitHub did not answer');
+      });
+  })();
 })();

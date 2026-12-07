@@ -170,6 +170,8 @@ Square-cornered, 1px black border on stone. WebP preview where one exists (width
 - Links: Arial 700 16px, `#2A2A28`, underline on hover.
 - Base strip: `#FAF8F4`, 1px hairline on top, 20px padding, three items — `© 2026 Arka Patra` (13px), `KOLKATA, INDIA • BUILT WITH CARE` (mono 11px, 0.2em), and `Back to top ↑` linking to `#top` on the page body.
 - At 900px the grid drops to two columns; below 640 it stacks to one and the base strip stacks left-aligned.
+- A 2px `--black` hairline at 50% opacity sits on the footer's top edge and scales with page progress (`--page-progress`, written by `site.js`). With no script it resolves to `scaleX(0)`, so the footer is unchanged by default.
+- Hover motion, transform only: the 16px link icons lift 1px and scale to 1.06, the ↗ arrow travels 3px up-right and turns `--clay`, the AP mark and **Back to top** lift 3px. All of it is off under reduced motion.
 
 ---
 
@@ -221,18 +223,24 @@ Every page except Contact ends in the footer; Home's footer repeats the same rou
 ### 6.1 Home (`index.html`) — pine hero + sand sheet
 1. **Hero (one screen):** described in 3 "Home hero". Below 1024 it stacks: copy first, then the portrait card (max 470px) with the stats panel; mobile spacing is 24/28px with a 40px row gap so the hero still fits a 390 × 844 screen.
 2. **Selected work:** animated section rule, mono label `SELECTED WORK`, heading *Built to be checked, not trusted.*, one intro line, then the showcase — **UniBridge** as the full-width lead card (typographic plate left, body right) and **Netraksha** and **URL Scanner** beneath it. Each card carries a mono category line with a clay status dot, the project title, its description as written on the Work page, the technology line where one is documented (UniBridge only), and real actions (Live demo, GitHub, View project). Below the grid, a **Full archive ↗** button to Work.
-3. **Certificate portion** (the only entry point to certificates): label `CERTIFICATES`, heading *Credentials, verified.*, one line; the Thiranex card (preview + issuer + date + ID + View certificate ↗), then the Deloitte card; clay button **View all certificates ↗**.
-4. **About / Contact pair:** two `--pine-2` panels, each a label, heading, one line and a clay link.
-5. **Footer.**
+3. **Shell, "Ask the shell.":** label `SHELL`, heading, one line, then a `--black` terminal panel — mono title bar with a clay status dot, a scrollable log (`role="log"`), a prompt row (`arka@portfolio:~$`, input, **Run ↵**), one hint line and six command capsules. Commands: `help`, `whoami`, `skills`, `projects`, `certs`, `contact`, `open <name>`, `clear`, plus a `sudo` refusal. Every answer is built from the site's own record with `textContent`; the shell makes no network calls and has no system access.
+4. **Certificate portion** (the only entry point to certificates): label `CERTIFICATES`, heading *Credentials, verified.*, one line; the Thiranex card (preview + issuer + date + ID + View certificate ↗), then the Deloitte card; clay button **View all certificates ↗**.
+5. **About / Contact pair:** two `--pine-2` panels, each a label, heading, one line and a clay link.
+6. **Footer.**
 
 ### 6.2 Work (`projects.html`) — brutalist
 1. Black nav band (99px), then the title **WORK** (Arial 700, 120px).
 2. Featured panel: UniBridge (1px `--black` border on `--stone`), chips, solid + ghost buttons.
 3. Ledger with the black header strip, hover row, and rows Netraksha, URL Scanner, NexVault, Humanize AI and Assembly (with a `CONTRIBUTOR` tag and the disclosure line below the ledger).
-4. **Footer.**
+4. **Case studies, "How three of them fit together."** Pill tabs in the chip language (`01 UniBridge`, `02 Netraksha`, `03 URL Scanner`, black fill on the selected tab) over a two-column panel: copy left (mono `BRIEF`, `SECURITY DECISIONS` / `WHAT THE BUILD DOES`, `STACK` chips, outline action capsules), an **architecture map** right.
+   - The map is a bordered figure holding a vertical flow of square-cornered blocks (`BROWSER → NEXT.JS → PRISMA → POSTGRESQL`, and three blocks for the other two builds) with rotated arrows between them. Blocks are buttons: selecting one inverts it to `--black` / `--on-dark` and rewrites the readout under the flow. The first block starts selected.
+   - Tabs follow the ARIA tabs pattern: `aria-selected`, roving `tabindex`, Arrow Left/Right, Home and End; panels use `hidden`.
+   - Case-study copy only states what the site already documents. Netraksha says it has no public deployment; URL Scanner notes the free Render tier; UniBridge lists Argon2id, server-side sessions, role checks and the CSP nonce.
+5. **Live signal, "Straight from the commit log."** A ledger-headed block read from the public GitHub API on load: state line with a clay dot, profile link, three stats (public repos, account age, last activity) and up to four rows (repository, what moved, relative time). If the API cannot answer, the state line and a sentence say so and the profile link remains.
+6. **Footer.**
 
 ### 6.3 About (`about.html`) — brutalist
-Order: hero, marquee strip, profile and record, **skills matrix**, **technical skills ledger**, journey, footer.
+Order: hero, marquee strip, profile and record, **skills matrix**, **technical skills ledger**, **currently exploring**, journey, footer.
 
 1. **Hero (one screen):** black nav band; title **ARKA / PATRA** (192px, two lines); intro in `--text-s`; black button **Explore work ↗**. Right: portrait block 386 × 481 on `--photo` with the mono caption `FIG. 01 — ARKA PATRA, GNIT KOLKATA`.
 2. **Marquee strip** (static) closing the first screen.
@@ -261,8 +269,9 @@ Order: hero, marquee strip, profile and record, **skills matrix**, **technical s
    | Tools | VS Code, Git, GitHub, Vercel, Render, Microsoft Office |
    | Soft skills | Problem solving, Communication, Teamwork, Logical thinking, Continuous learning |
 
-6. **Journey:** a timeline — a 1px spine at the left with a hollow node per row, mono index, Arial 700 title and one line each. The five rows keep their original order, wording and numbering; each row reveals in sequence as the section rises.
-7. **Footer.**
+6. **Currently exploring, "What I'm reading into next."** Mono label `CURRENTLY EXPLORING`, heading, line *Self-directed study, in progress — notes and experiments, not shipped work.* Then three bordered cards (auto-fit, 250px minimum): clay status dot with mono `IN PROGRESS`, Arial 700 title, one line, and a mono tag at the foot — Adversarial ML, Session hardening, Agentic tooling.
+7. **Journey:** a timeline — a 1px spine at the left with a hollow node per row, mono index, Arial 700 title and one line each. The five rows keep their original order, wording and numbering; each row reveals in sequence as the section rises.
+8. **Footer.**
 
 ### 6.4 Certificates (`certificates.html`) — brutalist
 Black nav band, mono `← BACK TO HOME`, title **CERTIFICATES**, Main card 1: Thiranex internship; Main card 2: Deloitte job simulation (text-only wide card); then the eight-credential vault grid with 1px rules; a mono total line; footer.
@@ -294,12 +303,14 @@ One system, shared by every page, all of it transform/opacity only:
 | Nav indicator | Every page | 1px line that slides between Work / About / Contact and rests on the current page |
 | Image parallax | Certificate previews | ≤ 14px counter-drift inside a clipped frame |
 | Page transitions | Internal links | 0.22s fade of `main` and footer on the way out |
-| Status dots | Hero bar, showcase, Contact | Slow pulse ring, no neon |
+| Status dots | Hero bar, showcase, Contact, shell, exploring, GitHub feed | Slow pulse ring, no neon |
+| Footer progress | Every footer | 2px hairline on the footer edge, `scaleX` from scroll position |
+| Tab and diagram state | Work case studies | Instant swaps and inversions, no transition to wait on |
 
 - A reveal releases its animation once it has played (`is-settled`), so the element's own `transform` is free for tilt and magnetism.
 - `html` and `body` clip horizontally, so a horizontal reveal can never widen the document.
 - Every effect is off under `prefers-reduced-motion`, and `html.motion-fallback` restores all revealed surfaces if the script never arrives.
-- Everything animated is disabled under `prefers-reduced-motion: reduce`.
+- Everything animated is disabled under `prefers-reduced-motion: reduce`. The additions (shell, tabs, architecture map, GitHub feed, exploring cards, footer motion) add no animation of their own: they change state instantly, so they stay fully usable with motion off.
 - Visible focus ring on every interactive element; skip-to-content link; semantic landmarks; labelled form fields; alt text on every image.
 - Hover rules for the nav links are scoped with `:not(.nav-cv)` so the Resume capsule keeps its own fill/text pair on hover.
 
@@ -345,23 +356,25 @@ The page body never scrolls sideways.
 - One stylesheet (`assets/css/site.css`) and one deferred script (`assets/site.js`).
 - System fonts only; no libraries, no blur, no canvas, no continuous animation.
 - Images are WebP at display size, with width and height in markup.
-- Assets are requested with a version query (`site.css?v=14`, `site.js?v=10`); bump the matching one whenever the CSS or JS changes.
+- The GitHub feed is two public API reads on the Work page, drawn with `textContent` only, aborted after 8s and replaced by a sentence and the profile link when it cannot answer. No key, no storage, no retry loop.
+- Assets are requested with a version query (`site.css?v=34`, `site.js?v=19`); bump the matching one whenever the CSS or JS changes.
 
 ---
 
 ## 11. Files
 
 ```
-index.html               Home (pine hero, sand sheet, work, certificates, about/contact, footer)
+index.html               Home (pine hero, sand sheet, work, shell, certificates, about/contact, footer)
 projects.html            Work
-about.html               About (hero, profile, skills matrix, technical ledger, journey, footer)
+about.html               About (hero, profile, skills matrix, technical ledger, exploring, journey, footer)
 certificates.html        Certificates (internship, Deloitte, vault, footer)
 contact.html             Contact (no footer)
 
 assets/css/site.css      Tokens per page palette, components, layouts, scroll stage, footer, responsive rules
 assets/site.js           Mobile menu, hero scroll scrub, skills readout, nav indicator,
-                         magnetic buttons, image parallax, page fade, contact form,
-                         copy-email
+                         magnetic buttons, image parallax, footer progress, page fade,
+                         contact form, copy-email, demo shell, case-study tabs,
+                         architecture maps, GitHub feed
 assets/hero-particles.js WebGL portrait particle field (Home only)
 assets/arka-patra.webp   Portrait
 assets/cert-thiranex-preview.webp
@@ -411,5 +424,8 @@ assets/Thiranex_Certificate_Arka_Patra_THX-AUG0426-563.pdf
 - [ ] Work page: UniBridge featured; ledger rows Netraksha, URL Scanner, NexVault, Humanize AI, Assembly; no ALTRON Password Inspector or Website Security Copilot
 - [ ] About page: matrix (three columns, readout bar, keyboard-selectable chips) and all six technical groups
 - [ ] Footer present on Home, Work, About, Certificates; absent on Contact; Back to top returns to the hero
+- [ ] Shell answers only from the site record, with no fabricated scan output
+- [ ] Work case studies: tabs selectable by pointer and keyboard; every diagram block selects and updates the readout
+- [ ] GitHub feed shows live rows, or says so and leaves the profile link, when the API is unreachable
 - [ ] Marquee strip is static; reduced motion verified
 - [ ] Mobile layout checked at 375px
