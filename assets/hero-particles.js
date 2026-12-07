@@ -120,8 +120,7 @@
     frameY: 0,
     over: false,
     down: false,
-    moved: false,
-    type: 'mouse'
+    moved: false
   };
 
   /* -------------------------------------------------------------- particles */
@@ -174,6 +173,50 @@
     var row;
     var col;
 
+    function addAt(u, v) {
+      var px = Math.min(sample - 1, Math.max(0, (u * sample) | 0));
+      var py = Math.min(sample - 1, Math.max(0, (v * sample) | 0));
+
+      /* Average a 3x3 neighbourhood so the photo keeps its tones without
+         high-frequency sampling noise. */
+      var rSum = 0;
+      var gSum = 0;
+      var bSum = 0;
+      for (var oy = -1; oy <= 1; oy++) {
+        var rowY = py + oy;
+        if (rowY < 0) rowY = 0;
+        else if (rowY > sample - 1) rowY = sample - 1;
+        for (var ox = -1; ox <= 1; ox++) {
+          var rowX = px + ox;
+          if (rowX < 0) rowX = 0;
+          else if (rowX > sample - 1) rowX = sample - 1;
+          var offset = (rowY * sample + rowX) * 4;
+          rSum += pixels[offset];
+          gSum += pixels[offset + 1];
+          bSum += pixels[offset + 2];
+        }
+      }
+
+      var r = rSum / 9;
+      var g = gSum / 9;
+      var b = bSum / 9;
+      var lum = (r * 0.299 + g * 0.587 + b * 0.114) / 255;
+      var lift = 0.95 + lum * 0.07;
+      var at = index * 3;
+
+      colors[at] = Math.min(255, (r * lift) | 0);
+      colors[at + 1] = Math.min(255, (g * lift) | 0);
+      colors[at + 2] = Math.min(255, (b * lift) | 0);
+
+      base[index * 2] = u * 2 - 1;
+      base[index * 2 + 1] = 1 - v * 2;
+
+      meta[index * 2] = (Math.min(1, lum * 0.5 + rand() * 0.5) * 255) | 0;
+      meta[index * 2 + 1] = (rand() * 255) | 0;
+
+      index++;
+    }
+
     for (row = 0; row < grid && index < target; row++) {
       for (col = 0; col < grid && index < target; col++) {
         var cu = (col + 0.5) / grid - 0.5;
@@ -184,48 +227,18 @@
            a sampled image, with no clumps or empty patches. */
         var u = (col + 0.5) / grid + (rand() - 0.5) * cell * 0.92;
         var v = (row + 0.5) / grid + (rand() - 0.5) * cell * 0.92;
-
-        var px = Math.min(sample - 1, Math.max(0, (u * sample) | 0));
-        var py = Math.min(sample - 1, Math.max(0, (v * sample) | 0));
-
-        /* Average a 3x3 neighbourhood so the photo keeps its tones without
-           high-frequency sampling noise. */
-        var rSum = 0;
-        var gSum = 0;
-        var bSum = 0;
-        for (var oy = -1; oy <= 1; oy++) {
-          var rowY = py + oy;
-          if (rowY < 0) rowY = 0;
-          else if (rowY > sample - 1) rowY = sample - 1;
-          for (var ox = -1; ox <= 1; ox++) {
-            var rowX = px + ox;
-            if (rowX < 0) rowX = 0;
-            else if (rowX > sample - 1) rowX = sample - 1;
-            var offset = (rowY * sample + rowX) * 4;
-            rSum += pixels[offset];
-            gSum += pixels[offset + 1];
-            bSum += pixels[offset + 2];
-          }
-        }
-
-        var r = rSum / 9;
-        var g = gSum / 9;
-        var b = bSum / 9;
-        var lum = (r * 0.299 + g * 0.587 + b * 0.114) / 255;
-        var lift = 0.95 + lum * 0.07;
-
-        colors[index * 3] = Math.min(255, (r * lift) | 0);
-        colors[index * 3 + 1] = Math.min(255, (g * lift) | 0);
-        colors[index * 3 + 2] = Math.min(255, (b * lift) | 0);
-
-        base[index * 2] = u * 2 - 1;
-        base[index * 2 + 1] = 1 - v * 2;
-
-        meta[index * 2] = (Math.min(1, lum * 0.5 + rand() * 0.5) * 255) | 0;
-        meta[index * 2 + 1] = (rand() * 255) | 0;
-
-        index++;
+        addAt(u, v);
       }
+    }
+
+    /* The circle clips a few grid cells, so top the field back up to the
+       requested count with evenly random points inside the same circle. */
+    var attempts = 0;
+    while (index < target && attempts < target * 4) {
+      var radius = Math.sqrt(rand()) * edge;
+      var angle = rand() * Math.PI * 2;
+      addAt(0.5 + 0.5 * radius * Math.cos(angle), 0.5 + 0.5 * radius * Math.sin(angle));
+      attempts++;
     }
 
     if (index < 2) return false;
@@ -352,7 +365,8 @@
       canvas.height = height;
     }
 
-    pointSize = Math.max(1.25, Math.min(1.8, 1.0 + rect.width / 560));
+    var spacing = Math.sqrt((Math.PI * rect.width * rect.height * 0.25) / count);
+    pointSize = Math.max(1.35, Math.min(2.25, spacing * 1.9));
 
     gl.viewport(0, 0, width, height);
     gl.uniform1f(uniforms.dpr, dpr);
@@ -526,8 +540,6 @@
     var point = readPoint(event);
     if (!point) return;
 
-    pointer.type = event.pointerType || 'mouse';
-
     if (point.x * point.x + point.y * point.y > 1.08) {
       pointer.over = false;
       pointer.moved = false;
@@ -632,9 +644,8 @@
     if ('ResizeObserver' in window) {
       resizeObserver = new ResizeObserver(onResize);
       resizeObserver.observe(portrait);
-    } else {
-      window.addEventListener('resize', onResize, { passive: true });
     }
+    window.addEventListener('resize', onResize, { passive: true });
 
     if (motionQuery) {
       if (motionQuery.addEventListener) motionQuery.addEventListener('change', onMotionChange);
@@ -675,6 +686,7 @@
     canvas.removeEventListener('webglcontextlost', onContextLost, false);
     canvas.removeEventListener('webglcontextrestored', onContextRestored, false);
     document.removeEventListener('visibilitychange', onVisibility);
+    window.removeEventListener('resize', onResize);
 
     if (motionQuery) {
       if (motionQuery.removeEventListener) motionQuery.removeEventListener('change', onMotionChange);
