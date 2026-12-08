@@ -92,11 +92,11 @@
 
       /* The opening sequence keeps the scroll locked, and nothing below the
          hero may animate until its curtain has lifted. */
-      if (!root.classList.contains('intro-play')) {
+      if (!root.classList.contains('intro-play') || root.classList.contains('intro-reveal') || root.classList.contains('intro-unlocked')) {
         start();
       } else {
         var introWatch = new MutationObserver(function () {
-          if (root.classList.contains('intro-unlocked') || !root.classList.contains('intro-play')) {
+          if (root.classList.contains('intro-reveal') || root.classList.contains('intro-unlocked') || !root.classList.contains('intro-play')) {
             introWatch.disconnect();
             start();
           }
@@ -142,8 +142,8 @@
         }
 
         node.addEventListener('pointermove', function (event) {
-          if (!finePointer.matches || reduced.matches) return;
-          if (!node.classList.contains('is-revealed')) return;
+          if (!finePointer.matches || reduced.matches || event.buttons) return;
+          if (node.hasAttribute('data-reveal') && !node.classList.contains('is-settled')) return;
 
           var box = node.getBoundingClientRect();
           if (!box.width || !box.height) return;
@@ -284,6 +284,10 @@
     } else if (introReduced.addListener) {
       introReduced.addListener(introMotionChanged);
     }
+
+    window.addEventListener('pageshow', function () {
+      if (introRevealed && !introCleaned) introCleanup();
+    });
   }
 
   /* ----------------------------------------------------------------- menu */
@@ -310,9 +314,13 @@
       }
     });
 
-    /* Following an in-page chapter link leaves the menu open otherwise. */
+    /* Following an in-page chapter link leaves the menu open otherwise.
+       Defer closing until the current click dispatch finishes so mobile
+       browsers never drop navigation when the menu hides. */
     menu.addEventListener('click', function (event) {
-      if (event.target.closest && event.target.closest('a')) setMenu(false);
+      if (event.target.closest && event.target.closest('a')) {
+        window.setTimeout(function () { setMenu(false); }, 0);
+      }
     });
   }
 
@@ -511,7 +519,7 @@
       var box = workLedger.getBoundingClientRect();
       /* A shorter travel distance lands the deck sooner: same motion, less
          scrolling, so it never feels like it is dragging behind the wheel. */
-      var span = Math.max(viewport * 0.42, 1);
+      var span = Math.max(viewport * 0.16, 1);
       var progress = Math.min(Math.max((viewport - box.top) / span, 0), 1);
 
       if (progress === deckProgress) return;
@@ -809,7 +817,7 @@
       }
 
       on(button, 'pointermove', function (event) {
-        if (!fine.matches || reduced.matches) return;
+        if (!fine.matches || reduced.matches || event.buttons) return;
         var box = button.getBoundingClientRect();
         if (!box.width || !box.height) return;
 
@@ -1515,12 +1523,12 @@
       isOpen = false;
 
       viewer.classList.remove('is-open');
+      unlockScroll();
+      setBackgroundInert(false);
 
       function finish() {
         viewer.hidden = true;
         if (frame) frame.src = 'about:blank';
-        unlockScroll();
-        setBackgroundInert(false);
         if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
         lastFocus = null;
       }

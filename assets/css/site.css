@@ -2112,7 +2112,6 @@ html {
 
 html.motion-ready [data-reveal] {
   opacity: 0;
-  pointer-events: none;
 }
 
 html.motion-ready [data-reveal].is-revealed {

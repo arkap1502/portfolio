@@ -386,6 +386,7 @@ body.page-cinematic { background: var(--cream); }
   position: absolute;
   inset: 0;
   z-index: 0;
+  pointer-events: none;
   transform: translate3d(0, calc(var(--hero-depth, 0) * 4vh), 0)
     scale(calc(1 - var(--hero-depth, 0) * 0.055));
   transform-origin: 50% 45%;
@@ -414,6 +415,7 @@ body.page-cinematic { background: var(--cream); }
   position: absolute;
   inset: 0;
   z-index: 1;
+  pointer-events: none;
   background:
     linear-gradient(180deg, rgba(9, 24, 19, 0.66) 0%, rgba(9, 24, 19, 0.18) 34%, rgba(9, 24, 19, 0.12) 52%, rgba(9, 24, 19, 0.82) 100%),
     linear-gradient(96deg, rgba(9, 24, 19, 0.7) 0%, rgba(9, 24, 19, 0.42) 42%, rgba(9, 24, 19, 0.06) 76%, rgba(9, 24, 19, 0.22) 100%);
@@ -788,6 +790,7 @@ body.page-cinematic { background: var(--cream); }
   position: absolute;
   inset: 14px;
   border: 1px solid rgba(243, 237, 224, 0.22);
+  pointer-events: none;
 }
 
 .page-cinematic .cine-project__monogram {

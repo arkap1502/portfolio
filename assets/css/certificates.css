@@ -136,7 +136,6 @@ html.motion-ready .certificate-section.certificate-motion .cert-editorial__card[
 .certificate-section.certificate-motion .cert-editorial__card[data-reveal] {
   position: relative;
   opacity: 0;
-  pointer-events: none;
   transition: transform 0.6s var(--certificate-ease),
     background-color 0.45s var(--lux-ease);
 }
@@ -306,6 +305,7 @@ html.motion-ready .certificate-section.certificate-motion .cert-editorial__card[
    the card opens, then completes on hover. */
 .certificate-section .certificate-icon {
   position: relative;
+  pointer-events: none;
   transition: transform 0.55s var(--certificate-ease);
 }
 

@@ -212,7 +212,7 @@
         var number = current.querySelector('.cert-editorial__no');
         if (number) countTo(number, 240 + row * 70);
       }
-    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.14 });
+    }, { rootMargin: '0px 0px 2% 0px', threshold: 0.01 });
 
     for (var r = 0; r < cards.length; r += 1) revealObserver.observe(cards[r]);
     observers.push(revealObserver);
