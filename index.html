@@ -36,7 +36,7 @@
   } catch (error) {}
 })();
 </script>
-<link rel="stylesheet" href="assets/css/site.css?v=36">
+<link rel="stylesheet" href="assets/css/site.css?v=37">
 </head>
 <body class="page-brutal" id="top">
 
@@ -250,38 +250,65 @@
     </div>
   </section>
 
-  <section class="wrap home-section home-certs" id="certificates" aria-labelledby="certTitle" data-stagger="80">
+  <section class="wrap home-section cert-editorial" id="certificates" aria-labelledby="certTitle">
     <span class="section-rule" data-reveal="line" aria-hidden="true"></span>
-    <p class="label home-hero__label" data-reveal="fade">Certificates</p>
-    <h2 id="certTitle" data-reveal="mask">Credentials, verified.</h2>
-    <p class="home-section__sub" data-reveal="up">The internship certificate leads the record, with the Deloitte cyber job simulation right behind it.</p>
 
-    <div class="home-certs__list" data-stagger="100">
+    <div class="cert-editorial__grid">
 
-      <article class="pine-card pine-card--wide" data-reveal="scale">
-        <a class="parallax-frame" href="assets/Thiranex_Certificate_Arka_Patra_THX-AUG0426-563.pdf" target="_blank" rel="noopener" aria-label="Open the Thiranex internship certificate PDF">
-          <img src="assets/cert-thiranex-preview.webp" alt="Thiranex certificate of achievement awarded to Arka Patra for completing a cyber security internship" width="1287" height="910" loading="lazy" decoding="async" data-parallax="1">
-        </a>
-        <div>
-          <p class="pine-card__issuer">Thiranex Skill Development &amp; Future Tech</p>
-          <h3>Thiranex Cyber Security Internship</h3>
-          <p class="pine-card__meta">04 Aug — 03 Sept 2026 · <span class="pine-card__id">ID THX-AUG0426-563</span></p>
-          <a class="pine-card__link" href="assets/Thiranex_Certificate_Arka_Patra_THX-AUG0426-563.pdf" target="_blank" rel="noopener">View certificate ↗</a>
-        </div>
-      </article>
+      <header class="cert-editorial__head" data-stagger="80">
+        <p class="label home-hero__label" data-reveal="fade">Certificates</p>
+        <h2 class="cert-editorial__title" id="certTitle" data-reveal="mask">Credentials, verified.</h2>
+        <p class="cert-editorial__intro" data-reveal="up">The internship certificate leads the record, with the Deloitte cyber job simulation right behind it. Every document opens here, in place, without leaving the page.</p>
+        <p class="cert-editorial__note" data-reveal="fade"><span class="status-dot" aria-hidden="true"></span>10 credentials on file · PDFs verified</p>
+        <a class="btn btn--solid" href="certificates.html" data-reveal="fade">View all certificates <span aria-hidden="true">↗</span></a>
+      </header>
 
-      <article class="pine-card" data-reveal="up">
-        <div>
-          <p class="pine-card__issuer">Deloitte · Forage</p>
-          <h3>Deloitte Cyber Job Simulation</h3>
-          <p class="pine-card__meta">Jun — Jul 2026 · Cyber job simulation</p>
-          <a class="pine-card__link" href="assets/cert-deloitte-cyber.pdf" target="_blank" rel="noopener">View certificate ↗</a>
-        </div>
-      </article>
+      <div class="cert-editorial__list" data-stagger="110">
+
+        <article class="cert-editorial__card" data-reveal="scale">
+          <div class="cert-editorial__top">
+            <span class="cert-editorial__no">01</span>
+            <span class="cert-editorial__issuer">Thiranex Skill Development &amp; Future Tech</span>
+            <span class="cert-editorial__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" focusable="false">
+                <path d="M7 3h7l3 3v15H7z"/>
+                <path d="M14 3v3h3"/>
+                <path d="m9.6 13 1.9 1.9 3.3-3.8"/>
+              </svg>
+            </span>
+          </div>
+          <h3 class="cert-editorial__name">Thiranex Cyber Security Internship</h3>
+          <p class="cert-editorial__meta">04 Aug — 03 Sept 2026 · <span class="cert-editorial__id">ID THX-AUG0426-563</span></p>
+          <p class="cert-editorial__desc">Certificate of achievement for successfully completing a Cyber Security internship.</p>
+          <div class="cert-editorial__foot">
+            <span class="cert-editorial__format">PDF · Verified</span>
+            <button class="cert-editorial__open" type="button" aria-haspopup="dialog" data-cert-open data-cert-no="01" data-cert-title="Thiranex Cyber Security Internship" data-cert-issuer="Thiranex Skill Development &amp; Future Tech" data-cert-meta="04 Aug — 03 Sept 2026 · ID THX-AUG0426-563" data-cert-src="assets/Thiranex_Certificate_Arka_Patra_THX-AUG0426-563.pdf">View certificate <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+
+        <article class="cert-editorial__card" data-reveal="scale">
+          <div class="cert-editorial__top">
+            <span class="cert-editorial__no">02</span>
+            <span class="cert-editorial__issuer">Deloitte · Forage</span>
+            <span class="cert-editorial__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" focusable="false">
+                <path d="M12 3 5 6v5.5c0 4.3 2.9 7.3 7 9.5 4.1-2.2 7-5.2 7-9.5V6l-7-3Z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </span>
+          </div>
+          <h3 class="cert-editorial__name">Deloitte Cyber Job Simulation</h3>
+          <p class="cert-editorial__meta">Jun — Jul 2026 · <span class="cert-editorial__id">Cyber job simulation</span></p>
+          <p class="cert-editorial__desc">Security analysis, threat response and the way a consulting cyber team handles a live incident.</p>
+          <div class="cert-editorial__foot">
+            <span class="cert-editorial__format">PDF · Verified</span>
+            <button class="cert-editorial__open" type="button" aria-haspopup="dialog" data-cert-open data-cert-no="02" data-cert-title="Deloitte Cyber Job Simulation" data-cert-issuer="Deloitte · Forage" data-cert-meta="Jun — Jul 2026 · Cyber job simulation" data-cert-src="assets/cert-deloitte-cyber.pdf">View certificate <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+
+      </div>
 
     </div>
-
-    <a class="btn btn--solid" href="certificates.html" data-reveal="fade">View all certificates <span aria-hidden="true">↗</span></a>
   </section>
 
   <section class="wrap home-section home-pair" aria-label="About and contact" data-stagger="110">
@@ -343,7 +370,27 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=19" defer></script>
+<div class="cert-viewer" id="certViewer" role="dialog" aria-modal="true" aria-labelledby="certViewerTitle" aria-describedby="certViewerMeta" hidden>
+  <div class="cert-viewer__panel" role="document">
+    <div class="cert-viewer__head">
+      <div class="cert-viewer__ident">
+        <p class="cert-viewer__eyebrow"><span data-cert-viewer-no>01</span> · Certificate</p>
+        <h2 class="cert-viewer__title" id="certViewerTitle" data-cert-viewer-title>Certificate</h2>
+        <p class="cert-viewer__meta" id="certViewerMeta"><span data-cert-viewer-issuer></span><span aria-hidden="true"> · </span><span data-cert-viewer-meta></span></p>
+      </div>
+      <div class="cert-viewer__tools">
+        <a class="cert-viewer__link" href="#" target="_blank" rel="noopener" data-cert-viewer-link>Open in new tab <span aria-hidden="true">↗</span></a>
+        <button class="cert-viewer__close" type="button" data-cert-viewer-close aria-label="Close certificate viewer">Close <span aria-hidden="true">✕</span></button>
+      </div>
+    </div>
+    <div class="cert-viewer__body">
+      <iframe class="cert-viewer__frame" data-cert-viewer-frame title="Certificate document"></iframe>
+    </div>
+    <p class="cert-viewer__foot">Original document · PDF <span class="cert-viewer__foot-hint" aria-hidden="true">· Close or press Esc</span></p>
+  </div>
+</div>
+
+<script src="assets/site.js?v=20" defer></script>
 <script src="assets/hero-particles.js?v=4" defer></script>
 </body>
 </html>

@@ -6,7 +6,7 @@ The interface follows the page-by-page design in `DESIGN.md`: a pine home page, 
 
 ## Pages
 
-- [Home](index.html) — hero with the WebGL portrait field, selected work showcase, a read-only demo shell, the certificate portion (internship + Deloitte) and an about/contact pair
+- [Home](index.html) — hero with the WebGL portrait field, selected work showcase, a read-only demo shell, the editorial certificate portion (internship + Deloitte, each opening in an in-page PDF viewer) and an about/contact pair
 - [Work](projects.html) — featured UniBridge and the six-row project ledger
 - [About](about.html) — hero, marquee strip, profile and record, the working skills matrix with related-builds readout and highlighted projects, technical skills ledger, the currently-exploring notes and the five-level journey timeline
 - [Certificates](certificates.html) — the Thiranex internship certificate first, the Deloitte cyber job simulation second, then eight more credentials

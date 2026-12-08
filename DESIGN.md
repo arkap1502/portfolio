@@ -142,7 +142,7 @@ No font files and no font requests. On narrow screens display sizes scale with `
 - `.home-flow` sits on `--sand` with ink text; it overlaps the pinned hero during the transition (section 8).
 - Its first section keeps its 88px top margin (the gap is outside the sheet's background — do not convert it to padding).
 - Section label: mono 15px uppercase, `--text-l`. Heading: Arial 700 `clamp(1.9rem, 3.4vw, 44px)` in `--ink-l`. Intro line: 18px `--text-l`.
-- Panels and certificate cards stay `--pine-2` with `--sage-light` text and clay labels — dark cards on the light sheet.
+- Panels stay `--pine-2` with `--sage-light` text and clay labels — dark cards on the light sheet. The Home certificate cards are the exception: transparent with a 1px black rule, so the sand sheet runs through them.
 
 ### Ledger (Work, technical skills, journey)
 - Header strip: `--black` fill, 48px tall, mono 13px labels in `--on-dark-muted`.
@@ -159,8 +159,13 @@ Full-width `--black` strip, 72px tall, two cells (320px + rest): left `AWAITING 
 ### Marquee strip
 Full-width `--black` strip, 73px tall, mono 15px `--on-dark` text, wide tracking: `SECURE BY DESIGN ✦ BUILD WITH INTENT ✦ SHIP WITH CARE`, repeated. **Static, not scrolling.**
 
-### Certificate card
-Square-cornered, 1px black border on stone. WebP preview where one exists (width and height set in markup), mono issuer label, Arial 700 title, date, mono credential ID, **View certificate ↗** link to the PDF. **Main** variant: wide, preview left (380px), text right, 32px padding. **Compact** variant for the vault grid (4 up, 3 up at 1180, 2 up at 900, 1 up below 640). On Home the same cards sit on `--pine-2`.
+### Certificate card (Certificates page)
+`.cert-card`, the whole card is the link. Square-cornered, 1px black border, transparent fill on stone, 22px padding, 10px gap. Mono issuer label, Arial 700 20px title, mono date/description, **View certificate ↗**. Hover inverts to `--black` with `--on-dark` type and `--on-dark-muted` meta. The `.vault` grid runs 4 up, 3 up at 1180, 2 up at 900, 1 up below 640.
+
+**Home editorial variant:** the Home certificate portion is a two-column block. The left column holds the mono label, the large Arial 700 heading, the intro line, the mono record note with a clay dot, and the solid **View all certificates** button; it is sticky above 1023px. The right column stacks the Thiranex and Deloitte cards. These cards carry **no preview image**: mono index and issuer, a clay line icon, Arial 700 title, mono date and ID, one-line description, `PDF · VERIFIED`, and a 999px **View certificate** pill. Hover or keyboard focus inside a card inverts it to `--black` with `--on-dark` text, exactly like the vault card. Entrances use `data-reveal="scale"` with the section's stagger.
+
+### Certificate viewer (Home)
+A fixed dialog in the site's dark chrome. The backdrop is `rgba(11, 11, 11, 0.82)`, the panel `--black` with an `--on-dark` border, the header and footer use `--on-dark` / `--on-dark-muted`, and the actions are the existing outline pill in the on-dark pair. The PDF sits in an iframe with no filter, so the document keeps its original colours. No PDF is requested until **View certificate** is pressed; the frame is cleared to `about:blank` on close. `role="dialog"`, `aria-modal`, focus moved to Close, Tab trapped, Esc / backdrop / Close all dismiss, the page behind is `inert`, and scroll is locked with scrollbar compensation. **Open in new tab ↗** is the fallback where an inline PDF viewer is unavailable.
 
 ### Footer (all pages except Contact)
 - Background `#F1EFE9`, 72px top padding, three-column grid `1.5fr 1fr 1fr` with 48px gaps, 64px bottom padding.
@@ -224,7 +229,7 @@ Every page except Contact ends in the footer; Home's footer repeats the same rou
 1. **Hero (one screen):** described in 3 "Home hero". Below 1024 it stacks: copy first, then the portrait card (max 470px) with the stats panel; mobile spacing is 24/28px with a 40px row gap so the hero still fits a 390 × 844 screen.
 2. **Selected work:** animated section rule, mono label `SELECTED WORK`, heading *Built to be checked, not trusted.*, one intro line, then the showcase — **UniBridge** as the full-width lead card (a screenshot of its landing page on the dark plate, with the mono index, the `UB` monogram and the category line kept around it; body right) and **Netraksha** and **URL Scanner** beneath it. **URL Scanner** carries a screenshot of its Sentinel ML page in the same framed treatment; **Netraksha** keeps its typographic plate (index, `NK` monogram, category) with no imagery, because no screenshot of that build is published. Plates grow to fill a stretched card, so a row of cards keeps one bottom edge. Each card carries a mono category line with a clay status dot, the project title, its description as written on the Work page, the technology line where one is documented (UniBridge only), and real actions (Live demo, GitHub, View project). Below the grid, a **Full archive ↗** button to Work.
 3. **Shell, "Ask the shell.":** label `SHELL`, heading, one line, then a `--black` terminal panel — mono title bar with a clay status dot, a scrollable log (`role="log"`), a prompt row (`arka@portfolio:~$`, input, **Run ↵**), one hint line and six command capsules. Commands: `help`, `whoami`, `skills`, `projects`, `certs`, `contact`, `open <name>`, `clear`, plus a `sudo` refusal. Every answer is built from the site's own record with `textContent`; the shell makes no network calls and has no system access.
-4. **Certificate portion** (the only entry point to certificates): label `CERTIFICATES`, heading *Credentials, verified.*, one line; the Thiranex card (preview + issuer + date + ID + View certificate ↗), then the Deloitte card; clay button **View all certificates ↗**.
+4. **Certificate portion** (the only entry point to certificates): an editorial two-column block on the sand sheet. Left: label `CERTIFICATES`, heading *Credentials, verified.*, one line, mono `10 credentials on file · PDFs verified`, solid **View all certificates ↗**. Right: the Thiranex card, then the Deloitte card — no preview images, just issuer, title, date/ID, one line, `PDF · VERIFIED` and a **View certificate** pill that opens the dark in-page viewer.
 5. **About / Contact pair:** two `--pine-2` panels, each a label, heading, one line and a clay link.
 6. **Footer.**
 
@@ -297,7 +302,8 @@ One system, shared by every page, all of it transform/opacity only:
 | Showcase screenshot | UniBridge and URL Scanner plates | 1.02 scale on fine pointers only |
 | Magnetic buttons | Every `.btn` | ≤ 8px pull toward the cursor, easing back on leave |
 | Nav indicator | Every page | 1px line that slides between Work / About / Contact and rests on the current page |
-| Image parallax | Certificate previews | ≤ 14px counter-drift inside a clipped frame |
+| Image parallax | Certificate previews on the Certificates page | ≤ 14px counter-drift inside a clipped frame |
+| Certificate viewer | Home | Dark dialog fades in; the PDF loads only when a card is opened |
 | Page transitions | Internal links | 0.22s fade of `main` and footer on the way out |
 | Status dots | Hero bar, showcase, Contact, shell, exploring | Slow pulse ring, no neon |
 | Footer progress | Every footer | 2px hairline on the footer edge, `scaleX` from scroll position |
@@ -416,7 +422,8 @@ assets/Thiranex_Certificate_Arka_Patra_THX-AUG0426-563.pdf
 - [ ] Home hero fills the viewport, with no badge and a two-cell stats panel
 - [ ] Home sheet is `#E9E7E1` with ink headings; sections keep their 88px rhythm
 - [ ] Scroll down/up plays the reveal symmetrically with no empty stretch of pine
-- [ ] Home certificate portion shows Thiranex then Deloitte, with a View all certificates button
+- [ ] Home certificate portion shows Thiranex then Deloitte in the editorial cards, with a View all certificates button and no preview images
+- [ ] Home certificate viewer opens on demand, uses the dark chrome, and requests no PDF before a card is pressed
 - [ ] Certificates page order: Thiranex, Deloitte, then the vault
 - [ ] Work page: UniBridge featured; ledger rows Netraksha, URL Scanner, NexVault, Humanize AI, Assembly; no ALTRON Password Inspector or Website Security Copilot
 - [ ] About page: matrix (three columns, readout bar, keyboard-selectable chips) and all six technical groups

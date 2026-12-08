@@ -1600,4 +1600,164 @@
         fail('GitHub did not answer');
       });
   })();
+
+  /* ------------------------------------------------ certificate viewer */
+
+  /* The Home certificate cards never load a document until View certificate
+     is pressed. The dialog keeps the site's dark chrome around the original
+     PDF, traps focus while it is open, restores focus on close, and clears the
+     frame so nothing stays loaded in the background. */
+
+  (function () {
+    var viewer = document.getElementById('certViewer');
+    if (!viewer) return;
+
+    var frame = viewer.querySelector('[data-cert-viewer-frame]');
+    var titleOut = viewer.querySelector('[data-cert-viewer-title]');
+    var issuerOut = viewer.querySelector('[data-cert-viewer-issuer]');
+    var metaOut = viewer.querySelector('[data-cert-viewer-meta]');
+    var noOut = viewer.querySelector('[data-cert-viewer-no]');
+    var linkOut = viewer.querySelector('[data-cert-viewer-link]');
+    var closeButton = viewer.querySelector('[data-cert-viewer-close]');
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var background = [
+      document.querySelector('.site-head'),
+      document.querySelector('main'),
+      document.querySelector('.site-footer'),
+      document.querySelector('.skip-link')
+    ];
+    var lastFocus = null;
+    var closeTimer = 0;
+    var isOpen = false;
+
+    function setText(node, value) {
+      if (node) node.textContent = value || '';
+    }
+
+    function setBackgroundInert(on) {
+      background.forEach(function (element) {
+        if (!element) return;
+        if (on) element.setAttribute('inert', '');
+        else element.removeAttribute('inert');
+      });
+    }
+
+    function lockScroll() {
+      var width = window.innerWidth - document.documentElement.clientWidth;
+      document.documentElement.style.setProperty('--cert-scrollbar', Math.max(width, 0) + 'px');
+      document.documentElement.classList.add('cert-viewer-open');
+    }
+
+    function unlockScroll() {
+      document.documentElement.classList.remove('cert-viewer-open');
+      document.documentElement.style.removeProperty('--cert-scrollbar');
+    }
+
+    function focusables() {
+      return Array.prototype.slice.call(
+        viewer.querySelectorAll('a[href], button:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])')
+      );
+    }
+
+    function openViewer(trigger) {
+      if (isOpen) return;
+      isOpen = true;
+      lastFocus = trigger || document.activeElement;
+
+      var src = trigger.getAttribute('data-cert-src') || '';
+      var title = trigger.getAttribute('data-cert-title') || 'Certificate';
+      var issuer = trigger.getAttribute('data-cert-issuer') || '';
+      var meta = trigger.getAttribute('data-cert-meta') || '';
+      var no = trigger.getAttribute('data-cert-no') || '';
+
+      setText(titleOut, title);
+      setText(issuerOut, issuer);
+      setText(metaOut, meta);
+      setText(noOut, no);
+
+      if (frame) {
+        frame.title = title + ' — certificate document';
+        frame.src = src;
+      }
+      if (linkOut) linkOut.href = src;
+
+      window.clearTimeout(closeTimer);
+      viewer.hidden = false;
+      lockScroll();
+      setBackgroundInert(true);
+      window.requestAnimationFrame(function () {
+        viewer.classList.add('is-open');
+        /* The panel is visibility:hidden until the class lands. Wait for the
+           style to flush before moving focus, or the button is still hidden
+           to the focus algorithm. */
+        window.requestAnimationFrame(function () {
+          if (isOpen && closeButton) closeButton.focus({ preventScroll: true });
+        });
+      });
+    }
+
+    function closeViewer() {
+      if (!isOpen) return;
+      isOpen = false;
+
+      viewer.classList.remove('is-open');
+
+      function finish() {
+        viewer.hidden = true;
+        if (frame) frame.src = 'about:blank';
+        unlockScroll();
+        setBackgroundInert(false);
+        if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+        lastFocus = null;
+      }
+
+      if (reduced.matches) {
+        finish();
+        return;
+      }
+
+      window.clearTimeout(closeTimer);
+      closeTimer = window.setTimeout(finish, 260);
+    }
+
+    document.addEventListener('click', function (event) {
+      var trigger = event.target && event.target.closest ? event.target.closest('[data-cert-open]') : null;
+      if (!trigger) return;
+      event.preventDefault();
+      openViewer(trigger);
+    });
+
+    if (closeButton) closeButton.addEventListener('click', closeViewer);
+
+    viewer.addEventListener('click', function (event) {
+      if (event.target === viewer) closeViewer();
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (!isOpen) return;
+
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeViewer();
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+
+      var nodes = focusables();
+      if (!nodes.length) return;
+
+      var first = nodes[0];
+      var last = nodes[nodes.length - 1];
+      var active = document.activeElement;
+
+      if (event.shiftKey && (active === first || !viewer.contains(active))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (active === last || !viewer.contains(active))) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+  })();
 })();
