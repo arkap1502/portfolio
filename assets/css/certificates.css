@@ -1,0 +1,589 @@
+/* ============================================================================
+   Certificates — Living Certificate Archive
+   ----------------------------------------------------------------------------
+   Loaded by index.html only, after site.css and cinematic.css.
+
+   Scope: `.certificate-section` (chapter 05) and `.certificate-viewer` (that
+   chapter's document dialog). Nothing global is redefined: no token, keyframe,
+   utility or selector outside those two roots.
+
+   Two gates keep the design untouched when it should be:
+   - `.certificate-motion` is added only by the scoped script, and only when
+     motion is welcome and IntersectionObserver exists.
+   - Every rule that hides or displaces an existing element lives behind that
+     gate, so without the script the chapter renders exactly as it does today.
+   ========================================================================== */
+
+.certificate-section,
+.certificate-viewer {
+  --certificate-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --certificate-ease-in: cubic-bezier(0.55, 0.06, 0.68, 0.19);
+  --certificate-ink: var(--pine);
+  --certificate-rule: rgba(15, 42, 34, 0.5);
+  --certificate-accent: var(--lime);
+}
+
+/* ------------------------------------------------------- shared reveals -- */
+
+/* The chapter takes over its own timing, so the shared reveal's keyframes are
+   switched off for its parts. Only while the scoped script is driving. */
+html.motion-ready .certificate-section.certificate-motion .cert-editorial__head [data-reveal].is-revealed {
+  animation: none;
+}
+
+/* Cards keep the shared reveal off too, but must be able to run their own
+   unfold, so they are neutralised on the resting state instead. */
+html.motion-ready .certificate-section.certificate-motion .cert-editorial__card[data-reveal]:not(.is-in) {
+  animation: none;
+}
+
+/* ---------------------------------------------------------- chapter rule -- */
+
+/* The divider above the chapter draws in from the left, pine with a lime head
+   that reads as the ink reaching the edge. */
+.certificate-section::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--certificate-accent) 0,
+    var(--certificate-accent) 42px,
+    var(--certificate-rule) 42px
+  );
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1.15s var(--certificate-ease);
+  pointer-events: none;
+}
+
+.certificate-section.certificate-entered::before { transform: scaleX(1); }
+
+/* ------------------------------------------------------- heading reveal -- */
+
+/* The short rule beside "05" inks open before the heading is unmasked. */
+.certificate-section.certificate-motion .cine-eyebrow__rule {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.85s var(--certificate-ease) 0.06s;
+}
+
+.certificate-section.certificate-entered .cine-eyebrow__rule { transform: scaleX(1); }
+
+/* The chapter number settles in a beat before the line it sits on. */
+.certificate-section.certificate-motion .cert-editorial__head .cine-eyebrow {
+  opacity: 0;
+  transform: translate3d(0, 6px, 0);
+  transition: opacity 0.7s var(--certificate-ease), transform 0.8s var(--certificate-ease);
+}
+
+.certificate-section.certificate-motion.certificate-entered .cert-editorial__head .cine-eyebrow {
+  opacity: 1;
+  transform: none;
+}
+
+/* The heading is a mask: the line is clipped from its base and rises into the
+   window, so it reads as unveiled rather than faded. */
+.certificate-section.certificate-motion .cert-editorial__title[data-reveal] {
+  opacity: 0;
+  clip-path: inset(-0.14em -0.22em 100% -0.22em);
+  transform: translate3d(0, 0.14em, 0);
+  transition: opacity 0.3s linear 0.05s,
+    clip-path 1.05s var(--certificate-ease) 0.05s,
+    transform 1.15s var(--certificate-ease) 0.05s;
+}
+
+.certificate-section.certificate-motion.certificate-entered .cert-editorial__title[data-reveal] {
+  opacity: 1;
+  clip-path: inset(-0.14em -0.22em -0.24em -0.22em);
+  transform: none;
+}
+
+/* Supporting copy arrives line by line behind the heading, never with it. */
+.certificate-section.certificate-motion .cert-editorial__head > .cert-editorial__intro[data-reveal],
+.certificate-section.certificate-motion .cert-editorial__head > .cert-editorial__note[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition: opacity 0.75s var(--certificate-ease), transform 0.9s var(--certificate-ease);
+}
+
+.certificate-section.certificate-motion.certificate-entered .cert-editorial__head > .cert-editorial__intro[data-reveal],
+.certificate-section.certificate-motion.certificate-entered .cert-editorial__head > .cert-editorial__note[data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+.certificate-section.certificate-entered .cert-editorial__head > .cert-editorial__intro[data-reveal] { transition-delay: 0.34s; }
+.certificate-section.certificate-entered .cert-editorial__head > .cert-editorial__note[data-reveal]:nth-of-type(3) { transition-delay: 0.46s; }
+.certificate-section.certificate-entered .cert-editorial__head > .cert-editorial__note[data-reveal]:nth-of-type(4) { transition-delay: 0.54s; }
+
+/* --------------------------------------------------------- archive grid -- */
+
+/* The hairline fill between cards belongs to the cards, not the frame: until
+   the first card opens, only the chapter's outer rule is drawn. */
+.certificate-section.certificate-motion .cert-editorial__list { background: transparent; }
+.certificate-section.certificate-motion .cert-editorial__list.cert-grid-lined { background: var(--lux-line); }
+
+/* ---------------------------------------------------------- card unfold -- */
+
+/* A card at rest is held at opacity 0 rather than clipped, because a fully
+   clipped element never reports as intersecting and could never be revealed.
+   The unfold itself is a keyframe that inks the sheet down from its top edge.
+   The card's own transform stays free for the hover depth. */
+.certificate-section.certificate-motion .cert-editorial__card[data-reveal] {
+  position: relative;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.6s var(--certificate-ease),
+    background-color 0.45s var(--lux-ease);
+}
+
+.certificate-section.certificate-motion .cert-editorial__card.is-in {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+html.motion-ready .certificate-section.certificate-motion .cert-editorial__card[data-reveal].is-in {
+  animation: certificate-card-unfold 1s var(--certificate-ease) var(--cert-delay, 0ms) both;
+}
+
+.certificate-section.certificate-motion .cert-editorial__card:focus-within {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@keyframes certificate-card-unfold {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 -1px 0); }
+}
+
+/* The content settles a beat behind its sheet. */
+.certificate-section.certificate-motion .cert-editorial__card > *:not(.cert-editorial__frame) {
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition: opacity 0.7s var(--certificate-ease), transform 0.85s var(--certificate-ease);
+}
+
+.certificate-section.certificate-motion .cert-editorial__card.is-in > *,
+.certificate-section.certificate-motion .cert-editorial__card:focus-within > * {
+  opacity: 1;
+  transform: none;
+}
+
+.certificate-section.certificate-motion .cert-editorial__card.is-in > .cert-editorial__top { transition-delay: calc(var(--cert-delay, 0ms) + 0.16s); }
+.certificate-section.certificate-motion .cert-editorial__card.is-in > .cert-editorial__name { transition-delay: calc(var(--cert-delay, 0ms) + 0.23s); }
+.certificate-section.certificate-motion .cert-editorial__card.is-in > .cert-editorial__meta { transition-delay: calc(var(--cert-delay, 0ms) + 0.29s); }
+.certificate-section.certificate-motion .cert-editorial__card.is-in > .cert-editorial__desc { transition-delay: calc(var(--cert-delay, 0ms) + 0.34s); }
+.certificate-section.certificate-motion .cert-editorial__card.is-in > .cert-editorial__foot { transition-delay: calc(var(--cert-delay, 0ms) + 0.39s); }
+
+/* The archive number is tabular so counting never nudges the line. */
+.certificate-section .cert-editorial__no { font-variant-numeric: tabular-nums; }
+
+/* --------------------------------------------------------- card surface -- */
+
+/* Pointer depth and the drawn frame are hover-only and only exist once the
+   card has unfolded, so the entrance is never interrupted. */
+@media (hover: hover) and (pointer: fine) {
+  .certificate-section .cert-editorial__card.is-in:hover {
+    transform: perspective(1200px) rotateX(1.5deg) rotateY(-0.5deg) translate3d(0, -3px, 0);
+    background: var(--lux-bg-2);
+  }
+
+  .certificate-section .cert-editorial__card.is-in:hover .cert-editorial__frame rect,
+  .certificate-section .cert-editorial__card.is-in:focus-within .cert-editorial__frame rect {
+    stroke-dashoffset: 0;
+  }
+
+  .certificate-section .cert-editorial__card.is-in:hover::before,
+  .certificate-section .cert-editorial__card.is-in:focus-within::before { opacity: 1; }
+
+  .certificate-section .cert-editorial__card.is-in:hover::after {
+    opacity: 1;
+    transform: translate3d(120%, 0, 0);
+    transition-duration: 0.95s, 0.18s;
+    transition-delay: 0.02s, 0.02s;
+  }
+
+  .certificate-section .cert-editorial__card.is-in:hover .certificate-icon::after,
+  .certificate-section .cert-editorial__card.is-in:focus-within .certificate-icon::after {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+
+  .certificate-section .cert-editorial__card.is-in:hover .cert-editorial__format-idle,
+  .certificate-section .cert-editorial__card.is-in:focus-within .cert-editorial__format-idle {
+    opacity: 0;
+    transform: translate3d(0, -0.85em, 0);
+  }
+
+  .certificate-section .cert-editorial__card.is-in:hover .cert-editorial__format-live,
+  .certificate-section .cert-editorial__card.is-in:focus-within .cert-editorial__format-live {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The frame is a single hairline rect drawn by the scoped script. One dash of
+   one unit is the whole perimeter, so the stroke inks itself around the card
+   from the top-left corner and retracts on leave. */
+.certificate-section .cert-editorial__frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.certificate-section .cert-editorial__frame rect {
+  fill: none;
+  stroke: var(--certificate-rule);
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  vector-effect: non-scaling-stroke;
+  transition: stroke-dashoffset 0.85s var(--certificate-ease);
+}
+
+/* Accent brackets at the diagonal corners finish the frame as it closes. */
+.certificate-section .cert-editorial__card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--certificate-accent), var(--certificate-accent)),
+    linear-gradient(var(--certificate-accent), var(--certificate-accent)),
+    linear-gradient(var(--certificate-accent), var(--certificate-accent)),
+    linear-gradient(var(--certificate-accent), var(--certificate-accent));
+  background-repeat: no-repeat;
+  background-position: left top, left top, right bottom, right bottom;
+  background-size: 16px 1px, 1px 16px, 16px 1px, 1px 16px;
+  opacity: 0;
+  transition: opacity 0.5s var(--lux-ease) 0.1s;
+}
+
+/* A restrained sheen, carried across the card once per hover. */
+.certificate-section .cert-editorial__card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    104deg,
+    rgba(213, 248, 122, 0) 24%,
+    rgba(213, 248, 122, 0.18) 45%,
+    rgba(243, 237, 224, 0.34) 52%,
+    rgba(213, 248, 122, 0) 72%
+  );
+  opacity: 0;
+  transform: translate3d(-120%, 0, 0);
+  transition: transform 0.9s var(--certificate-ease), opacity 0.55s var(--lux-ease) 0.2s;
+}
+
+/* Clicks finish the frame before the document opens. */
+.certificate-section .cert-editorial__card.is-sending .cert-editorial__frame rect {
+  stroke-dashoffset: 0;
+  transition-duration: 0.5s;
+}
+
+.certificate-section .cert-editorial__card.is-sending::before {
+  opacity: 1;
+  transition-duration: 0.3s;
+}
+
+/* --------------------------------------------------------- recognition --- */
+
+/* The issuer glyph keeps its drawing icon; a seal ring is inked around it as
+   the card opens, then completes on hover. */
+.certificate-section .certificate-icon {
+  position: relative;
+  transition: transform 0.55s var(--certificate-ease);
+}
+
+.certificate-section .certificate-icon::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from -40deg,
+    rgba(15, 42, 34, 0) 0 58%,
+    rgba(15, 42, 34, 0.45) 72%,
+    var(--certificate-accent) 82%,
+    rgba(15, 42, 34, 0) 94%
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1px), #000 calc(100% - 1px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 1px), #000 calc(100% - 1px));
+  opacity: 0;
+  transform: rotate(-70deg) scale(0.82);
+  transition: opacity 0.5s var(--lux-ease), transform 0.9s var(--certificate-ease);
+}
+
+.certificate-section.certificate-motion .cert-editorial__card.is-in .certificate-icon::after {
+  opacity: 0.75;
+  transform: rotate(0deg) scale(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .certificate-section .cert-editorial__card.is-in:hover .certificate-icon,
+  .certificate-section .cert-editorial__card.is-in:focus-within .certificate-icon {
+    transform: translate3d(0, -2px, 0);
+  }
+
+  .certificate-section .cert-editorial__card.is-in:hover .certificate-icon path,
+  .certificate-section .cert-editorial__card.is-in:focus-within .certificate-icon path {
+    animation: certificate-icon-draw 0.7s var(--certificate-ease) both;
+  }
+}
+
+@keyframes certificate-icon-draw {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+
+/* --------------------------------------------------- metadata crossfade -- */
+
+/* The foot label holds both readings in one cell, so the archive line and the
+   format line occupy the same box and the card never changes size. */
+.certificate-section .cert-editorial__format {
+  display: inline-grid;
+  flex: 0 0 auto;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.certificate-section .cert-editorial__format > span {
+  grid-area: 1 / 1;
+  transition: opacity 0.3s var(--lux-ease), transform 0.42s var(--certificate-ease);
+}
+
+.certificate-section .cert-editorial__format-live {
+  opacity: 0;
+  transform: translate3d(0, 0.85em, 0);
+  color: var(--certificate-ink);
+}
+
+/* ------------------------------------------------------ view certificate -- */
+
+.certificate-section .cert-editorial__open {
+  transition: background-color 0.25s var(--lux-ease), color 0.25s var(--lux-ease),
+    border-color 0.25s var(--lux-ease), transform 0.45s var(--certificate-ease);
+}
+
+.certificate-section .cert-editorial__open:hover,
+.certificate-section .cert-editorial__open:focus-visible {
+  transform: translate3d(0, -1px, 0);
+}
+
+.certificate-section .cert-editorial__open span {
+  display: inline-block;
+  transition: transform 0.45s var(--certificate-ease);
+}
+
+.certificate-section .cert-editorial__open:hover span,
+.certificate-section .cert-editorial__open:focus-visible span {
+  transform: translate3d(2px, -2px, 0);
+}
+
+/* -------------------------------------------------------- document viewer -- */
+
+.certificate-viewer .cert-viewer__panel {
+  position: relative;
+  opacity: 0;
+  transform-origin: 50% 0%;
+  clip-path: inset(0 0 100% 0);
+  transform: perspective(1500px) rotateX(-5deg) translate3d(0, 14px, 0) scale(0.985);
+  transition: clip-path 0.22s var(--certificate-ease-in),
+    transform 0.24s var(--certificate-ease-in),
+    opacity 0.18s linear;
+}
+
+.certificate-viewer.is-open .cert-viewer__panel {
+  opacity: 1;
+  clip-path: inset(0 0 -1px 0);
+  transform: none;
+  transition: clip-path 0.7s var(--certificate-ease),
+    transform 0.78s var(--certificate-ease),
+    opacity 0.3s var(--certificate-ease);
+}
+
+/* The document's top edge inks in as the sheet opens. */
+.certificate-viewer .cert-viewer__panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    var(--certificate-accent) 0,
+    var(--certificate-accent) 46px,
+    rgba(15, 42, 34, 0.4) 46px
+  );
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.24s var(--certificate-ease-in);
+}
+
+.certificate-viewer.is-open .cert-viewer__panel::before {
+  transform: scaleX(1);
+  transition: transform 0.9s var(--certificate-ease) 0.1s;
+}
+
+.certificate-viewer .cert-viewer__head,
+.certificate-viewer .cert-viewer__foot {
+  opacity: 0;
+  transform: translate3d(0, 6px, 0);
+  transition: opacity 0.18s linear, transform 0.2s var(--certificate-ease-in);
+}
+
+.certificate-viewer.is-open .cert-viewer__head,
+.certificate-viewer.is-open .cert-viewer__foot {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.42s var(--lux-ease), transform 0.5s var(--certificate-ease);
+}
+
+.certificate-viewer.is-open .cert-viewer__head { transition-delay: 0.16s; }
+.certificate-viewer.is-open .cert-viewer__foot { transition-delay: 0.24s; }
+
+/* The page itself is uncovered downward, like a sheet pulled from its fold. */
+.certificate-viewer .cert-viewer__body {
+  position: relative;
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.2s var(--certificate-ease-in), opacity 0.14s linear;
+}
+
+.certificate-viewer.is-open .cert-viewer__body {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.66s var(--certificate-ease) 0.08s,
+    opacity 0.3s var(--lux-ease) 0.08s;
+}
+
+/* A single accent hairline travels while the document is fetched. The frame is
+   only given a source on click, so this never appears before a request. */
+.certificate-viewer .cert-viewer__body::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 32%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(15, 42, 34, 0) 0,
+    rgba(15, 42, 34, 0.55) 50%,
+    rgba(15, 42, 34, 0) 100%
+  );
+  opacity: 0;
+}
+
+.certificate-viewer.is-loading .cert-viewer__body::after {
+  opacity: 1;
+  animation: certificate-document-scan 1.6s var(--certificate-ease) infinite;
+}
+
+@keyframes certificate-document-scan {
+  from { transform: translate3d(-110%, 0, 0); }
+  to { transform: translate3d(330%, 0, 0); }
+}
+
+/* Image documents share the panel's document slot with the PDF frame. */
+.certificate-viewer .cert-viewer__image {
+  display: block;
+  width: 100%;
+  height: min(72svh, 720px);
+  object-fit: contain;
+  background: var(--sand);
+}
+
+.certificate-viewer .cert-viewer__image[hidden] { display: none; }
+.certificate-viewer[data-cert-media="image"] .cert-viewer__frame { display: none; }
+
+/* --------------------------------------------------------------- mobile -- */
+
+/* Touch keeps the archive readable: no sheen, no depth, no hover metadata —
+   only the drawn seal and the document itself. */
+@media (hover: none) {
+  .certificate-section .cert-editorial__card:hover { transform: none; }
+}
+
+@media (max-width: 760px) {
+  .certificate-section .cert-editorial__card::after { display: none; }
+  .certificate-viewer .cert-viewer__frame,
+  .certificate-viewer .cert-viewer__image { height: min(66svh, 620px); }
+}
+
+/* --------------------------------------------------------- reduced motion -- */
+
+@media (prefers-reduced-motion: reduce) {
+  .certificate-section::before,
+  .certificate-section .cine-eyebrow__rule,
+  .certificate-section .cert-editorial__title,
+  .certificate-section .cert-editorial__intro,
+  .certificate-section .cert-editorial__note,
+  .certificate-section .cert-editorial__head .cine-eyebrow {
+    transform: none;
+    clip-path: none;
+    opacity: 1;
+    transition: none;
+  }
+
+  .certificate-section .cert-editorial__card,
+  .certificate-section .cert-editorial__card > *,
+  .certificate-section .cert-editorial__list {
+    transform: none;
+    clip-path: none;
+    opacity: 1;
+    transition: none;
+    animation: none;
+    pointer-events: auto;
+  }
+
+  .certificate-section .cert-editorial__card::before,
+  .certificate-section .cert-editorial__card::after,
+  .certificate-section .cert-editorial__frame rect,
+  .certificate-section .certificate-icon::after,
+  .certificate-section .cert-editorial__format > span,
+  .certificate-section .certificate-icon,
+  .certificate-section .cert-editorial__open,
+  .certificate-section .cert-editorial__open span {
+    animation: none;
+    transition: none;
+  }
+
+  .certificate-section .cert-editorial__card::after,
+  .certificate-section .cert-editorial__card::before,
+  .certificate-section .certificate-icon::after { opacity: 0; }
+
+  .certificate-section .cert-editorial__format-live { opacity: 0; }
+  .certificate-section .cert-editorial__format-idle { opacity: 1; transform: none; }
+
+  .certificate-viewer .cert-viewer__panel,
+  .certificate-viewer .cert-viewer__panel::before,
+  .certificate-viewer .cert-viewer__head,
+  .certificate-viewer .cert-viewer__body,
+  .certificate-viewer .cert-viewer__foot {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    transition: none;
+  }
+
+  .certificate-viewer .cert-viewer__body::after { animation: none; opacity: 0; }
+}
