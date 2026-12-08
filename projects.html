@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Work — Arka Patra</title>
-<meta name="description" content="Work by Arka Patra — UniBridge, Netraksha, URL Scanner, NexVault, Humanize AI and Assembly.">
-<meta name="theme-color" content="#E4E2DD">
+<title>Projects — Arka Patra</title>
+<meta name="description" content="Projects by Arka Patra — UniBridge, Netraksha, URL Scanner, NexVault, Humanize AI and Assembly, with case studies for the three featured builds.">
+<meta name="theme-color" content="#0F2A22">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script>
 /* Motion layer: state is armed before first paint, and a failsafe keeps every
@@ -22,9 +22,10 @@
   } catch (error) {}
 })();
 </script>
-<link rel="stylesheet" href="assets/css/site.css?v=36">
+<link rel="stylesheet" href="assets/css/site.css?v=37">
+<link rel="stylesheet" href="assets/css/cinematic.css?v=2">
 </head>
-<body class="page-brutal" id="top">
+<body class="page-brutal page-cinematic" id="top">
 
 <a class="skip-link" href="#main">Skip to content</a>
 
@@ -33,8 +34,11 @@
     <a class="brand" href="index.html">ARKA PATRA</a>
     <nav class="nav-links" aria-label="Primary">
       <a href="index.html">Home</a>
-      <a href="projects.html" aria-current="page">Work</a>
       <a href="about.html">About</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="about.html#skills">Skills</a>
+      <a href="about.html#journey">Experience</a>
+      <a href="index.html#certificates">Certificates</a>
       <a href="contact.html">Contact</a>
       <a class="nav-cv" href="assets/Arka_Patra_CV_2026.pdf" target="_blank" rel="noopener">Resume <span aria-hidden="true">↗</span></a>
     </nav>
@@ -45,8 +49,11 @@
   <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
     <div class="mobile-menu__inner wrap">
       <a href="index.html">Home</a>
-      <a href="projects.html" aria-current="page">Work</a>
       <a href="about.html">About</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="about.html#skills">Skills</a>
+      <a href="about.html#journey">Experience</a>
+      <a href="index.html#certificates">Certificates</a>
       <a href="contact.html">Contact</a>
       <a href="assets/Arka_Patra_CV_2026.pdf" target="_blank" rel="noopener">Resume ↗</a>
     </div>
@@ -54,103 +61,388 @@
 </header>
 
 <main id="main">
-  <div class="wrap">
 
-    <h1 class="work-title" data-reveal="mask">Work</h1>
-
-    <article class="work-feature" id="project-unibridge" aria-labelledby="featureTitle" data-reveal="fade" data-tilt>
-      <p class="label section-label">Featured</p>
-      <h2 id="featureTitle">UniBridge</h2>
-      <p>A campus-to-career platform that gives students a resume, daily practice and job matches, while colleges manage placements, learning and their library. Secure by default: Argon2id passwords, server-side sessions, role-based access and CSP nonces.</p>
-      <ul class="chip-row">
-        <li class="chip">Next.js</li>
-        <li class="chip">TypeScript</li>
-        <li class="chip">Prisma</li>
-        <li class="chip">PostgreSQL</li>
-        <li class="chip">Tailwind CSS</li>
-        <li class="chip">Argon2id</li>
-      </ul>
-      <div class="work-feature__actions">
-        <a class="btn btn--solid btn--sm" href="https://uni-bridge-psi.vercel.app/" target="_blank" rel="noopener">View project <span aria-hidden="true">↗</span></a>
-        <a class="btn btn--ghost btn--sm" href="https://github.com/arkap1502/UniBridge" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+  <section class="cine-page-hero" aria-labelledby="workTitle">
+    <div class="wrap cine-page-hero__inner">
+      <div>
+        <p class="cine-eyebrow"><span class="cine-eyebrow__num">Archive</span><span class="cine-eyebrow__rule" aria-hidden="true"></span>05 builds</p>
+        <h1 class="cine-page-title work-title" id="workTitle" data-reveal="mask">Selected <em>work.</em></h1>
+        <p class="cine-lede" data-reveal="up" data-delay="80">Secure platforms, screening tools and scanners — designed to be used, then tested the way an attacker would read them. Case studies follow the ledger.</p>
       </div>
-    </article>
+      <div class="cine-page-hero__meta" data-reveal="fade" data-delay="140">
+        <span>Kolkata, India</span>
+        <span>2024 — 2026</span>
+        <span>Open to work</span>
+      </div>
+    </div>
+  </section>
 
-    <div class="ledger work-ledger">
-      <div class="ledger__head" aria-hidden="true" data-reveal="fade">
-        <span>No</span>
-        <span>Project</span>
-        <span>What it does</span>
-        <span>Status</span>
+  <section class="cine-section" aria-labelledby="featureTitle">
+    <div class="wrap">
+      <article class="work-feature" id="project-unibridge" aria-labelledby="featureTitle" data-reveal="fade" data-tilt>
+        <p class="label section-label">01 · Featured</p>
+        <h2 id="featureTitle">UniBridge</h2>
+        <p>A campus-to-career platform that gives students a resume, daily practice and job matches, while colleges manage placements, learning and their library. Secure by default: Argon2id passwords, server-side sessions, role-based access and CSP nonces.</p>
+        <ul class="chip-row">
+          <li class="chip">Next.js</li>
+          <li class="chip">TypeScript</li>
+          <li class="chip">Prisma</li>
+          <li class="chip">PostgreSQL</li>
+          <li class="chip">Tailwind CSS</li>
+          <li class="chip">Argon2id</li>
+        </ul>
+        <figure class="cine-feature-shot" data-reveal="curtain">
+          <img src="assets/unibridge-preview.webp" alt="UniBridge landing page on a dark background" width="1390" height="809" fetchpriority="high" decoding="async">
+        </figure>
+        <div class="work-feature__actions">
+          <a class="btn btn--solid btn--sm" href="https://uni-bridge-psi.vercel.app/" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
+          <a class="btn btn--ghost btn--sm" href="https://github.com/arkap1502/UniBridge" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="btn btn--ghost btn--sm" href="#studies">Case study <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="cine-section" aria-labelledby="ledgerTitle">
+    <div class="wrap">
+      <p class="cine-eyebrow"><span class="cine-eyebrow__num" data-reveal="fade">01</span><span class="cine-eyebrow__rule" aria-hidden="true"></span>The archive</p>
+      <h2 class="section-title" id="ledgerTitle" data-reveal="mask">Everything else, in order.</h2>
+
+      <div class="ledger work-ledger">
+        <div class="ledger__head" aria-hidden="true" data-reveal="fade">
+          <span>No</span>
+          <span>Project</span>
+          <span>What it does</span>
+          <span>Status</span>
+        </div>
+
+        <div class="ledger__rows">
+
+          <div class="ledger__row" id="project-netraksha">
+            <span class="ledger__no">01</span>
+            <span class="ledger__project">Netraksha</span>
+            <span class="ledger__what">AI fake-identity &amp; document screening.</span>
+            <span class="ledger__status">SIH 2026 <span aria-hidden="true">↗</span></span>
+          </div>
+
+          <div class="ledger__row" id="project-url-scanner">
+            <span class="ledger__no">02</span>
+            <span class="ledger__project">URL Scanner</span>
+            <span class="ledger__what">Scores a link for phishing risk and traces its hosting IP.</span>
+            <span class="ledger__status ledger__status--stack">
+              <a href="https://sentinel-ml-isuc.onrender.com/" target="_blank" rel="noopener">Live <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/arkap1502/URL-Scanner" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+            </span>
+          </div>
+
+          <a class="ledger__row" id="project-nexvault" href="https://secure-vault-system.onrender.com/" target="_blank" rel="noopener">
+            <span class="ledger__no">03</span>
+            <span class="ledger__project">NexVault</span>
+            <span class="ledger__what">Secure vault for notes and credentials.</span>
+            <span class="ledger__status">Web app <span aria-hidden="true">↗</span></span>
+          </a>
+
+          <div class="ledger__row" id="project-humanize">
+            <span class="ledger__no">04</span>
+            <span class="ledger__project">Humanize AI</span>
+            <span class="ledger__what">Turns AI text into natural writing.</span>
+            <span class="ledger__status ledger__status--stack">
+              <a href="https://humanize-ai-po7z.onrender.com/" target="_blank" rel="noopener">Live <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/arkap1502/Humanize-AI" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+            </span>
+          </div>
+
+          <div class="ledger__row" id="project-assembly">
+            <span class="ledger__no">05</span>
+            <span class="ledger__project">Assembly <span class="ledger__tag">Contributor</span></span>
+            <span class="ledger__what">Multi-agent AI workspace that cross-examines models for cited answers.</span>
+            <span class="ledger__status ledger__status--stack">
+              <a href="https://assembly-murex.vercel.app" target="_blank" rel="noopener">Live <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/anubhab7105/Assembly" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+            </span>
+          </div>
+
+        </div>
       </div>
 
-      <div class="ledger__rows">
+      <p class="ledger__disclosure" data-reveal="up">
+        <strong>Disclosure:</strong> Assembly is a team project. I am a contributor to it, not its owner or maintainer.
+      </p>
+    </div>
+  </section>
 
-        <div class="ledger__row" id="project-netraksha">
-          <span class="ledger__no">01</span>
-          <span class="ledger__project">Netraksha</span>
-          <span class="ledger__what">AI fake-identity &amp; document screening.</span>
-          <span class="ledger__status">SIH 2026 <span aria-hidden="true">↗</span></span>
+  <section class="cine-section" id="studies" aria-labelledby="studiesTitle">
+    <div class="wrap">
+      <p class="cine-eyebrow"><span class="cine-eyebrow__num" data-reveal="fade">02</span><span class="cine-eyebrow__rule" aria-hidden="true"></span>Case studies</p>
+      <h2 class="section-title" id="studiesTitle" data-reveal="mask">Three builds, in detail.</h2>
+      <p class="section-line" data-reveal="up">Overview, the problem, the approach, the stack, how it fits together, what I built and what was hard. Only what is published about each build appears here.</p>
+
+      <div class="studies" data-studies>
+
+        <div class="studies__tabs" role="tablist" aria-label="Project case studies" data-reveal="fade">
+          <button class="studies__tab" id="study-tab-unibridge" type="button" role="tab" aria-selected="true" aria-controls="study-unibridge">
+            <span class="studies__tab-no">01</span> UniBridge
+          </button>
+          <button class="studies__tab" id="study-tab-url-scanner" type="button" role="tab" aria-selected="false" aria-controls="study-url-scanner" tabindex="-1">
+            <span class="studies__tab-no">02</span> URL Scanner
+          </button>
+          <button class="studies__tab" id="study-tab-netraksha" type="button" role="tab" aria-selected="false" aria-controls="study-netraksha" tabindex="-1">
+            <span class="studies__tab-no">03</span> Netraksha
+          </button>
         </div>
 
-        <div class="ledger__row" id="project-url-scanner">
-          <span class="ledger__no">02</span>
-          <span class="ledger__project">URL Scanner</span>
-          <span class="ledger__what">Scores a link for phishing risk and traces its hosting IP.</span>
-          <span class="ledger__status ledger__status--stack">
-            <a href="https://sentinel-ml-isuc.onrender.com/" target="_blank" rel="noopener">Live <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/arkap1502/URL-Scanner" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-          </span>
+        <div class="studies__panel" id="study-unibridge" role="tabpanel" aria-labelledby="study-tab-unibridge" tabindex="0">
+          <div class="studies__copy">
+            <p class="label studies__label">Overview</p>
+            <p>A campus-to-career platform that gives students a resume, daily practice and job matches, while colleges manage placements, learning and their library. Secure by default: Argon2id passwords, server-side sessions, role-based access and CSP nonces.</p>
+
+            <p class="label studies__label">Problem</p>
+            <p>Students, colleges and placement cells each keep their own record of the same person. The résumé the student writes, the practice the college sets and the roles the placement cell fields rarely meet in one place — so the same information is retyped, and the secure handling of it starts over every time.</p>
+
+            <p class="label studies__label">Solution</p>
+            <ul class="studies__points">
+              <li>One student record: resume, daily practice and job matching in a single account.</li>
+              <li>College tools for placements, learning and the library.</li>
+              <li>Argon2id password hashing and server-side sessions instead of client-side state.</li>
+              <li>Role-based access for students, colleges and placement cells, with CSP nonces on the pages.</li>
+            </ul>
+
+            <p class="label studies__label">Technology stack</p>
+            <div class="studies__stack chip-row">
+              <span class="chip">Next.js</span>
+              <span class="chip">TypeScript</span>
+              <span class="chip">Prisma</span>
+              <span class="chip">PostgreSQL</span>
+              <span class="chip">Tailwind CSS</span>
+              <span class="chip">Argon2id</span>
+            </div>
+
+            <p class="label studies__label">My contribution</p>
+            <p>Product design, interface and implementation: the student and college flows, the authentication model (Argon2id, server-side sessions, role-based access, CSP nonces) and the data model behind it.</p>
+
+            <p class="label studies__label">Challenges</p>
+            <p>Keeping role boundaries honest. A student, a college and a placement cell see different faces of the same record, and every route has to check which one is asking. The follow-on is session hardening — token rotation and device binding — which is still self-directed study rather than shipped work.</p>
+
+            <div class="studies__actions">
+              <a class="btn btn--solid btn--sm" href="https://uni-bridge-psi.vercel.app/" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
+              <a class="btn btn--ghost btn--sm" href="https://github.com/arkap1502/UniBridge" target="_blank" rel="noopener">Source code <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <div>
+            <figure class="arch" data-arch>
+              <div class="arch__head">
+                <p class="arch__title">Architecture</p>
+                <p class="arch__hint">Select a layer</p>
+              </div>
+              <div class="arch__stage">
+                <button class="arch__node" type="button" aria-pressed="true"
+                  data-arch-node data-arch-name="Interface"
+                  data-arch-desc="Next.js pages written in TypeScript and styled with Tailwind CSS.">
+                  <b>Interface</b><span>Next.js · TypeScript · Tailwind</span>
+                </button>
+                <span class="arch__flow" aria-hidden="true">↓</span>
+                <button class="arch__node" type="button" aria-pressed="false"
+                  data-arch-node data-arch-name="Access"
+                  data-arch-desc="Server-side sessions and role-based checks on protected routes; CSP nonces guard the rendered pages.">
+                  <b>Access</b><span>Sessions · Roles · CSP nonces</span>
+                </button>
+                <span class="arch__flow" aria-hidden="true">↓</span>
+                <button class="arch__node" type="button" aria-pressed="false"
+                  data-arch-node data-arch-name="Data layer"
+                  data-arch-desc="Prisma carries typed queries for users, roles, résumés, practice and job records.">
+                  <b>Data layer</b><span>Prisma · typed queries</span>
+                </button>
+                <span class="arch__flow" aria-hidden="true">↓</span>
+                <button class="arch__node" type="button" aria-pressed="false"
+                  data-arch-node data-arch-name="Store"
+                  data-arch-desc="PostgreSQL holds the platform records; Argon2id password hashes never leave the server.">
+                  <b>Store</b><span>PostgreSQL · Argon2id</span>
+                </button>
+              </div>
+              <p class="arch__readout"><b data-arch-name-out>Interface</b><span data-arch-body>Next.js pages written in TypeScript and styled with Tailwind CSS.</span></p>
+            </figure>
+
+            <figure class="cine-study__shot" data-reveal="curtain">
+              <img src="assets/unibridge-preview.webp" alt="UniBridge landing page: dark background, cream headline and a security panel" width="1390" height="809" loading="lazy" decoding="async">
+              <figcaption>Screenshot · UniBridge landing page</figcaption>
+            </figure>
+          </div>
         </div>
 
-        <a class="ledger__row" id="project-nexvault" href="https://secure-vault-system.onrender.com/" target="_blank" rel="noopener">
-          <span class="ledger__no">03</span>
-          <span class="ledger__project">NexVault</span>
-          <span class="ledger__what">Secure vault for notes and credentials.</span>
-          <span class="ledger__status">Web app <span aria-hidden="true">↗</span></span>
-        </a>
+        <div class="studies__panel" id="study-url-scanner" role="tabpanel" aria-labelledby="study-tab-url-scanner" tabindex="0" hidden>
+          <div class="studies__copy">
+            <p class="label studies__label">Overview</p>
+            <p>Paste any link and Sentinel ML scores it 0–100 with a trained logistic-regression model fused 70/30 with a rule engine — then hands back a verdict you can forward, print or file.</p>
 
-        <div class="ledger__row" id="project-humanize">
-          <span class="ledger__no">04</span>
-          <span class="ledger__project">Humanize AI</span>
-          <span class="ledger__what">Turns AI text into natural writing.</span>
-          <span class="ledger__status ledger__status--stack">
-            <a href="https://humanize-ai-po7z.onrender.com/" target="_blank" rel="noopener">Live <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/arkap1502/Humanize-AI" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-          </span>
+            <p class="label studies__label">Problem</p>
+            <p>A link gives you no verdict on its own. The address is the attack surface, and most people click before they read it — so a second opinion has to be faster than the click and specific enough to act on.</p>
+
+            <p class="label studies__label">Solution</p>
+            <ul class="studies__points">
+              <li>A fused score: the ML result weighted against explicit rules, shown as two numbers.</li>
+              <li>Reasons attached to the verdict — typosquats of a known brand, login/verify lures, a login path with no HTTPS.</li>
+              <li>Hosting-IP tracing for the link being checked.</li>
+              <li>A verdict you can forward, print or file, plus a “run this exact scan” path.</li>
+            </ul>
+
+            <p class="label studies__label">Technology stack</p>
+            <div class="studies__stack chip-row">
+              <span class="chip">Logistic regression</span>
+              <span class="chip">Rule engine</span>
+              <span class="chip">URL &amp; host analysis</span>
+              <span class="chip">Hosted on Render</span>
+            </div>
+
+            <p class="label studies__label">My contribution</p>
+            <p>The model and rule design, the scoring interface and the deployed tool — including the printed verdict view and the IP trace.</p>
+
+            <p class="label studies__label">Challenges</p>
+            <p>Adversarial pages: a detector is only as good as its behaviour against a page written to fool it. That question — how a phishing detector breaks under adversarial ML — grew directly out of this build and is still being studied.</p>
+
+            <div class="studies__actions">
+              <a class="btn btn--solid btn--sm" href="https://sentinel-ml-isuc.onrender.com/" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
+              <a class="btn btn--ghost btn--sm" href="https://github.com/arkap1502/URL-Scanner" target="_blank" rel="noopener">Source code <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <div>
+            <figure class="arch" data-arch>
+              <div class="arch__head">
+                <p class="arch__title">Scan pipeline</p>
+                <p class="arch__hint">Select a stage</p>
+              </div>
+              <div class="arch__stage">
+                <button class="arch__node" type="button" aria-pressed="true"
+                  data-arch-node data-arch-name="URL input"
+                  data-arch-desc="Any link is pasted into the scanner; nothing is opened by the visitor first.">
+                  <b>URL input</b><span>Paste a link</span>
+                </button>
+                <span class="arch__flow" aria-hidden="true">↓</span>
+                <button class="arch__node" type="button" aria-pressed="false"
+                  data-arch-node data-arch-name="ML score"
+                  data-arch-desc="A trained logistic-regression model returns its own 0–100 reading of the address.">
+                  <b>ML score</b><span>Trained model</span>
+                </button>
+                <span class="arch__flow" aria-hidden="true">↓</span>
+                <button class="arch__node" type="button" aria-pressed="false"
+                  data-arch-node data-arch-name="Rule engine"
+                  data-arch-desc="Explicit checks score what the model cannot explain: brand typosquats, login lures, missing HTTPS.">
+                  <b>Rule engine</b><span>Explainable checks</span>
+                </button>
+                <span class="arch__flow" aria-hidden="true">↓</span>
+                <button class="arch__node" type="button" aria-pressed="false"
+                  data-arch-node data-arch-name="Fused verdict"
+                  data-arch-desc="The model and the rules are fused 70/30 into one 0–100 score with reasons listed beneath it.">
+                  <b>Fused verdict</b><span>70/30 · reasons</span>
+                </button>
+                <span class="arch__flow" aria-hidden="true">↓</span>
+                <button class="arch__node" type="button" aria-pressed="false"
+                  data-arch-node data-arch-name="Host trace"
+                  data-arch-desc="The link's hosting IP is traced so the verdict can be followed upstream.">
+                  <b>Host trace</b><span>Hosting IP</span>
+                </button>
+              </div>
+              <p class="arch__readout"><b data-arch-name-out>URL input</b><span data-arch-body>Any link is pasted into the scanner; nothing is opened by the visitor first.</span></p>
+            </figure>
+
+            <figure class="cine-study__shot" data-reveal="curtain">
+              <img src="assets/url-scanner-preview.webp" alt="Sentinel ML page showing a phishing URL scored 93 with high and medium rule findings" width="1600" height="811" loading="lazy" decoding="async">
+              <figcaption>Screenshot · Sentinel ML sample verdict</figcaption>
+            </figure>
+          </div>
         </div>
 
-        <div class="ledger__row" id="project-assembly">
-          <span class="ledger__no">05</span>
-          <span class="ledger__project">Assembly <span class="ledger__tag">Contributor</span></span>
-          <span class="ledger__what">Multi-agent AI workspace that cross-examines models for cited answers.</span>
-          <span class="ledger__status ledger__status--stack">
-            <a href="https://assembly-murex.vercel.app" target="_blank" rel="noopener">Live <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/anubhab7105/Assembly" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-          </span>
+        <div class="studies__panel" id="study-netraksha" role="tabpanel" aria-labelledby="study-tab-netraksha" tabindex="0" hidden>
+          <div class="studies__copy">
+            <p class="label studies__label">Overview</p>
+            <p>AI fake-identity and document screening, built for Smart India Hackathon 2026.</p>
+
+            <p class="label studies__label">Problem</p>
+            <p>Fake identities and altered documents are cheap to produce and slow to check by hand, and a reviewer under time pressure sees a clean PDF rather than the questions worth asking about it.</p>
+
+            <p class="label studies__label">Solution</p>
+            <p>An AI-assisted screening pass over identity claims and submitted documents, so a reviewer is pointed at the parts that do not add up instead of reading every page cold.</p>
+
+            <p class="label studies__label">Technology stack</p>
+            <div class="studies__stack chip-row">
+              <span class="chip">Applied AI</span>
+              <span class="chip">Document screening</span>
+              <span class="chip">SIH 2026</span>
+            </div>
+
+            <p class="label studies__label">My contribution</p>
+            <p>Built for Smart India Hackathon 2026 as part of the Netraksha entry; the build is not publicly deployed, so no demo or source link is published on this site.</p>
+
+            <p class="label studies__label">Challenges</p>
+            <p>Adversarial ML — how the screener behaves when the document in front of it was written to fool it. That question is still being studied, and it is now one of the notes on the About page.</p>
+
+            <div class="studies__actions">
+              <a class="btn btn--ghost btn--sm" href="about.html#exploring">Related notes <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <div>
+            <figure class="arch" data-arch>
+              <div class="arch__head">
+                <p class="arch__title">Screening concept</p>
+                <p class="arch__hint">Select a stage</p>
+              </div>
+              <div class="arch__stage">
+                <button class="arch__node" type="button" aria-pressed="true"
+                  data-arch-node data-arch-name="Submission"
+                  data-arch-desc="An identity claim and its supporting document arrive for review.">
+                  <b>Submission</b><span>Identity + document</span>
+                </button>
+                <span class="arch__flow" aria-hidden="true">↓</span>
+                <button class="arch__node" type="button" aria-pressed="false"
+                  data-arch-node data-arch-name="Signals"
+                  data-arch-desc="The document and the claim are read together for inconsistencies worth flagging.">
+                  <b>Signals</b><span>Cross-checks</span>
+                </button>
+                <span class="arch__flow" aria-hidden="true">↓</span>
+                <button class="arch__node" type="button" aria-pressed="false"
+                  data-arch-node data-arch-name="AI screening"
+                  data-arch-desc="An AI-assisted pass ranks the suspicious parts instead of replacing the reviewer.">
+                  <b>AI screening</b><span>Applied AI</span>
+                </button>
+                <span class="arch__flow" aria-hidden="true">↓</span>
+                <button class="arch__node" type="button" aria-pressed="false"
+                  data-arch-node data-arch-name="Reviewer"
+                  data-arch-desc="A human makes the call, with the flagged evidence in front of them.">
+                  <b>Reviewer</b><span>Human decision</span>
+                </button>
+              </div>
+              <p class="arch__readout"><b data-arch-name-out>Submission</b><span data-arch-body>An identity claim and its supporting document arrive for review.</span></p>
+            </figure>
+
+            <div class="cine-study__shot" style="padding:22px">
+              <p class="cine-lede" style="max-width:none">No screenshot of Netraksha is published — the build is not publicly deployed, so this case study stays with what is documented rather than showing invented screens.</p>
+            </div>
+          </div>
         </div>
 
       </div>
     </div>
-
-    <p class="ledger__disclosure" data-reveal="up">
-      <strong>Disclosure:</strong> Assembly is a team project. I am a contributor to it, not its owner or maintainer.
-    </p>
-
-  </div>
+  </section>
 
 </main>
 
-<footer class="site-footer" data-stagger="100">
+<footer class="site-footer cine-footer" data-stagger="100">
+  <div class="wrap cine-footer__top" data-reveal="fade">
+    <p class="label">Open to internships, entry-level roles and collaboration</p>
+    <a class="cine-footer__cta" href="contact.html">Let’s create something exceptional <span aria-hidden="true">↗</span></a>
+  </div>
+
   <div class="wrap site-footer__grid" data-reveal="fade">
     <div class="site-footer__brand">
       <span class="site-footer__logo" aria-hidden="true">AP</span>
-      <p class="site-footer__tagline">Open to internships, entry-level roles, collaboration and cybersecurity conversations.</p>
+      <p class="site-footer__tagline">Cybersecurity student and developer from Kolkata. Build it right. Secure it first.</p>
     </div>
 
     <nav class="site-footer__col" aria-label="Explore">
       <p class="site-footer__label">Explore</p>
-      <a href="projects.html">Work</a>
+      <a href="projects.html">Projects</a>
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
     </nav>
@@ -172,6 +464,10 @@
     </div>
   </div>
 
+  <div class="wrap cine-footer__wordmark" aria-hidden="true">
+    <span data-reveal="fade">Arka Patra</span>
+  </div>
+
   <div class="site-footer__base" data-reveal="fade">
     <div class="wrap">
       <span class="site-footer__copy">© 2026 Arka Patra</span>
@@ -181,6 +477,6 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=19" defer></script>
+<script src="assets/site.js?v=21" defer></script>
 </body>
 </html>

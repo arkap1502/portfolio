@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contact — Arka Patra</title>
 <meta name="description" content="Contact Arka Patra for internships, entry-level security roles, collaboration and cybersecurity conversations.">
-<meta name="theme-color" content="#0B0B0B">
+<meta name="theme-color" content="#0F2A22">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script>
 /* Motion layer: state is armed before first paint, and a failsafe keeps every
@@ -22,9 +22,10 @@
   } catch (error) {}
 })();
 </script>
-<link rel="stylesheet" href="assets/css/site.css?v=36">
+<link rel="stylesheet" href="assets/css/site.css?v=37">
+<link rel="stylesheet" href="assets/css/cinematic.css?v=2">
 </head>
-<body class="page-brutal page-dark" id="top">
+<body class="page-brutal page-dark page-cinematic" id="top">
 
 <a class="skip-link" href="#main">Skip to content</a>
 
@@ -33,8 +34,11 @@
     <a class="brand" href="index.html">ARKA PATRA</a>
     <nav class="nav-links" aria-label="Primary">
       <a href="index.html">Home</a>
-      <a href="projects.html">Work</a>
       <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="about.html#skills">Skills</a>
+      <a href="about.html#journey">Experience</a>
+      <a href="index.html#certificates">Certificates</a>
       <a href="contact.html" aria-current="page">Contact</a>
       <a class="nav-cv" href="assets/Arka_Patra_CV_2026.pdf" target="_blank" rel="noopener">Resume <span aria-hidden="true">↗</span></a>
     </nav>
@@ -45,8 +49,11 @@
   <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
     <div class="mobile-menu__inner wrap">
       <a href="index.html">Home</a>
-      <a href="projects.html">Work</a>
       <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="about.html#skills">Skills</a>
+      <a href="about.html#journey">Experience</a>
+      <a href="index.html#certificates">Certificates</a>
       <a href="contact.html" aria-current="page">Contact</a>
       <a href="assets/Arka_Patra_CV_2026.pdf" target="_blank" rel="noopener">Resume ↗</a>
     </div>
@@ -54,77 +61,89 @@
 </header>
 
 <main id="main">
-  <div class="wrap contact-grid">
+  <div class="cine-chapter cine-contact cine-contact-page">
+    <div class="wrap cine-contact__grid">
 
-    <div>
-      <p class="label contact-label" data-reveal="fade">Contact / 06</p>
-      <h1 class="contact-title" data-reveal="mask">Let’s build <em>something secure.</em></h1>
-      <p class="contact-intro" data-reveal="up" data-delay="90">Open to internships, entry-level roles, collaboration and cybersecurity conversations.</p>
+      <div>
+        <p class="cine-eyebrow"><span class="cine-eyebrow__num" data-reveal="fade">05</span><span class="cine-eyebrow__rule" aria-hidden="true"></span>Contact</p>
+        <h1 class="cine-contact__title" data-reveal="mask">Let’s create <em>something exceptional.</em></h1>
+        <p class="cine-contact__intro" data-reveal="up" data-delay="80">Open to internships, entry-level roles, collaboration and cybersecurity conversations. If you have a build that needs to be right and secure, I’d like to hear about it.</p>
 
-      <p class="contact-status" data-reveal="fade" data-delay="140"><span class="status-dot" aria-hidden="true"></span>Open to work · 2026</p>
+        <p class="contact-status" data-reveal="fade" data-delay="120"><span class="status-dot" aria-hidden="true"></span>Open to work · 2026</p>
 
-      <div class="contact-mail" data-reveal="up" data-delay="170">
-        <p class="label contact-mail__label">Email</p>
-        <div class="contact-mail__row">
-          <a class="contact-mail__value" href="mailto:arkap1502@gmail.com">arkap1502@gmail.com</a>
-          <button class="contact-mail__copy" id="copyEmail" type="button" data-copy="arkap1502@gmail.com" aria-label="Copy email address arkap1502@gmail.com">
-            <span class="contact-mail__copy-label">Copy email</span>
-            <span class="contact-mail__icon" aria-hidden="true">⧉</span>
-          </button>
+        <div class="contact-mail" data-reveal="up" data-delay="150">
+          <p class="label contact-mail__label">Email</p>
+          <div class="contact-mail__row">
+            <a class="contact-mail__value" href="mailto:arkap1502@gmail.com">arkap1502@gmail.com</a>
+            <button class="contact-mail__copy" id="copyEmail" type="button" data-copy="arkap1502@gmail.com" aria-label="Copy email address arkap1502@gmail.com">
+              <span class="contact-mail__copy-label">Copy email</span>
+              <span class="contact-mail__icon" aria-hidden="true">⧉</span>
+            </button>
+          </div>
+          <p class="contact-mail__status" id="copyStatus" role="status" aria-live="polite"></p>
         </div>
-        <p class="contact-mail__status" id="copyStatus" role="status" aria-live="polite"></p>
+
+        <div class="link-ledger" data-stagger="70">
+          <a href="https://github.com/arkap1502" target="_blank" rel="noopener" data-reveal="row">
+            <span class="label">GitHub</span>
+            <span class="value">github.com/arkap1502</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a href="https://www.linkedin.com/in/arka-patra-579110422/" target="_blank" rel="noopener" data-reveal="row">
+            <span class="label">LinkedIn</span>
+            <span class="value">linkedin.com/in/arka-patra-579110422</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a href="assets/Arka_Patra_CV_2026.pdf" target="_blank" rel="noopener" data-reveal="row">
+            <span class="label">Résumé</span>
+            <span class="value">Arka_Patra_CV_2026.pdf</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
       </div>
 
-      <div class="link-ledger" data-stagger="70">
-        <a href="https://github.com/arkap1502" target="_blank" rel="noopener" data-reveal="row">
-          <span class="label">GitHub</span>
-          <span class="value">github.com/arkap1502</span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-        <a href="https://www.linkedin.com/in/arka-patra-579110422/" target="_blank" rel="noopener" data-reveal="row">
-          <span class="label">LinkedIn</span>
-          <span class="value">linkedin.com/in/arka-patra-579110422</span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-      </div>
+      <section class="form-panel" aria-labelledby="formTitle" data-reveal="right" data-delay="140">
+        <p class="label" id="formTitle">Send a message</p>
+        <form class="form" id="contactForm" novalidate>
+          <div class="field">
+            <label for="cfName">Name</label>
+            <input id="cfName" name="name" type="text" autocomplete="name" aria-describedby="cfNameError">
+            <p class="field-error" id="cfNameError" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="cfEmail">Email</label>
+            <input id="cfEmail" name="email" type="email" autocomplete="email" aria-describedby="cfEmailError">
+            <p class="field-error" id="cfEmailError" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="cfMessage">Message</label>
+            <textarea id="cfMessage" name="message" rows="4" aria-describedby="cfMessageError"></textarea>
+            <p class="field-error" id="cfMessageError" aria-live="polite"></p>
+          </div>
+          <button class="btn btn--solid" id="cfSubmit" type="submit"><span class="btn-label">Send message</span> <span aria-hidden="true">→</span></button>
+          <p class="form-status" id="cfStatus" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
     </div>
-
-    <section class="form-panel" aria-labelledby="formTitle" data-reveal="right" data-delay="140">
-      <p class="label" id="formTitle">Send a message</p>
-      <form class="form" id="contactForm" novalidate>
-        <div class="field">
-          <label for="cfName">Name</label>
-          <input id="cfName" name="name" type="text" autocomplete="name" aria-describedby="cfNameError">
-          <p class="field-error" id="cfNameError" aria-live="polite"></p>
-        </div>
-        <div class="field">
-          <label for="cfEmail">Email</label>
-          <input id="cfEmail" name="email" type="email" autocomplete="email" aria-describedby="cfEmailError">
-          <p class="field-error" id="cfEmailError" aria-live="polite"></p>
-        </div>
-        <div class="field">
-          <label for="cfMessage">Message</label>
-          <textarea id="cfMessage" name="message" rows="3" aria-describedby="cfMessageError"></textarea>
-          <p class="field-error" id="cfMessageError" aria-live="polite"></p>
-        </div>
-        <button class="btn btn--solid" id="cfSubmit" type="submit"><span class="btn-label">Send message</span> <span aria-hidden="true">→</span></button>
-        <p class="form-status" id="cfStatus" role="status" aria-live="polite"></p>
-      </form>
-    </section>
-
   </div>
 </main>
 
-<footer class="site-footer" data-stagger="100">
+<footer class="site-footer cine-footer" data-stagger="100">
+  <div class="wrap cine-footer__top" data-reveal="fade">
+    <p class="label">Open to internships, entry-level roles and collaboration</p>
+    <a class="cine-footer__cta" href="projects.html">See the work behind the record <span aria-hidden="true">↗</span></a>
+  </div>
+
   <div class="wrap site-footer__grid" data-reveal="fade">
     <div class="site-footer__brand">
       <span class="site-footer__logo" aria-hidden="true">AP</span>
-      <p class="site-footer__tagline">Open to internships, entry-level roles, collaboration and cybersecurity conversations.</p>
+      <p class="site-footer__tagline">Cybersecurity student and developer from Kolkata. Build it right. Secure it first.</p>
     </div>
 
     <nav class="site-footer__col" aria-label="Explore">
       <p class="site-footer__label">Explore</p>
-      <a href="projects.html">Work</a>
+      <a href="projects.html">Projects</a>
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
     </nav>
@@ -146,6 +165,10 @@
     </div>
   </div>
 
+  <div class="wrap cine-footer__wordmark" aria-hidden="true">
+    <span data-reveal="fade">Arka Patra</span>
+  </div>
+
   <div class="site-footer__base" data-reveal="fade">
     <div class="wrap">
       <span class="site-footer__copy">© 2026 Arka Patra</span>
@@ -155,6 +178,6 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=19" defer></script>
+<script src="assets/site.js?v=21" defer></script>
 </body>
 </html>

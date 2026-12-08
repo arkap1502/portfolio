@@ -309,6 +309,11 @@
         toggle.focus();
       }
     });
+
+    /* Following an in-page chapter link leaves the menu open otherwise. */
+    menu.addEventListener('click', function (event) {
+      if (event.target.closest && event.target.closest('a')) setMenu(false);
+    });
   }
 
   /* ---------------------------------------------------------- hero scroll */

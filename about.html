@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>About — Arka Patra</title>
 <meta name="description" content="About Arka Patra — cybersecurity student at GNIT Kolkata. Profile and record, the working skills matrix, the technical stack and the five-level journey.">
-<meta name="theme-color" content="#E4E2DD">
+<meta name="theme-color" content="#0F2A22">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script>
 /* Motion layer: state is armed before first paint, and a failsafe keeps every
@@ -22,9 +22,10 @@
   } catch (error) {}
 })();
 </script>
-<link rel="stylesheet" href="assets/css/site.css?v=36">
+<link rel="stylesheet" href="assets/css/site.css?v=37">
+<link rel="stylesheet" href="assets/css/cinematic.css?v=2">
 </head>
-<body class="page-brutal" id="top">
+<body class="page-brutal page-cinematic" id="top">
 
 <a class="skip-link" href="#main">Skip to content</a>
 
@@ -33,8 +34,11 @@
     <a class="brand" href="index.html">ARKA PATRA</a>
     <nav class="nav-links" aria-label="Primary">
       <a href="index.html">Home</a>
-      <a href="projects.html">Work</a>
       <a href="about.html" aria-current="page">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="about.html#skills">Skills</a>
+      <a href="about.html#journey">Experience</a>
+      <a href="index.html#certificates">Certificates</a>
       <a href="contact.html">Contact</a>
       <a class="nav-cv" href="assets/Arka_Patra_CV_2026.pdf" target="_blank" rel="noopener">Resume <span aria-hidden="true">↗</span></a>
     </nav>
@@ -45,8 +49,11 @@
   <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
     <div class="mobile-menu__inner wrap">
       <a href="index.html">Home</a>
-      <a href="projects.html">Work</a>
       <a href="about.html" aria-current="page">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="about.html#skills">Skills</a>
+      <a href="about.html#journey">Experience</a>
+      <a href="index.html#certificates">Certificates</a>
       <a href="contact.html">Contact</a>
       <a href="assets/Arka_Patra_CV_2026.pdf" target="_blank" rel="noopener">Resume ↗</a>
     </div>
@@ -369,16 +376,21 @@
   </div>
 </main>
 
-<footer class="site-footer" data-stagger="100">
+<footer class="site-footer cine-footer" data-stagger="100">
+  <div class="wrap cine-footer__top" data-reveal="fade">
+    <p class="label">Open to internships, entry-level roles and collaboration</p>
+    <a class="cine-footer__cta" href="contact.html">Let’s create something exceptional <span aria-hidden="true">↗</span></a>
+  </div>
+
   <div class="wrap site-footer__grid" data-reveal="fade">
     <div class="site-footer__brand">
       <span class="site-footer__logo" aria-hidden="true">AP</span>
-      <p class="site-footer__tagline">Open to internships, entry-level roles, collaboration and cybersecurity conversations.</p>
+      <p class="site-footer__tagline">Cybersecurity student and developer from Kolkata. Build it right. Secure it first.</p>
     </div>
 
     <nav class="site-footer__col" aria-label="Explore">
       <p class="site-footer__label">Explore</p>
-      <a href="projects.html">Work</a>
+      <a href="projects.html">Projects</a>
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
     </nav>
@@ -400,6 +412,10 @@
     </div>
   </div>
 
+  <div class="wrap cine-footer__wordmark" aria-hidden="true">
+    <span data-reveal="fade">Arka Patra</span>
+  </div>
+
   <div class="site-footer__base" data-reveal="fade">
     <div class="wrap">
       <span class="site-footer__copy">© 2026 Arka Patra</span>
@@ -409,6 +425,6 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=19" defer></script>
+<script src="assets/site.js?v=21" defer></script>
 </body>
 </html>

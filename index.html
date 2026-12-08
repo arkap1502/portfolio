@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Home — Arka Patra</title>
-<meta name="description" content="Arka Patra — cybersecurity student and developer. Full-stack apps, security tools and applied AI. Selected work and verified certificates.">
-<meta name="theme-color" content="#0B0B0B">
+<title>Arka Patra — Cybersecurity, Software Development &amp; Innovation</title>
+<meta name="description" content="Arka Patra — cybersecurity student and developer in Kolkata. Build it right. Secure it first. Selected work, verified certificates and a way to get in touch.">
+<meta name="theme-color" content="#0F2A22">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script>
 /* Arm the opening sequence before the first paint, but only when the session
@@ -37,8 +37,9 @@
 })();
 </script>
 <link rel="stylesheet" href="assets/css/site.css?v=37">
+<link rel="stylesheet" href="assets/css/cinematic.css?v=2">
 </head>
-<body class="page-brutal" id="top">
+<body class="page-brutal page-cinematic" id="top">
 
 <div class="intro" id="intro" role="region" aria-label="Introduction">
   <button class="intro__skip" id="introSkip" type="button">Skip intro <span aria-hidden="true">↗</span></button>
@@ -69,8 +70,12 @@
   <div class="wrap nav">
     <a class="brand" href="index.html">ARKA PATRA</a>
     <nav class="nav-links" aria-label="Primary">
-      <a href="projects.html">Work</a>
+      <a href="index.html" aria-current="page">Home</a>
       <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="about.html#skills">Skills</a>
+      <a href="about.html#journey">Experience</a>
+      <a href="#certificates">Certificates</a>
       <a href="contact.html">Contact</a>
       <a class="nav-cv" href="assets/Arka_Patra_CV_2026.pdf" target="_blank" rel="noopener">Resume <span aria-hidden="true">↗</span></a>
     </nav>
@@ -80,8 +85,12 @@
   </div>
   <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
     <div class="mobile-menu__inner wrap">
-      <a href="projects.html">Work</a>
+      <a href="index.html" aria-current="page">Home</a>
       <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="about.html#skills">Skills</a>
+      <a href="about.html#journey">Experience</a>
+      <a href="#certificates">Certificates</a>
       <a href="contact.html">Contact</a>
       <a href="assets/Arka_Patra_CV_2026.pdf" target="_blank" rel="noopener">Resume ↗</a>
     </div>
@@ -91,219 +100,450 @@
 <main id="main">
 
   <div class="hero-shell">
-  <section class="home-hero" aria-labelledby="homeTitle">
-    <div class="wrap home-hero__grid">
-      <div class="home-hero__copy">
-        <p class="label home-hero__label">B.Sc. Cyber Security / GNIT Kolkata</p>
-        <h1 id="homeTitle"><span>Build it right.</span><em>Secure it first.</em></h1>
-        <p class="home-hero__intro">I build secure software, design clean interfaces, and turn ideas into practical tools through code.</p>
-        <div class="home-hero__actions">
-          <a class="btn btn--solid" href="projects.html">Explore selected work <span aria-hidden="true">↗</span></a>
-          <a class="btn btn--ghost" href="assets/Arka_Patra_CV_2026.pdf" target="_blank" rel="noopener">View résumé <span aria-hidden="true">↗</span></a>
-        </div>
-        <p class="home-hero__skills"><span>UI/UX</span><span aria-hidden="true">•</span><span>App Security</span><span aria-hidden="true">•</span><span>Applied AI</span></p>
-      </div>
-      <figure class="home-hero__media">
-        <div class="hero-orbit">
-          <span class="hero-orbit__ring hero-orbit__ring--outer" aria-hidden="true"></span>
-          <span class="hero-orbit__ring hero-orbit__ring--mid" aria-hidden="true"></span>
-          <span class="hero-orbit__ring hero-orbit__ring--inner" aria-hidden="true"></span>
-          <span class="hero-orbit__spin hero-orbit__spin--a" aria-hidden="true">
-            <span class="hero-orbit__dot"></span>
-          </span>
-          <span class="hero-orbit__spin hero-orbit__spin--b" aria-hidden="true">
-            <span class="hero-orbit__dot hero-orbit__dot--alt"></span>
-          </span>
-          <div class="home-hero__portrait">
-            <img src="assets/arka-patra-about.webp?v=2" alt="Arka Patra standing outdoors in a light shirt and dark tie" width="963" height="1280" fetchpriority="high" decoding="async">
-            <canvas class="hero-particle" id="heroParticles" aria-hidden="true"></canvas>
+    <section class="home-hero cine-hero" aria-labelledby="homeTitle">
+      <div class="wrap home-hero__grid cine-hero__grid">
+        <div class="home-hero__copy">
+          <p class="label home-hero__label">Kolkata, India · Portfolio 2026</p>
+          <h1 id="homeTitle"><span>Arka Patra</span></h1>
+          <p class="cine-hero__tagline">Build it right. <em>Secure it first.</em></p>
+          <p class="home-hero__intro">I build secure software, design clean interfaces, and turn ideas into practical tools through code.</p>
+          <p class="home-hero__skills">
+            <span>Cybersecurity</span><span aria-hidden="true">|</span>
+            <span>Software Development</span><span aria-hidden="true">|</span>
+            <span>Innovation</span>
+          </p>
+          <div class="home-hero__actions">
+            <a class="btn btn--solid" href="#work">Explore my work <span aria-hidden="true">↗</span></a>
+            <a class="btn btn--ghost" href="about.html#journey">Discover my journey <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <figcaption class="home-hero__place">
-          <span>Kolkata India</span>
-          <span class="home-hero__coords">22.57° N <span aria-hidden="true">•</span> 88.36° E</span>
-        </figcaption>
-      </figure>
-    </div>
 
-    <div class="wrap hero-bar">
-      <div class="hero-bar__stats">
-        <p class="hero-bar__stat"><span class="hero-bar__mark" aria-hidden="true"></span><b>08</b><span>Builds</span></p>
-        <p class="hero-bar__stat"><span class="hero-bar__mark" aria-hidden="true"></span><b>10</b><span>Certificates</span></p>
+        <figure class="home-hero__media">
+          <div class="cine-portrait">
+            <div class="home-hero__portrait">
+              <img src="assets/arka-patra-about.webp?v=2" alt="Arka Patra standing outdoors in a light shirt and dark tie" width="963" height="1280" fetchpriority="high" decoding="async">
+              <canvas class="hero-particle" id="heroParticles" aria-hidden="true"></canvas>
+            </div>
+            <span class="cine-portrait__frame" aria-hidden="true"></span>
+          </div>
+          <figcaption class="home-hero__place">
+            <span>Kolkata, India</span>
+            <span class="home-hero__coords">22.57° N <span aria-hidden="true">•</span> 88.36° E</span>
+          </figcaption>
+        </figure>
       </div>
-      <p class="hero-bar__page"><span class="hero-bar__page-no" aria-hidden="true">1</span><span>Page 1 / 1</span></p>
-    </div>
-  </section>
+
+      <div class="wrap cine-hero__foot">
+        <div class="hero-bar">
+          <div class="hero-bar__stats">
+            <p class="hero-bar__stat"><b>08</b><span>Builds</span></p>
+            <p class="hero-bar__stat"><b>10</b><span>Certificates</span></p>
+            <p class="hero-bar__stat"><b>01</b><span>Internship</span></p>
+          </div>
+          <p class="hero-bar__page">Open to work · 2026</p>
+        </div>
+        <a class="cine-scroll" href="#work">Scroll <span aria-hidden="true"></span></a>
+      </div>
+    </section>
   </div>
 
   <div class="home-flow">
 
-  <section class="wrap home-section" aria-labelledby="workTitle" data-stagger="90">
-    <span class="section-rule" data-reveal="line" aria-hidden="true"></span>
-    <p class="label home-hero__label" data-reveal="fade">Selected work</p>
-    <h2 id="workTitle" data-reveal="mask">Built to be checked, not trusted.</h2>
-    <p class="home-section__sub" data-reveal="up">Three builds lead the archive — a campus platform, a screening engine and a link scanner. The rest of the ledger lives on the Work page.</p>
-
-    <div class="showcase" data-stagger="110">
-
-      <article class="showcase__card showcase__card--lead" data-reveal="scale" data-tilt>
-        <div class="showcase__plate showcase__plate--shot" aria-hidden="true">
-          <span class="showcase__index">01</span>
-          <span class="showcase__shot">
-            <img src="assets/unibridge-preview.webp" alt="" width="1390" height="809" loading="lazy" decoding="async">
-          </span>
-          <span class="showcase__plate-foot">
-            <span class="showcase__mark">UB</span>
-            <span class="showcase__plate-meta">Campus platform</span>
-          </span>
+    <!-- ================================================= chapter 01 — work -->
+    <section class="wrap cine-chapter" id="work" aria-labelledby="workTitle" data-stagger="90">
+      <header class="cine-chapter__head">
+        <div>
+          <p class="cine-eyebrow"><span class="cine-eyebrow__num" data-reveal="fade">01</span><span class="cine-eyebrow__rule" aria-hidden="true"></span>Selected work</p>
+          <h2 class="cine-chapter__title" id="workTitle" data-reveal="mask">Built to be checked, <em>not trusted.</em></h2>
         </div>
-        <div class="showcase__body">
-          <p class="showcase__meta"><span class="status-dot" aria-hidden="true"></span>Featured · Full-stack</p>
-          <h3 class="showcase__title">UniBridge</h3>
-          <p class="showcase__desc">Connects students, colleges and placement cells in one platform — resumes, daily practice and job matching. Built secure by default with Argon2id passwords, server-side sessions and role-based access.</p>
-          <p class="showcase__tech">Next.js · TypeScript · Prisma · PostgreSQL · Argon2id</p>
-          <div class="showcase__actions">
-            <a class="showcase__link" href="https://uni-bridge-psi.vercel.app/" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
-            <a class="showcase__link" href="https://github.com/arkap1502/UniBridge" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-            <a class="showcase__link" href="projects.html#project-unibridge">View project <span aria-hidden="true">↗</span></a>
-          </div>
+        <div class="cine-chapter__body">
+          <p class="cine-lede" data-reveal="up">Three builds lead the archive — a campus platform, a screening engine and a link scanner. Each one was designed, built and then tested the way an attacker would read it.</p>
         </div>
-      </article>
-
-      <article class="showcase__card" data-reveal="up" data-tilt>
-        <div class="showcase__plate" aria-hidden="true">
-          <span class="showcase__index">02</span>
-          <span class="showcase__mark">NK</span>
-          <span class="showcase__plate-meta">Screening</span>
-        </div>
-        <div class="showcase__body">
-          <p class="showcase__meta"><span class="status-dot" aria-hidden="true"></span>Security · Applied AI · SIH 2026</p>
-          <h3 class="showcase__title">Netraksha</h3>
-          <p class="showcase__desc">AI fake-identity and document screening.</p>
-          <div class="showcase__actions">
-            <a class="showcase__link" href="projects.html#project-netraksha">View project <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </article>
-
-      <article class="showcase__card" data-reveal="up" data-tilt>
-        <div class="showcase__plate showcase__plate--shot" aria-hidden="true">
-          <span class="showcase__index">03</span>
-          <span class="showcase__shot">
-            <img src="assets/url-scanner-preview.webp" alt="" width="1600" height="811" loading="lazy" decoding="async">
-          </span>
-          <span class="showcase__plate-foot">
-            <span class="showcase__mark">US</span>
-            <span class="showcase__plate-meta">Threat detection</span>
-          </span>
-        </div>
-        <div class="showcase__body">
-          <p class="showcase__meta"><span class="status-dot" aria-hidden="true"></span>Security · Deployed tool</p>
-          <h3 class="showcase__title">URL Scanner</h3>
-          <p class="showcase__desc">Scores a link for phishing risk and traces its hosting IP.</p>
-          <div class="showcase__actions">
-            <a class="showcase__link" href="https://sentinel-ml-isuc.onrender.com/" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
-            <a class="showcase__link" href="https://github.com/arkap1502/URL-Scanner" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-            <a class="showcase__link" href="projects.html#project-url-scanner">View project <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </article>
-
-    </div>
-
-    <a class="btn btn--ghost" href="projects.html" data-reveal="fade">Full archive <span aria-hidden="true">↗</span></a>
-  </section>
-
-  <section class="wrap home-section cert-editorial" id="certificates" aria-labelledby="certTitle">
-    <span class="section-rule" data-reveal="line" aria-hidden="true"></span>
-
-    <div class="cert-editorial__grid">
-
-      <header class="cert-editorial__head" data-stagger="80">
-        <p class="label home-hero__label" data-reveal="fade">Certificates</p>
-        <h2 class="cert-editorial__title" id="certTitle" data-reveal="mask">Credentials, verified.</h2>
-        <p class="cert-editorial__intro" data-reveal="up">The internship certificate leads the record, with the Deloitte cyber job simulation right behind it. Every document opens here, in place, without leaving the page.</p>
-        <p class="cert-editorial__note" data-reveal="fade"><span class="status-dot" aria-hidden="true"></span>10 credentials on file · PDFs verified</p>
-        <a class="btn btn--solid" href="certificates.html" data-reveal="fade">View all certificates <span aria-hidden="true">↗</span></a>
       </header>
 
-      <div class="cert-editorial__list" data-stagger="110">
-
-        <article class="cert-editorial__card" data-reveal="scale">
-          <div class="cert-editorial__top">
-            <span class="cert-editorial__no">01</span>
-            <span class="cert-editorial__issuer">Thiranex Skill Development &amp; Future Tech</span>
-            <span class="cert-editorial__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" focusable="false">
-                <path d="M7 3h7l3 3v15H7z"/>
-                <path d="M14 3v3h3"/>
-                <path d="m9.6 13 1.9 1.9 3.3-3.8"/>
-              </svg>
-            </span>
-          </div>
-          <h3 class="cert-editorial__name">Thiranex Cyber Security Internship</h3>
-          <p class="cert-editorial__meta">04 Aug — 03 Sept 2026 · <span class="cert-editorial__id">ID THX-AUG0426-563</span></p>
-          <p class="cert-editorial__desc">Certificate of achievement for successfully completing a Cyber Security internship.</p>
-          <div class="cert-editorial__foot">
-            <span class="cert-editorial__format">PDF · Verified</span>
-            <button class="cert-editorial__open" type="button" aria-haspopup="dialog" data-cert-open data-cert-no="01" data-cert-title="Thiranex Cyber Security Internship" data-cert-issuer="Thiranex Skill Development &amp; Future Tech" data-cert-meta="04 Aug — 03 Sept 2026 · ID THX-AUG0426-563" data-cert-src="assets/Thiranex_Certificate_Arka_Patra_THX-AUG0426-563.pdf">View certificate <span aria-hidden="true">↗</span></button>
-          </div>
-        </article>
-
-        <article class="cert-editorial__card" data-reveal="scale">
-          <div class="cert-editorial__top">
-            <span class="cert-editorial__no">02</span>
-            <span class="cert-editorial__issuer">Deloitte · Forage</span>
-            <span class="cert-editorial__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" focusable="false">
-                <path d="M12 3 5 6v5.5c0 4.3 2.9 7.3 7 9.5 4.1-2.2 7-5.2 7-9.5V6l-7-3Z"/>
-                <path d="m9 12 2 2 4-4"/>
-              </svg>
-            </span>
-          </div>
-          <h3 class="cert-editorial__name">Deloitte Cyber Job Simulation</h3>
-          <p class="cert-editorial__meta">Jun — Jul 2026 · <span class="cert-editorial__id">Cyber job simulation</span></p>
-          <p class="cert-editorial__desc">Security analysis, threat response and the way a consulting cyber team handles a live incident.</p>
-          <div class="cert-editorial__foot">
-            <span class="cert-editorial__format">PDF · Verified</span>
-            <button class="cert-editorial__open" type="button" aria-haspopup="dialog" data-cert-open data-cert-no="02" data-cert-title="Deloitte Cyber Job Simulation" data-cert-issuer="Deloitte · Forage" data-cert-meta="Jun — Jul 2026 · Cyber job simulation" data-cert-src="assets/cert-deloitte-cyber.pdf">View certificate <span aria-hidden="true">↗</span></button>
+      <div class="cine-work">
+        <article class="cine-project" data-reveal="curtain" data-tilt>
+          <a class="cine-project__media" href="projects.html#project-unibridge" aria-label="UniBridge — view the project">
+            <img src="assets/unibridge-preview.webp" alt="UniBridge landing page, a campus-to-career platform" width="1390" height="809" loading="lazy" decoding="async" data-parallax>
+            <span class="cine-project__index"><span class="status-dot" aria-hidden="true"></span>01 · Featured</span>
+            <span class="cine-project__plate" aria-hidden="true">UniBridge</span>
+          </a>
+          <div class="cine-project__body">
+            <p class="cine-project__meta">Campus platform · Full-stack</p>
+            <h3 class="cine-project__title">UniBridge</h3>
+            <p class="cine-project__desc">Connects students, colleges and placement cells in one platform — resumes, daily practice and job matching. Built secure by default with Argon2id passwords, server-side sessions and role-based access.</p>
+            <div class="cine-tags">
+              <span>Next.js</span><span>TypeScript</span><span>Prisma</span><span>PostgreSQL</span><span>Argon2id</span>
+            </div>
+            <div class="cine-project__links">
+              <a class="cine-link" href="https://uni-bridge-psi.vercel.app/" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
+              <a class="cine-link" href="https://github.com/arkap1502/UniBridge" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+              <a class="cine-link" href="projects.html#project-unibridge">Case study <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
         </article>
 
+        <div class="cine-grid" data-stagger="120">
+          <article class="cine-card" data-reveal="up" data-tilt>
+            <div class="cine-card__media" aria-hidden="true">
+              <span class="cine-card__no">02</span>
+              <span class="cine-card__mark">NK</span>
+            </div>
+            <div class="cine-card__body">
+              <p class="cine-project__meta"><span class="status-dot" aria-hidden="true"></span>Security · Applied AI</p>
+              <h3 class="cine-card__title">Netraksha</h3>
+              <p class="cine-card__desc">AI fake-identity and document screening.</p>
+              <div class="cine-card__links">
+                <a href="projects.html#project-netraksha">View project <span aria-hidden="true">↗</span></a>
+                <a href="projects.html#studies">Case study <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="cine-card" data-reveal="up" data-tilt>
+            <div class="cine-card__media" aria-hidden="true">
+              <span class="cine-card__no">03</span>
+              <img src="assets/url-scanner-preview.webp" alt="" width="1600" height="811" loading="lazy" decoding="async">
+            </div>
+            <div class="cine-card__body">
+              <p class="cine-project__meta"><span class="status-dot" aria-hidden="true"></span>Security · Deployed tool</p>
+              <h3 class="cine-card__title">URL Scanner</h3>
+              <p class="cine-card__desc">Scores a link for phishing risk and traces its hosting IP.</p>
+              <div class="cine-card__links">
+                <a href="https://sentinel-ml-isuc.onrender.com/" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/arkap1502/URL-Scanner" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                <a href="projects.html#project-url-scanner">View project <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="cine-work__foot" data-reveal="fade">
+          <p class="cine-work__note">05 builds in the archive · NexVault, Humanize AI and Assembly follow</p>
+          <a class="btn btn--ghost" href="projects.html">Full archive <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
+    </section>
 
-    </div>
-  </section>
+    <!-- ================================================ chapter 02 — about -->
+    <section class="wrap cine-chapter cine-chapter--panel" id="about" aria-labelledby="aboutChapterTitle" data-stagger="100">
+      <div class="cine-about__grid">
+        <figure class="cine-about__media" data-reveal="curtain">
+          <div class="cine-about__frame">
+            <img src="assets/arka-patra-about.webp?v=2" alt="Arka Patra standing outdoors in a light shirt and dark tie" width="963" height="1280" loading="lazy" decoding="async" data-parallax>
+          </div>
+          <figcaption>
+            <span>Fig. 01 — Arka Patra</span>
+            <span>GNIT Kolkata</span>
+          </figcaption>
+        </figure>
 
-  <section class="wrap home-section home-pair" aria-label="About and contact" data-stagger="110">
-    <article class="panel-pine" data-reveal="left">
-      <p class="label">About</p>
-      <h3>Build it right. Secure it first.</h3>
-      <p>A cybersecurity student and developer from Kolkata. If a person can’t understand a screen in five seconds, it needs another pass.</p>
-      <a class="btn btn--solid" href="about.html">More about me <span aria-hidden="true">↗</span></a>
-    </article>
-    <article class="panel-pine" data-reveal="right">
-      <p class="label">Contact</p>
-      <h3>Let’s build something secure.</h3>
-      <p>Open to internships, entry-level roles, collaboration and cybersecurity conversations.</p>
-      <a class="btn btn--solid" href="contact.html">Send a message <span aria-hidden="true">↗</span></a>
-    </article>
-  </section>
+        <div class="cine-about__copy">
+          <p class="cine-eyebrow"><span class="cine-eyebrow__num" data-reveal="fade">02</span><span class="cine-eyebrow__rule" aria-hidden="true"></span>About</p>
+          <h2 class="cine-about__title" id="aboutChapterTitle" data-reveal="mask">Discover my story.</h2>
+          <p data-reveal="up">I’m a cybersecurity student and developer from Kolkata. My rule: if a person can’t understand a screen in five seconds, it needs another pass. I design clear interfaces, build them with plain web technology and test them the way an attacker would.</p>
+          <p class="cine-pull" data-reveal="up">Build it right. Secure it first.</p>
+          <p data-reveal="up">Currently reading into adversarial ML, session hardening and agentic tooling — the notes behind the builds you just scrolled past.</p>
+
+          <dl class="cine-facts" data-stagger="80">
+            <div data-reveal="row">
+              <dt>Based in</dt>
+              <dd>Kolkata, India</dd>
+            </div>
+            <div data-reveal="row">
+              <dt>Education</dt>
+              <dd>B.Sc. Cyber Security, GNIT Kolkata, 2024 — present</dd>
+            </div>
+            <div data-reveal="row">
+              <dt>Focus</dt>
+              <dd>Security tooling, clear interfaces, applied AI</dd>
+            </div>
+          </dl>
+
+          <div class="cine-project__links" data-reveal="fade">
+            <a class="cine-link" href="about.html">Read the full record <span aria-hidden="true">↗</span></a>
+            <a class="cine-link" href="about.html#skills">Skills matrix <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================= chapter 03 — certificates -->
+    <section class="wrap cine-chapter cert-editorial" id="certificates" aria-labelledby="certTitle" data-stagger="90">
+      <div class="cert-editorial__grid">
+        <header class="cert-editorial__head" data-stagger="80">
+          <p class="cine-eyebrow"><span class="cine-eyebrow__num" data-reveal="fade">03</span><span class="cine-eyebrow__rule" aria-hidden="true"></span>Certificates</p>
+          <h2 class="cert-editorial__title" id="certTitle" data-reveal="mask">Credentials, verified.</h2>
+          <p class="cert-editorial__intro" data-reveal="up">The internship certificate leads the record, with the Deloitte cyber job simulation right behind it. Every document opens here, on request, without leaving the page.</p>
+          <p class="cert-editorial__note" data-reveal="fade"><span class="status-dot" aria-hidden="true"></span>10 credentials on file · PDFs verified</p>
+          <p class="cert-editorial__note" data-reveal="fade">Nothing loads until you press View certificate.</p>
+        </header>
+
+        <div class="cert-editorial__list" data-stagger="70">
+
+          <article class="cert-editorial__card" data-reveal="scale">
+            <div class="cert-editorial__top">
+              <span class="cert-editorial__no">01</span>
+              <span class="cert-editorial__issuer">Thiranex Skill Development &amp; Future Tech</span>
+              <span class="cert-editorial__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" focusable="false">
+                  <path d="M7 3h7l3 3v15H7z"/><path d="M14 3v3h3"/><path d="m9.6 13 1.9 1.9 3.3-3.8"/>
+                </svg>
+              </span>
+            </div>
+            <h3 class="cert-editorial__name">Thiranex Cyber Security Internship</h3>
+            <p class="cert-editorial__meta">04 Aug — 03 Sept 2026 · <span class="cert-editorial__id">ID THX-AUG0426-563</span></p>
+            <p class="cert-editorial__desc">Certificate of achievement for successfully completing a Cyber Security internship.</p>
+            <div class="cert-editorial__foot">
+              <span class="cert-editorial__format">PDF · Verified</span>
+              <button class="cert-editorial__open" type="button" aria-haspopup="dialog" data-cert-open data-cert-no="01" data-cert-title="Thiranex Cyber Security Internship" data-cert-issuer="Thiranex Skill Development &amp; Future Tech" data-cert-meta="04 Aug — 03 Sept 2026 · ID THX-AUG0426-563" data-cert-src="assets/Thiranex_Certificate_Arka_Patra_THX-AUG0426-563.pdf">View certificate <span aria-hidden="true">↗</span></button>
+            </div>
+          </article>
+
+          <article class="cert-editorial__card" data-reveal="scale">
+            <div class="cert-editorial__top">
+              <span class="cert-editorial__no">02</span>
+              <span class="cert-editorial__issuer">Deloitte · Forage</span>
+              <span class="cert-editorial__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" focusable="false">
+                  <path d="M12 3 5 6v5.5c0 4.3 2.9 7.3 7 9.5 4.1-2.2 7-5.2 7-9.5V6l-7-3Z"/><path d="m9 12 2 2 4-4"/>
+                </svg>
+              </span>
+            </div>
+            <h3 class="cert-editorial__name">Deloitte Cyber Job Simulation</h3>
+            <p class="cert-editorial__meta">Jun — Jul 2026 · <span class="cert-editorial__id">Cyber job simulation</span></p>
+            <p class="cert-editorial__desc">Security analysis, threat response and the way a consulting cyber team handles a live incident.</p>
+            <div class="cert-editorial__foot">
+              <span class="cert-editorial__format">PDF · Verified</span>
+              <button class="cert-editorial__open" type="button" aria-haspopup="dialog" data-cert-open data-cert-no="02" data-cert-title="Deloitte Cyber Job Simulation" data-cert-issuer="Deloitte · Forage" data-cert-meta="Jun — Jul 2026 · Cyber job simulation" data-cert-src="assets/cert-deloitte-cyber.pdf">View certificate <span aria-hidden="true">↗</span></button>
+            </div>
+          </article>
+
+          <article class="cert-editorial__card" data-reveal="scale">
+            <div class="cert-editorial__top">
+              <span class="cert-editorial__no">03</span>
+              <span class="cert-editorial__issuer">Cisco Networking Academy</span>
+              <span class="cert-editorial__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" focusable="false"><path d="M7 3h7l3 3v15H7z"/><path d="M14 3v3h3"/></svg>
+              </span>
+            </div>
+            <h3 class="cert-editorial__name">Introduction to Cybersecurity</h3>
+            <p class="cert-editorial__meta">2025 · <span class="cert-editorial__id">Foundational security credential</span></p>
+            <p class="cert-editorial__desc">Foundational security credential covering threats, defence and safe practice.</p>
+            <div class="cert-editorial__foot">
+              <span class="cert-editorial__format">PDF · Verified</span>
+              <button class="cert-editorial__open" type="button" aria-haspopup="dialog" data-cert-open data-cert-no="03" data-cert-title="Introduction to Cybersecurity" data-cert-issuer="Cisco Networking Academy" data-cert-meta="2025 · Foundational security credential" data-cert-src="assets/cert-cisco-intro-cybersecurity.pdf">View certificate <span aria-hidden="true">↗</span></button>
+            </div>
+          </article>
+
+          <article class="cert-editorial__card" data-reveal="scale">
+            <div class="cert-editorial__top">
+              <span class="cert-editorial__no">04</span>
+              <span class="cert-editorial__issuer">Cisco Networking Academy</span>
+              <span class="cert-editorial__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" focusable="false"><path d="M7 3h7l3 3v15H7z"/><path d="M14 3v3h3"/></svg>
+              </span>
+            </div>
+            <h3 class="cert-editorial__name">Computer Hardware Basics</h3>
+            <p class="cert-editorial__meta">2025 · <span class="cert-editorial__id">Hardware and systems fundamentals</span></p>
+            <p class="cert-editorial__desc">Hardware and systems fundamentals — the machine under the software.</p>
+            <div class="cert-editorial__foot">
+              <span class="cert-editorial__format">PDF · Verified</span>
+              <button class="cert-editorial__open" type="button" aria-haspopup="dialog" data-cert-open data-cert-no="04" data-cert-title="Computer Hardware Basics" data-cert-issuer="Cisco Networking Academy" data-cert-meta="2025 · Hardware and systems fundamentals" data-cert-src="assets/cert-cisco-hardware-basics.pdf">View certificate <span aria-hidden="true">↗</span></button>
+            </div>
+          </article>
+
+          <article class="cert-editorial__card" data-reveal="scale">
+            <div class="cert-editorial__top">
+              <span class="cert-editorial__no">05</span>
+              <span class="cert-editorial__issuer">WsCube Tech</span>
+              <span class="cert-editorial__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" focusable="false"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.3 7 9.5 4.1-2.2 7-5.2 7-9.5V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+            </div>
+            <h3 class="cert-editorial__name">Certified Ethical Hacker</h3>
+            <p class="cert-editorial__meta">Oct 2026 · <span class="cert-editorial__id">Offensive security training</span></p>
+            <p class="cert-editorial__desc">Offensive security training — finding the gap before someone else does.</p>
+            <div class="cert-editorial__foot">
+              <span class="cert-editorial__format">PDF · Verified</span>
+              <button class="cert-editorial__open" type="button" aria-haspopup="dialog" data-cert-open data-cert-no="05" data-cert-title="Certified Ethical Hacker" data-cert-issuer="WsCube Tech" data-cert-meta="Oct 2026 · Offensive security training" data-cert-src="assets/cert-wscube-ethical-hacker-2026.pdf">View certificate <span aria-hidden="true">↗</span></button>
+            </div>
+          </article>
+
+          <article class="cert-editorial__card" data-reveal="scale">
+            <div class="cert-editorial__top">
+              <span class="cert-editorial__no">06</span>
+              <span class="cert-editorial__issuer">Forage</span>
+              <span class="cert-editorial__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" focusable="false"><path d="M7 3h7l3 3v15H7z"/><path d="M14 3v3h3"/></svg>
+              </span>
+            </div>
+            <h3 class="cert-editorial__name">Mastering Technical Interviews</h3>
+            <p class="cert-editorial__meta">Jul 2026 · <span class="cert-editorial__id">Interview practice</span></p>
+            <p class="cert-editorial__desc">Interview practice across the technical conversation and the reasoning behind it.</p>
+            <div class="cert-editorial__foot">
+              <span class="cert-editorial__format">PDF · Verified</span>
+              <button class="cert-editorial__open" type="button" aria-haspopup="dialog" data-cert-open data-cert-no="06" data-cert-title="Mastering Technical Interviews" data-cert-issuer="Forage" data-cert-meta="Jul 2026 · Interview practice" data-cert-src="assets/cert-forage-technical-interviews.pdf">View certificate <span aria-hidden="true">↗</span></button>
+            </div>
+          </article>
+
+          <article class="cert-editorial__card" data-reveal="scale">
+            <div class="cert-editorial__top">
+              <span class="cert-editorial__no">07</span>
+              <span class="cert-editorial__issuer">Commonwealth Bank</span>
+              <span class="cert-editorial__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" focusable="false"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.3 7 9.5 4.1-2.2 7-5.2 7-9.5V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+            </div>
+            <h3 class="cert-editorial__name">Cybersecurity Job Simulation</h3>
+            <p class="cert-editorial__meta">Jul 2026 · <span class="cert-editorial__id">Threat response simulation</span></p>
+            <p class="cert-editorial__desc">Threat response simulation inside a bank’s security workflow.</p>
+            <div class="cert-editorial__foot">
+              <span class="cert-editorial__format">PDF · Verified</span>
+              <button class="cert-editorial__open" type="button" aria-haspopup="dialog" data-cert-open data-cert-no="07" data-cert-title="Cybersecurity Job Simulation" data-cert-issuer="Commonwealth Bank" data-cert-meta="Jul 2026 · Threat response simulation" data-cert-src="assets/cert-commbank-cybersecurity.pdf">View certificate <span aria-hidden="true">↗</span></button>
+            </div>
+          </article>
+
+          <article class="cert-editorial__card" data-reveal="scale">
+            <div class="cert-editorial__top">
+              <span class="cert-editorial__no">08</span>
+              <span class="cert-editorial__issuer">Datacom</span>
+              <span class="cert-editorial__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" focusable="false"><path d="M7 3h7l3 3v15H7z"/><path d="M14 3v3h3"/></svg>
+              </span>
+            </div>
+            <h3 class="cert-editorial__name">Partnering with AI in the Workplace</h3>
+            <p class="cert-editorial__meta">Jul 2026 · <span class="cert-editorial__id">Applied AI simulation</span></p>
+            <p class="cert-editorial__desc">Applied AI simulation on working alongside models without handing them the judgement.</p>
+            <div class="cert-editorial__foot">
+              <span class="cert-editorial__format">PDF · Verified</span>
+              <button class="cert-editorial__open" type="button" aria-haspopup="dialog" data-cert-open data-cert-no="08" data-cert-title="Partnering with AI in the Workplace" data-cert-issuer="Datacom" data-cert-meta="Jul 2026 · Applied AI simulation" data-cert-src="assets/cert-datacom-ai-workplace.pdf">View certificate <span aria-hidden="true">↗</span></button>
+            </div>
+          </article>
+
+          <article class="cert-editorial__card" data-reveal="scale">
+            <div class="cert-editorial__top">
+              <span class="cert-editorial__no">09</span>
+              <span class="cert-editorial__issuer">National Urban League</span>
+              <span class="cert-editorial__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" focusable="false"><path d="M7 3h7l3 3v15H7z"/><path d="M14 3v3h3"/></svg>
+              </span>
+            </div>
+            <h3 class="cert-editorial__name">Career Readiness Job Simulation</h3>
+            <p class="cert-editorial__meta">Jul 2026 · <span class="cert-editorial__id">Professional skills</span></p>
+            <p class="cert-editorial__desc">Professional skills for the first role — communication, structure and follow-through.</p>
+            <div class="cert-editorial__foot">
+              <span class="cert-editorial__format">PDF · Verified</span>
+              <button class="cert-editorial__open" type="button" aria-haspopup="dialog" data-cert-open data-cert-no="09" data-cert-title="Career Readiness Job Simulation" data-cert-issuer="National Urban League" data-cert-meta="Jul 2026 · Professional skills" data-cert-src="assets/cert-nul-career-readiness.pdf">View certificate <span aria-hidden="true">↗</span></button>
+            </div>
+          </article>
+
+          <article class="cert-editorial__card" data-reveal="scale">
+            <div class="cert-editorial__top">
+              <span class="cert-editorial__no">10</span>
+              <span class="cert-editorial__issuer">BCLP</span>
+              <span class="cert-editorial__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" focusable="false"><path d="M7 3h7l3 3v15H7z"/><path d="M14 3v3h3"/></svg>
+              </span>
+            </div>
+            <h3 class="cert-editorial__name">Interview Success Job Simulation</h3>
+            <p class="cert-editorial__meta">Jul 2026 · <span class="cert-editorial__id">Client interview practice</span></p>
+            <p class="cert-editorial__desc">Client interview practice with a professional-services team.</p>
+            <div class="cert-editorial__foot">
+              <span class="cert-editorial__format">PDF · Verified</span>
+              <button class="cert-editorial__open" type="button" aria-haspopup="dialog" data-cert-open data-cert-no="10" data-cert-title="Interview Success Job Simulation" data-cert-issuer="BCLP" data-cert-meta="Jul 2026 · Client interview practice" data-cert-src="assets/cert-bclp-interview-success.pdf">View certificate <span aria-hidden="true">↗</span></button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================== chapter 04 — contact -->
+    <section class="cine-chapter cine-chapter--panel cine-contact" id="contact" aria-labelledby="contactTitle">
+      <div class="wrap cine-contact__grid">
+        <div>
+          <p class="cine-eyebrow"><span class="cine-eyebrow__num">04</span><span class="cine-eyebrow__rule" aria-hidden="true"></span>Contact</p>
+          <h2 class="cine-contact__title" id="contactTitle" data-reveal="mask">Let’s create <em>something exceptional.</em></h2>
+          <p class="cine-contact__intro" data-reveal="up">Open to internships, entry-level roles, collaboration and cybersecurity conversations. If you have a build that needs to be right and secure, I’d like to hear about it.</p>
+
+          <p class="contact-status" data-reveal="fade"><span class="status-dot" aria-hidden="true"></span>Open to work · 2026</p>
+
+          <div class="contact-mail" data-reveal="up">
+            <p class="label contact-mail__label">Email</p>
+            <div class="contact-mail__row">
+              <a class="contact-mail__value" href="mailto:arkap1502@gmail.com">arkap1502@gmail.com</a>
+              <button class="contact-mail__copy" id="copyEmail" type="button" data-copy="arkap1502@gmail.com" aria-label="Copy email address arkap1502@gmail.com">
+                <span class="contact-mail__copy-label">Copy email</span>
+                <span class="contact-mail__icon" aria-hidden="true">⧉</span>
+              </button>
+            </div>
+            <p class="contact-mail__status" id="copyStatus" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="link-ledger" data-stagger="70">
+            <a href="https://github.com/arkap1502" target="_blank" rel="noopener" data-reveal="row">
+              <span class="label">GitHub</span>
+              <span class="value">github.com/arkap1502</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="https://www.linkedin.com/in/arka-patra-579110422/" target="_blank" rel="noopener" data-reveal="row">
+              <span class="label">LinkedIn</span>
+              <span class="value">linkedin.com/in/arka-patra-579110422</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="assets/Arka_Patra_CV_2026.pdf" target="_blank" rel="noopener" data-reveal="row">
+              <span class="label">Résumé</span>
+              <span class="value">Arka_Patra_CV_2026.pdf</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <section class="form-panel" aria-labelledby="formTitle" data-reveal="right" data-delay="120">
+          <p class="label" id="formTitle">Send a message</p>
+          <form class="form" id="contactForm" novalidate>
+            <div class="field">
+              <label for="cfName">Name</label>
+              <input id="cfName" name="name" type="text" autocomplete="name" aria-describedby="cfNameError">
+              <p class="field-error" id="cfNameError" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="cfEmail">Email</label>
+              <input id="cfEmail" name="email" type="email" autocomplete="email" aria-describedby="cfEmailError">
+              <p class="field-error" id="cfEmailError" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="cfMessage">Message</label>
+              <textarea id="cfMessage" name="message" rows="3" aria-describedby="cfMessageError"></textarea>
+              <p class="field-error" id="cfMessageError" aria-live="polite"></p>
+            </div>
+            <button class="btn btn--solid" id="cfSubmit" type="submit"><span class="btn-label">Send message</span> <span aria-hidden="true">→</span></button>
+            <p class="form-status" id="cfStatus" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </div>
+    </section>
 
   </div>
 
 </main>
 
-<footer class="site-footer" data-stagger="100">
+<footer class="site-footer cine-footer" data-stagger="100">
+  <div class="wrap cine-footer__top" data-reveal="fade">
+    <p class="label">Open to internships, entry-level roles and collaboration</p>
+    <a class="cine-footer__cta" href="contact.html">Let’s create something exceptional <span aria-hidden="true">↗</span></a>
+  </div>
+
   <div class="wrap site-footer__grid" data-reveal="fade">
     <div class="site-footer__brand">
       <span class="site-footer__logo" aria-hidden="true">AP</span>
-      <p class="site-footer__tagline">Open to internships, entry-level roles, collaboration and cybersecurity conversations.</p>
+      <p class="site-footer__tagline">Cybersecurity student and developer from Kolkata. Build it right. Secure it first.</p>
     </div>
 
     <nav class="site-footer__col" aria-label="Explore">
       <p class="site-footer__label">Explore</p>
-      <a href="projects.html">Work</a>
+      <a href="projects.html">Projects</a>
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
     </nav>
@@ -323,6 +563,10 @@
         Email <span class="site-footer__arrow" aria-hidden="true">↗</span>
       </a>
     </div>
+  </div>
+
+  <div class="wrap cine-footer__wordmark" aria-hidden="true">
+    <span data-reveal="fade">Arka Patra</span>
   </div>
 
   <div class="site-footer__base" data-reveal="fade">
@@ -354,7 +598,7 @@
   </div>
 </div>
 
-<script src="assets/site.js?v=20" defer></script>
+<script src="assets/site.js?v=21" defer></script>
 <script src="assets/hero-particles.js?v=4" defer></script>
 </body>
 </html>
