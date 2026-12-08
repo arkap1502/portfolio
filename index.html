@@ -7,6 +7,8 @@
 <meta name="description" content="Arka Patra — cybersecurity student and developer in Kolkata. Build it right. Secure it first. Selected work, verified certificates and a way to get in touch.">
 <meta name="theme-color" content="#0F2A22">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="assets/hero-field.webp" media="(min-width: 761px)">
+<link rel="preload" as="image" href="assets/hero-field-1000.webp" media="(max-width: 760px)">
 <script>
 /* Arm the opening sequence before the first paint, but only when the session
    has not seen it, motion is welcome, and the page opens at the top. */
@@ -37,9 +39,9 @@
 })();
 </script>
 <link rel="stylesheet" href="assets/css/site.css?v=37">
-<link rel="stylesheet" href="assets/css/cinematic.css?v=2">
+<link rel="stylesheet" href="assets/css/cinematic.css?v=11">
 </head>
-<body class="page-brutal page-cinematic" id="top">
+<body class="page-brutal page-cinematic has-dark-hero" id="top">
 
 <div class="intro" id="intro" role="region" aria-label="Introduction">
   <button class="intro__skip" id="introSkip" type="button">Skip intro <span aria-hidden="true">↗</span></button>
@@ -68,16 +70,21 @@
 
 <header class="site-head site-head--band">
   <div class="wrap nav">
-    <a class="brand" href="index.html">ARKA PATRA</a>
+    <a class="brand" href="index.html" aria-label="Arka Patra — home">
+      <span class="brand__mark" aria-hidden="true">AP</span>
+      <span class="brand__word">Arka Patra</span>
+    </a>
     <nav class="nav-links" aria-label="Primary">
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="about.html">About</a>
+      <a href="index.html">Home</a>
+      <a href="#about">About</a>
       <a href="projects.html">Projects</a>
-      <a href="about.html#skills">Skills</a>
-      <a href="about.html#journey">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
       <a href="#certificates">Certificates</a>
-      <a href="contact.html">Contact</a>
-      <a class="nav-cv" href="assets/Arka_Patra_CV_2026.pdf" target="_blank" rel="noopener">Resume <span aria-hidden="true">↗</span></a>
+      <a href="#contact">Contact</a>
+      <a class="nav-social" href="https://github.com/arkap1502" target="_blank" rel="noopener" aria-label="GitHub profile" title="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+      <a class="nav-social" href="https://www.linkedin.com/in/arka-patra-579110422/" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2 1.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM.9 5.9h2.3V15H.9V5.9Zm4.2 0h2.2v1.2h.03c.31-.58 1.06-1.2 2.19-1.2 2.34 0 2.77 1.54 2.77 3.55V15h-2.3v-4.2c0-1-.02-2.29-1.4-2.29-1.4 0-1.61 1.09-1.61 2.22V15H5.1V5.9Z"/></svg></a>
+      <a class="nav-cv" href="assets/Arka_Patra_CV_2026.pdf" target="_blank" rel="noopener">Résumé <span aria-hidden="true">↗</span></a>
     </nav>
     <button class="nav-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -85,52 +92,51 @@
   </div>
   <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
     <div class="mobile-menu__inner wrap">
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="about.html">About</a>
+      <a href="index.html">Home</a>
+      <a href="#about">About</a>
       <a href="projects.html">Projects</a>
-      <a href="about.html#skills">Skills</a>
-      <a href="about.html#journey">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
       <a href="#certificates">Certificates</a>
-      <a href="contact.html">Contact</a>
-      <a href="assets/Arka_Patra_CV_2026.pdf" target="_blank" rel="noopener">Resume ↗</a>
+      <a href="#contact">Contact</a>
+      <a class="mobile-menu__social" href="https://github.com/arkap1502" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="mobile-menu__social" href="https://www.linkedin.com/in/arka-patra-579110422/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+      <a class="mobile-menu__cv" href="assets/Arka_Patra_CV_2026.pdf" target="_blank" rel="noopener">Résumé <span aria-hidden="true">↗</span></a>
     </div>
   </nav>
 </header>
 
 <main id="main">
 
-  <div class="hero-shell">
+    <div class="hero-shell">
     <section class="home-hero cine-hero" aria-labelledby="homeTitle">
+      <div class="cine-hero__bg" aria-hidden="true">
+        <span class="cine-hero__photo"></span>
+      </div>
+      <div class="cine-hero__veil" aria-hidden="true"></div>
+
       <div class="wrap home-hero__grid cine-hero__grid">
         <div class="home-hero__copy">
-          <p class="label home-hero__label">Kolkata, India · Portfolio 2026</p>
+          <p class="cine-hero__welcome">Welcome to my digital space</p>
           <h1 id="homeTitle"><span>Arka Patra</span></h1>
           <p class="cine-hero__tagline">Build it right. <em>Secure it first.</em></p>
-          <p class="home-hero__intro">I build secure software, design clean interfaces, and turn ideas into practical tools through code.</p>
           <p class="home-hero__skills">
-            <span>Cybersecurity</span><span aria-hidden="true">|</span>
-            <span>Software Development</span><span aria-hidden="true">|</span>
+            <span>Cybersecurity</span><i aria-hidden="true">|</i>
+            <span>Software Development</span><i aria-hidden="true">|</i>
             <span>Innovation</span>
           </p>
           <div class="home-hero__actions">
-            <a class="btn btn--solid" href="#work">Explore my work <span aria-hidden="true">↗</span></a>
-            <a class="btn btn--ghost" href="about.html#journey">Discover my journey <span aria-hidden="true">↗</span></a>
+            <a class="btn btn--solid" href="#work">Explore My Work <span aria-hidden="true">↗</span></a>
+            <a class="btn btn--ghost" href="#experience">Discover My Journey <span aria-hidden="true">↗</span></a>
           </div>
         </div>
 
-        <figure class="home-hero__media">
-          <div class="cine-portrait">
-            <div class="home-hero__portrait">
-              <img src="assets/arka-patra-about.webp?v=2" alt="Arka Patra standing outdoors in a light shirt and dark tie" width="963" height="1280" fetchpriority="high" decoding="async">
-              <canvas class="hero-particle" id="heroParticles" aria-hidden="true"></canvas>
-            </div>
-            <span class="cine-portrait__frame" aria-hidden="true"></span>
-          </div>
-          <figcaption class="home-hero__place">
-            <span>Kolkata, India</span>
-            <span class="home-hero__coords">22.57° N <span aria-hidden="true">•</span> 88.36° E</span>
-          </figcaption>
-        </figure>
+        <aside class="cine-hero__aside" aria-label="Location and year">
+          <span>Kolkata, India</span>
+          <span>22.57° N <span aria-hidden="true">·</span> 88.36° E</span>
+          <span class="cine-hero__aside-rule" aria-hidden="true"></span>
+          <span>Portfolio 2026</span>
+        </aside>
       </div>
 
       <div class="wrap cine-hero__foot">
@@ -147,85 +153,90 @@
     </section>
   </div>
 
-  <div class="home-flow">
+<div class="home-flow">
 
-    <!-- ================================================= chapter 01 — work -->
-    <section class="wrap cine-chapter" id="work" aria-labelledby="workTitle" data-stagger="90">
+        <!-- ================================================= chapter 01 — work -->
+    <section class="wrap cine-chapter" id="work" aria-labelledby="workTitle">
       <header class="cine-chapter__head">
         <div>
           <p class="cine-eyebrow"><span class="cine-eyebrow__num" data-reveal="fade">01</span><span class="cine-eyebrow__rule" aria-hidden="true"></span>Selected work</p>
           <h2 class="cine-chapter__title" id="workTitle" data-reveal="mask">Built to be checked, <em>not trusted.</em></h2>
         </div>
         <div class="cine-chapter__body">
-          <p class="cine-lede" data-reveal="up">Three builds lead the archive — a campus platform, a screening engine and a link scanner. Each one was designed, built and then tested the way an attacker would read it.</p>
+          <p class="cine-lede" data-reveal="up">Three builds lead the archive — a campus platform, a link scanner and a screening engine. Each one was designed, built and then tested the way an attacker would read it.</p>
         </div>
       </header>
 
       <div class="cine-work">
-        <article class="cine-project" data-reveal="curtain" data-tilt>
-          <a class="cine-project__media" href="projects.html#project-unibridge" aria-label="UniBridge — view the project">
+        <article class="cine-project" data-tilt>
+          <a class="cine-project__media cine-project__media--unibridge" href="projects.html#project-unibridge" aria-label="UniBridge — open the case study" data-reveal="curtain">
             <img src="assets/unibridge-preview.webp" alt="UniBridge landing page, a campus-to-career platform" width="1390" height="809" loading="lazy" decoding="async" data-parallax>
             <span class="cine-project__index"><span class="status-dot" aria-hidden="true"></span>01 · Featured</span>
             <span class="cine-project__plate" aria-hidden="true">UniBridge</span>
           </a>
           <div class="cine-project__body">
-            <p class="cine-project__meta">Campus platform · Full-stack</p>
-            <h3 class="cine-project__title">UniBridge</h3>
-            <p class="cine-project__desc">Connects students, colleges and placement cells in one platform — resumes, daily practice and job matching. Built secure by default with Argon2id passwords, server-side sessions and role-based access.</p>
-            <div class="cine-tags">
+            <p class="cine-project__meta" data-reveal="fade">Campus platform · Full-stack</p>
+            <h3 class="cine-project__title" data-reveal="up">UniBridge</h3>
+            <p class="cine-project__desc" data-reveal="up" data-delay="60">Connects students, colleges and placement cells in one platform — resumes, daily practice and job matching. Built secure by default with Argon2id passwords, server-side sessions and role-based access.</p>
+            <div class="cine-tags" data-reveal="fade" data-delay="120">
               <span>Next.js</span><span>TypeScript</span><span>Prisma</span><span>PostgreSQL</span><span>Argon2id</span>
             </div>
-            <div class="cine-project__links">
+            <div class="cine-project__links" data-reveal="fade" data-delay="160">
               <a class="cine-link" href="https://uni-bridge-psi.vercel.app/" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
               <a class="cine-link" href="https://github.com/arkap1502/UniBridge" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-              <a class="cine-link" href="projects.html#project-unibridge">Case study <span aria-hidden="true">↗</span></a>
+              <a class="cine-link" href="projects.html#project-unibridge">Explore project <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </article>
 
-        <div class="cine-grid" data-stagger="120">
-          <article class="cine-card" data-reveal="up" data-tilt>
-            <div class="cine-card__media" aria-hidden="true">
-              <span class="cine-card__no">02</span>
-              <span class="cine-card__mark">NK</span>
+        <article class="cine-project cine-project--reverse" data-tilt>
+          <a class="cine-project__media cine-project__media--scanner" href="projects.html#project-url-scanner" aria-label="URL Scanner — open the case study" data-reveal="curtain">
+            <img src="assets/url-scanner-preview.webp" alt="URL Scanner verdict screen scoring a link for phishing risk" width="1600" height="811" loading="lazy" decoding="async" data-parallax>
+            <span class="cine-project__index"><span class="status-dot" aria-hidden="true"></span>02 · Deployed tool</span>
+            <span class="cine-project__plate" aria-hidden="true">URL Scanner</span>
+          </a>
+          <div class="cine-project__body">
+            <p class="cine-project__meta" data-reveal="fade">Security · Machine learning</p>
+            <h3 class="cine-project__title" data-reveal="up">URL Scanner</h3>
+            <p class="cine-project__desc" data-reveal="up" data-delay="60">Scores any link for phishing risk with a trained model fused with a rule engine, then traces the hosting IP. A second opinion before you click.</p>
+            <div class="cine-tags" data-reveal="fade" data-delay="120">
+              <span>Python</span><span>Flask</span><span>Logistic regression</span><span>Rules</span><span>Render</span>
             </div>
-            <div class="cine-card__body">
-              <p class="cine-project__meta"><span class="status-dot" aria-hidden="true"></span>Security · Applied AI</p>
-              <h3 class="cine-card__title">Netraksha</h3>
-              <p class="cine-card__desc">AI fake-identity and document screening.</p>
-              <div class="cine-card__links">
-                <a href="projects.html#project-netraksha">View project <span aria-hidden="true">↗</span></a>
-                <a href="projects.html#studies">Case study <span aria-hidden="true">↗</span></a>
-              </div>
+            <div class="cine-project__links" data-reveal="fade" data-delay="160">
+              <a class="cine-link" href="https://sentinel-ml-isuc.onrender.com/" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
+              <a class="cine-link" href="https://github.com/arkap1502/URL-Scanner" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+              <a class="cine-link" href="projects.html#project-url-scanner">Explore project <span aria-hidden="true">↗</span></a>
             </div>
-          </article>
+          </div>
+        </article>
 
-          <article class="cine-card" data-reveal="up" data-tilt>
-            <div class="cine-card__media" aria-hidden="true">
-              <span class="cine-card__no">03</span>
-              <img src="assets/url-scanner-preview.webp" alt="" width="1600" height="811" loading="lazy" decoding="async">
+        <article class="cine-project">
+          <a class="cine-project__media cine-project__media--plate" href="projects.html#project-netraksha" aria-label="Netraksha — open the case study" data-reveal="curtain">
+            <span class="cine-project__monogram" aria-hidden="true">NK</span>
+            <span class="cine-project__plate-note">No public screenshot</span>
+            <span class="cine-project__index"><span class="status-dot" aria-hidden="true"></span>03 · Security · Applied AI</span>
+          </a>
+          <div class="cine-project__body">
+            <p class="cine-project__meta" data-reveal="fade">Identity screening · Applied AI</p>
+            <h3 class="cine-project__title" data-reveal="up">Netraksha</h3>
+            <p class="cine-project__desc" data-reveal="up" data-delay="60">An AI system that screens fake identities and documents, and explains what made it suspicious. The console handles live identity documents, so no screenshot is published here.</p>
+            <div class="cine-tags" data-reveal="fade" data-delay="120">
+              <span>Python</span><span>Computer vision</span><span>Text analysis</span><span>Applied AI</span>
             </div>
-            <div class="cine-card__body">
-              <p class="cine-project__meta"><span class="status-dot" aria-hidden="true"></span>Security · Deployed tool</p>
-              <h3 class="cine-card__title">URL Scanner</h3>
-              <p class="cine-card__desc">Scores a link for phishing risk and traces its hosting IP.</p>
-              <div class="cine-card__links">
-                <a href="https://sentinel-ml-isuc.onrender.com/" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
-                <a href="https://github.com/arkap1502/URL-Scanner" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-                <a href="projects.html#project-url-scanner">View project <span aria-hidden="true">↗</span></a>
-              </div>
+            <div class="cine-project__links" data-reveal="fade" data-delay="160">
+              <a class="cine-link" href="projects.html#project-netraksha">Explore project <span aria-hidden="true">↗</span></a>
             </div>
-          </article>
-        </div>
+          </div>
+        </article>
 
-        <div class="cine-work__foot" data-reveal="fade">
+        <div class="cine-work__foot">
           <p class="cine-work__note">05 builds in the archive · NexVault, Humanize AI and Assembly follow</p>
           <a class="btn btn--ghost" href="projects.html">Full archive <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
 
-    <!-- ================================================ chapter 02 — about -->
+<!-- ================================================ chapter 02 — about -->
     <section class="wrap cine-chapter cine-chapter--panel" id="about" aria-labelledby="aboutChapterTitle" data-stagger="100">
       <div class="cine-about__grid">
         <figure class="cine-about__media" data-reveal="curtain">
@@ -268,11 +279,183 @@
       </div>
     </section>
 
-    <!-- ========================================= chapter 03 — certificates -->
+        <!-- ================================================ chapter 03 — skills -->
+    <section class="wrap cine-chapter" id="skills" aria-labelledby="skillsTitle">
+      <header class="cine-chapter__head">
+        <div>
+          <p class="cine-eyebrow"><span class="cine-eyebrow__num" data-reveal="fade">03</span><span class="cine-eyebrow__rule" aria-hidden="true"></span>Skills</p>
+          <h2 class="cine-chapter__title" id="skillsTitle" data-reveal="mask">An expertise, <em>practised.</em></h2>
+        </div>
+        <div class="cine-chapter__body">
+          <p class="cine-lede" data-reveal="up">Five disciplines, one working method. Select a skill to see the builds that actually use it — the same mapping runs on the full record page.</p>
+        </div>
+      </header>
+
+      <div class="cine-skills">
+        <div class="cine-skills__grid" data-stagger="70">
+          <article class="cine-skill-group" data-used="netraksha urlScanner unibridge nexvault" data-reveal="up">
+            <header class="cine-skill-group__head">
+              <span class="cine-skill-group__no">01</span>
+              <h3 class="cine-skill-group__title">Cybersecurity</h3>
+            </header>
+            <p class="cine-skill-group__line">Find, test and explain risk.</p>
+            <div class="chip-grid">
+                <button class="chip-btn" type="button" aria-pressed="false" data-skill="Web security">Web security</button>
+                <button class="chip-btn" type="button" aria-pressed="false" data-skill="Threat detection">Threat detection</button>
+                <button class="chip-btn" type="button" aria-pressed="false" data-skill="Password audit">Password audit</button>
+                <button class="chip-btn" type="button" aria-pressed="false" data-skill="Phishing analysis">Phishing analysis</button>
+                <button class="chip-btn" type="button" aria-pressed="false" data-skill="URL scanning">URL scanning</button>
+                <button class="chip-btn" type="button" aria-pressed="false" data-skill="Access control">Access control</button>
+            </div>
+            <p class="cine-skill-group__used matrix__used">Used in <a href="projects.html#project-netraksha">Netraksha</a> · <a href="projects.html#project-url-scanner">URL Scanner</a></p>
+          </article>
+
+          <article class="cine-skill-group" data-used="unibridge netraksha nexvault humanize" data-reveal="up">
+            <header class="cine-skill-group__head">
+              <span class="cine-skill-group__no">02</span>
+              <h3 class="cine-skill-group__title">Programming</h3>
+            </header>
+            <p class="cine-skill-group__line">The languages the tools are written in.</p>
+            <div class="chip-grid">
+                <button class="chip-btn" type="button" aria-pressed="false" data-skill="Python">Python</button>
+                <button class="chip-btn" type="button" aria-pressed="false" data-skill="JavaScript">JavaScript</button>
+                <button class="chip-btn" type="button" aria-pressed="false" data-skill="TypeScript">TypeScript</button>
+                <button class="chip-btn" type="button" aria-pressed="false" data-skill="SQL">SQL</button>
+                <button class="chip-btn" type="button" aria-pressed="false" data-skill="HTML5">HTML5</button>
+                <button class="chip-btn" type="button" aria-pressed="false" data-skill="CSS3">CSS3</button>
+            </div>
+            <p class="cine-skill-group__used matrix__used">Used in <a href="projects.html#project-unibridge">UniBridge</a> · <a href="projects.html#project-humanize">Humanize AI</a></p>
+          </article>
+
+          <article class="cine-skill-group" data-used="unibridge nexvault urlScanner" data-reveal="up">
+            <header class="cine-skill-group__head">
+              <span class="cine-skill-group__no">03</span>
+              <h3 class="cine-skill-group__title">Web Development</h3>
+            </header>
+            <p class="cine-skill-group__line">Interfaces that ship, and the stack behind them.</p>
+            <div class="chip-grid">
+                <button class="chip-btn" type="button" aria-pressed="false" data-skill="Next.js">Next.js</button>
+                <button class="chip-btn" type="button" aria-pressed="false" data-skill="Tailwind CSS">Tailwind CSS</button>
+                <button class="chip-btn" type="button" aria-pressed="false" data-skill="Prisma">Prisma</button>
+                <button class="chip-btn" type="button" aria-pressed="false" data-skill="PostgreSQL">PostgreSQL</button>
+                <button class="chip-btn" type="button" aria-pressed="false" data-skill="Flask">Flask</button>
+                <button class="chip-btn" type="button" aria-pressed="false" data-skill="SQLite">SQLite</button>
+            </div>
+            <p class="cine-skill-group__used matrix__used">Used in <a href="projects.html#project-unibridge">UniBridge</a> · <a href="projects.html#project-nexvault">NexVault</a></p>
+          </article>
+
+          <article class="cine-skill-group" data-used="netraksha humanize assembly" data-reveal="up">
+            <header class="cine-skill-group__head">
+              <span class="cine-skill-group__no">04</span>
+              <h3 class="cine-skill-group__title">AI and Automation</h3>
+            </header>
+            <p class="cine-skill-group__line">Small systems that read, judge and assist.</p>
+            <div class="chip-grid">
+                <button class="chip-btn" type="button" aria-pressed="false" data-skill="Prompt design">Prompt design</button>
+                <button class="chip-btn" type="button" aria-pressed="false" data-skill="ML basics">ML basics</button>
+                <button class="chip-btn" type="button" aria-pressed="false" data-skill="Text analysis">Text analysis</button>
+                <button class="chip-btn" type="button" aria-pressed="false" data-skill="Multi-agent">Multi-agent</button>
+                <button class="chip-btn" type="button" aria-pressed="false" data-skill="Automation">Automation</button>
+            </div>
+            <p class="cine-skill-group__used matrix__used">Used in <a href="projects.html#project-netraksha">Netraksha</a> · <a href="projects.html#project-assembly">Assembly</a></p>
+          </article>
+
+          <article class="cine-skill-group" data-used="unibridge nexvault urlScanner" data-reveal="up">
+            <header class="cine-skill-group__head">
+              <span class="cine-skill-group__no">05</span>
+              <h3 class="cine-skill-group__title">Tools and Technologies</h3>
+            </header>
+            <p class="cine-skill-group__line">The desk, the system and the pipeline.</p>
+            <div class="chip-grid">
+                <button class="chip-btn" type="button" aria-pressed="false" data-skill="Git">Git</button>
+                <button class="chip-btn" type="button" aria-pressed="false" data-skill="GitHub">GitHub</button>
+                <button class="chip-btn" type="button" aria-pressed="false" data-skill="VS Code">VS Code</button>
+                <button class="chip-btn" type="button" aria-pressed="false" data-skill="Vercel">Vercel</button>
+                <button class="chip-btn" type="button" aria-pressed="false" data-skill="Render">Render</button>
+                <button class="chip-btn" type="button" aria-pressed="false" data-skill="Windows 11">Windows 11</button>
+                <button class="chip-btn" type="button" aria-pressed="false" data-skill="Linux">Linux</button>
+            </div>
+            <p class="cine-skill-group__used matrix__used">Used in <a href="projects.html#project-unibridge">UniBridge</a> · <a href="projects.html#project-url-scanner">URL Scanner</a></p>
+          </article>
+        </div>
+
+        <div class="cine-readout readout" aria-live="polite" aria-atomic="true">
+          <p class="readout__label">Selected skill</p>
+          <p class="cine-readout__name readout__sub" id="skillReadoutName">Awaiting input</p>
+          <p class="cine-readout__body readout__body" id="skillReadoutBody">Select a skill chip to see the builds that use it.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================ chapter 04 — experience -->
+    <section class="wrap cine-chapter cine-chapter--panel" id="experience" aria-labelledby="experienceTitle">
+      <header class="cine-chapter__head">
+        <div>
+          <p class="cine-eyebrow"><span class="cine-eyebrow__num" data-reveal="fade">04</span><span class="cine-eyebrow__rule" aria-hidden="true"></span>Experience</p>
+          <h2 class="cine-chapter__title" id="experienceTitle" data-reveal="mask">A record, <em>in order.</em></h2>
+        </div>
+        <div class="cine-chapter__body">
+          <p class="cine-lede" data-reveal="up">Education, the internship, the job simulations and the independent builds — the professional record as it stands, with nothing added.</p>
+        </div>
+      </header>
+
+      <ol class="cine-timeline">
+        <li class="cine-timeline__item" data-reveal="row">
+          <p class="cine-timeline__when"><b>2024 — present</b></p>
+          <div>
+            <span class="cine-timeline__kicker">Education</span>
+            <h3 class="cine-timeline__title">B.Sc. Cyber Security — GNIT Kolkata</h3>
+          </div>
+          <p class="cine-timeline__what">The degree running alongside the builds: security fundamentals, networks and web.</p>
+        </li>
+        <li class="cine-timeline__item" data-reveal="row">
+          <p class="cine-timeline__when"><b>Aug — Sept 2026</b></p>
+          <div>
+            <span class="cine-timeline__kicker">Thiranex</span>
+            <h3 class="cine-timeline__title">Cyber Security Internship</h3>
+          </div>
+          <p class="cine-timeline__what">04 Aug — 03 Sept 2026. Certificate of achievement on file, ID THX-AUG0426-563.</p>
+        </li>
+        <li class="cine-timeline__item" data-reveal="row">
+          <p class="cine-timeline__when"><b>Jun — Jul 2026</b></p>
+          <div>
+            <span class="cine-timeline__kicker">Deloitte · Forage</span>
+            <h3 class="cine-timeline__title">Cyber Job Simulation</h3>
+          </div>
+          <p class="cine-timeline__what">Security analysis and threat response inside a consulting cyber team’s workflow.</p>
+        </li>
+        <li class="cine-timeline__item" data-reveal="row">
+          <p class="cine-timeline__when"><b>Jul 2026</b></p>
+          <div>
+            <span class="cine-timeline__kicker">Commonwealth Bank</span>
+            <h3 class="cine-timeline__title">Cybersecurity Job Simulation</h3>
+          </div>
+          <p class="cine-timeline__what">Threat response inside a bank’s security workflow.</p>
+        </li>
+        <li class="cine-timeline__item" data-reveal="row">
+          <p class="cine-timeline__when"><b>Jul 2026</b></p>
+          <div>
+            <span class="cine-timeline__kicker">Forage · Datacom · National Urban League · BCLP</span>
+            <h3 class="cine-timeline__title">Professional skills simulations</h3>
+          </div>
+          <p class="cine-timeline__what">Technical interviews, AI in the workplace, career readiness and client interview practice.</p>
+        </li>
+        <li class="cine-timeline__item" data-reveal="row">
+          <p class="cine-timeline__when"><b>2024 — 2026</b></p>
+          <div>
+            <span class="cine-timeline__kicker">Independent</span>
+            <h3 class="cine-timeline__title">Security tools and applied AI</h3>
+          </div>
+          <p class="cine-timeline__what">Netraksha, URL Scanner, NexVault, Humanize AI, UniBridge and Assembly — designed, shipped and tested.</p>
+        </li>
+      </ol>
+    </section>
+
+<!-- ========================================= chapter 05 — certificates -->
     <section class="wrap cine-chapter cert-editorial" id="certificates" aria-labelledby="certTitle" data-stagger="90">
       <div class="cert-editorial__grid">
         <header class="cert-editorial__head" data-stagger="80">
-          <p class="cine-eyebrow"><span class="cine-eyebrow__num" data-reveal="fade">03</span><span class="cine-eyebrow__rule" aria-hidden="true"></span>Certificates</p>
+          <p class="cine-eyebrow"><span class="cine-eyebrow__num" data-reveal="fade">05</span><span class="cine-eyebrow__rule" aria-hidden="true"></span>Certificates</p>
           <h2 class="cert-editorial__title" id="certTitle" data-reveal="mask">Credentials, verified.</h2>
           <p class="cert-editorial__intro" data-reveal="up">The internship certificate leads the record, with the Deloitte cyber job simulation right behind it. Every document opens here, on request, without leaving the page.</p>
           <p class="cert-editorial__note" data-reveal="fade"><span class="status-dot" aria-hidden="true"></span>10 credentials on file · PDFs verified</p>
@@ -459,11 +642,11 @@
       </div>
     </section>
 
-    <!-- ============================================== chapter 04 — contact -->
+    <!-- ============================================== chapter 06 — contact -->
     <section class="cine-chapter cine-chapter--panel cine-contact" id="contact" aria-labelledby="contactTitle">
       <div class="wrap cine-contact__grid">
         <div>
-          <p class="cine-eyebrow"><span class="cine-eyebrow__num">04</span><span class="cine-eyebrow__rule" aria-hidden="true"></span>Contact</p>
+          <p class="cine-eyebrow"><span class="cine-eyebrow__num">06</span><span class="cine-eyebrow__rule" aria-hidden="true"></span>Contact</p>
           <h2 class="cine-contact__title" id="contactTitle" data-reveal="mask">Let’s create <em>something exceptional.</em></h2>
           <p class="cine-contact__intro" data-reveal="up">Open to internships, entry-level roles, collaboration and cybersecurity conversations. If you have a build that needs to be right and secure, I’d like to hear about it.</p>
 
@@ -475,7 +658,7 @@
               <a class="contact-mail__value" href="mailto:arkap1502@gmail.com">arkap1502@gmail.com</a>
               <button class="contact-mail__copy" id="copyEmail" type="button" data-copy="arkap1502@gmail.com" aria-label="Copy email address arkap1502@gmail.com">
                 <span class="contact-mail__copy-label">Copy email</span>
-                <span class="contact-mail__icon" aria-hidden="true">⧉</span>
+                <span class="contact-mail__icon" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="5.2" y="5.2" width="8.6" height="8.6"/><path d="M10.8 5.2V2.2H2.2v8.6h3"/></svg></span>
               </button>
             </div>
             <p class="contact-mail__status" id="copyStatus" role="status" aria-live="polite"></p>
@@ -545,6 +728,9 @@
       <p class="site-footer__label">Explore</p>
       <a href="projects.html">Projects</a>
       <a href="about.html">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#certificates">Certificates</a>
       <a href="contact.html">Contact</a>
     </nav>
 
@@ -598,7 +784,6 @@
   </div>
 </div>
 
-<script src="assets/site.js?v=21" defer></script>
-<script src="assets/hero-particles.js?v=4" defer></script>
+<script src="assets/site.js?v=22" defer></script>
 </body>
 </html>

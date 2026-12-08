@@ -316,6 +316,40 @@
     });
   }
 
+  /* ------------------------------------------------------ nav over hero */
+
+  /* On the home page the bar floats over the photograph and turns into the
+     cream light-mode bar once the dark hero is behind it. Other pages are
+     already light, so nothing binds there. */
+
+  if (head && document.body.classList.contains('has-dark-hero')) {
+    var navQueued = false;
+
+    function paintNav() {
+      navQueued = false;
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      head.classList.toggle('is-scrolled', y > 18);
+    }
+
+    function queueNav() {
+      if (document.hidden) {
+        paintNav();
+        return;
+      }
+      if (navQueued) return;
+      navQueued = true;
+      window.requestAnimationFrame(paintNav);
+    }
+
+    window.addEventListener('scroll', queueNav, { passive: true });
+    window.addEventListener('resize', queueNav);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) paintNav();
+    });
+
+    paintNav();
+  }
+
   /* ---------------------------------------------------------- hero scroll */
 
   /* The hero is pinned behind the flow on large screens; its content drifts up
@@ -766,7 +800,7 @@
 
     if (navLinks) {
       var items = Array.prototype.slice.call(
-        navLinks.querySelectorAll('a:not(.nav-cv)')
+        navLinks.querySelectorAll('a:not(.nav-cv):not(.nav-social)')
       );
       var indicator = document.createElement('span');
       indicator.className = 'nav-indicator';
