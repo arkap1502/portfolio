@@ -7,8 +7,6 @@
 <meta name="description" content="Arka Patra — cybersecurity student and developer in Kolkata. Build it right. Secure it first. Selected work, verified certificates and a way to get in touch.">
 <meta name="theme-color" content="#0F2A22">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="assets/hero-field.webp" media="(min-width: 761px)">
-<link rel="preload" as="image" href="assets/hero-field-1000.webp" media="(max-width: 760px)">
 <script>
 /* Arm the opening sequence before the first paint, but only when the session
    has not seen it, motion is welcome, and the page opens at the top. */
@@ -39,7 +37,7 @@
 })();
 </script>
 <link rel="stylesheet" href="assets/css/site.css?v=37">
-<link rel="stylesheet" href="assets/css/cinematic.css?v=11">
+<link rel="stylesheet" href="assets/css/cinematic.css?v=12">
 </head>
 <body class="page-brutal page-cinematic has-dark-hero" id="top">
 
@@ -105,7 +103,9 @@
     <div class="hero-shell">
     <section class="home-hero cine-hero" aria-labelledby="homeTitle">
       <div class="cine-hero__bg" aria-hidden="true">
-        <span class="cine-hero__photo"></span>
+        <video class="cine-hero__video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/hero-field.webp" tabindex="-1" disablepictureinpicture>
+          <source src="assets/gemini_generated_video_f224711c.mp4" type="video/mp4">
+        </video>
       </div>
       <div class="cine-hero__veil" aria-hidden="true"></div>
 
@@ -775,6 +775,6 @@
   </div>
 </div>
 
-<script src="assets/site.js?v=22" defer></script>
+<script src="assets/site.js?v=23" defer></script>
 </body>
 </html>

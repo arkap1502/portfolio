@@ -436,6 +436,41 @@
     }
   }
 
+  /* ---------------------------------------------------------- hero video */
+
+  /* The film plays only when motion is welcome. Autoplay is retried on return
+     to the tab because some mobile browsers pause muted video while hidden.
+     If playback is refused, the poster stays up as the static fallback. */
+
+  var heroVideo = document.getElementById('heroVideo');
+
+  if (heroVideo) {
+    var videoMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function syncHeroVideo() {
+      if (videoMotion.matches) {
+        heroVideo.removeAttribute('autoplay');
+        heroVideo.pause();
+        return;
+      }
+      if (!heroVideo.hasAttribute('autoplay')) heroVideo.setAttribute('autoplay', '');
+      var playing = heroVideo.play();
+      if (playing && playing.catch) {
+        playing.catch(function () {
+          /* Refused autoplay leaves the poster in place. */
+        });
+      }
+    }
+
+    syncHeroVideo();
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) syncHeroVideo();
+    });
+    if (videoMotion.addEventListener) {
+      videoMotion.addEventListener('change', syncHeroVideo);
+    }
+  }
+
   /* ------------------------------------------------------- ledger shuffle */
 
   /* The six project rows on the Work page start as a slightly overlapped
