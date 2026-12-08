@@ -1822,6 +1822,78 @@ body.page-cinematic { background: var(--cream); }
 .page-cinematic .tech-ledger { border-top: 1px solid var(--lux-line); }
 .page-cinematic .tech-ledger > * { border-bottom: 1px solid var(--lux-line-soft); }
 
+/* Technical skills: a fixed label column plus a wrapping tag column. Scoped
+   higher than the shared work-ledger grid so the label never sits in a 46px
+   cell and spills over the pills. */
+.page-cinematic .tech-ledger .ledger__head {
+  grid-template-columns: 240px minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(24px, 4vw, 48px);
+  row-gap: 0;
+  padding: 12px 0;
+  min-height: 0;
+}
+.page-cinematic .tech-ledger .ledger__row {
+  grid-template-columns: 240px minmax(0, 1fr);
+  align-items: start;
+  column-gap: clamp(24px, 4vw, 48px);
+  row-gap: 0;
+  padding: 22px 0;
+  min-height: 0;
+}
+.page-cinematic .tech-ledger .ledger__group {
+  width: 100%;
+  min-width: 0;
+  padding-top: 2px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.page-cinematic .tech-ledger .chip-list {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+.page-cinematic .tech-ledger .chip {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1023px) {
+  .page-cinematic .tech-ledger .ledger__head,
+  .page-cinematic .tech-ledger .ledger__row {
+    grid-template-columns: 180px minmax(0, 1fr);
+    column-gap: 24px;
+  }
+  .page-cinematic .tech-ledger .ledger__row { padding: 20px 0; }
+}
+
+@media (max-width: 767px) {
+  .page-cinematic .tech-ledger .ledger__head,
+  .page-cinematic .tech-ledger .ledger__row {
+    /* wide enough for the longest single word ("Cybersecurity" at mono 15px)
+       so labels wrap at spaces instead of breaking mid-word */
+    grid-template-columns: 172px minmax(0, 1fr);
+    column-gap: 20px;
+  }
+  .page-cinematic .tech-ledger .chip-list { gap: 8px 7px; }
+}
+
+@media (max-width: 479px) {
+  .page-cinematic .tech-ledger .ledger__head,
+  .page-cinematic .tech-ledger .ledger__row {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+    row-gap: 12px;
+    padding: 18px 0;
+  }
+  .page-cinematic .tech-ledger .ledger__group { padding-top: 0; }
+}
+
 .page-cinematic .timeline { border-top: 1px solid var(--lux-line); }
 .page-cinematic .timeline__item { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--lux-line-soft); }
 .page-cinematic .timeline__no { font-family: var(--mono); font-size: 9px; letter-spacing: 0.16em; color: var(--lux-muted); }
