@@ -228,10 +228,9 @@ Every page except Contact ends in the footer; Home's footer repeats the same rou
 ### 6.1 Home (`index.html`) — pine hero + sand sheet
 1. **Hero (one screen):** described in 3 "Home hero". Below 1024 it stacks: copy first, then the portrait card (max 470px) with the stats panel; mobile spacing is 24/28px with a 40px row gap so the hero still fits a 390 × 844 screen.
 2. **Selected work:** animated section rule, mono label `SELECTED WORK`, heading *Built to be checked, not trusted.*, one intro line, then the showcase — **UniBridge** as the full-width lead card (a screenshot of its landing page on the dark plate, with the mono index, the `UB` monogram and the category line kept around it; body right) and **Netraksha** and **URL Scanner** beneath it. **URL Scanner** carries a screenshot of its Sentinel ML page in the same framed treatment; **Netraksha** keeps its typographic plate (index, `NK` monogram, category) with no imagery, because no screenshot of that build is published. Plates grow to fill a stretched card, so a row of cards keeps one bottom edge. Each card carries a mono category line with a clay status dot, the project title, its description as written on the Work page, the technology line where one is documented (UniBridge only), and real actions (Live demo, GitHub, View project). Below the grid, a **Full archive ↗** button to Work.
-3. **Shell, "Ask the shell.":** label `SHELL`, heading, one line, then a `--black` terminal panel — mono title bar with a clay status dot, a scrollable log (`role="log"`), a prompt row (`arka@portfolio:~$`, input, **Run ↵**), one hint line and six command capsules. Commands: `help`, `whoami`, `skills`, `projects`, `certs`, `contact`, `open <name>`, `clear`, plus a `sudo` refusal. Every answer is built from the site's own record with `textContent`; the shell makes no network calls and has no system access.
-4. **Certificate portion** (the only entry point to certificates): an editorial two-column block on the sand sheet. Left: label `CERTIFICATES`, heading *Credentials, verified.*, one line, mono `10 credentials on file · PDFs verified`, solid **View all certificates ↗**. Right: the Thiranex card, then the Deloitte card — no preview images, just issuer, title, date/ID, one line, `PDF · VERIFIED` and a **View certificate** pill that opens the dark in-page viewer.
-5. **About / Contact pair:** two `--pine-2` panels, each a label, heading, one line and a clay link.
-6. **Footer.**
+3. **Certificate portion** (the only entry point to certificates): an editorial two-column block on the sand sheet. Left: label `CERTIFICATES`, heading *Credentials, verified.*, one line, mono `10 credentials on file · PDFs verified`, solid **View all certificates ↗**. Right: the Thiranex card, then the Deloitte card — no preview images, just issuer, title, date/ID, one line, `PDF · VERIFIED` and a **View certificate** pill that opens the dark in-page viewer.
+4. **About / Contact pair:** two `--pine-2` panels, each a label, heading, one line and a clay link.
+5. **Footer.**
 
 ### 6.2 Work (`projects.html`) — brutalist
 1. Black nav band (99px), then the title **WORK** (Arial 700, 120px).
@@ -305,13 +304,13 @@ One system, shared by every page, all of it transform/opacity only:
 | Image parallax | Certificate previews on the Certificates page | ≤ 14px counter-drift inside a clipped frame |
 | Certificate viewer | Home | Dark dialog fades in; the PDF loads only when a card is opened |
 | Page transitions | Internal links | 0.22s fade of `main` and footer on the way out |
-| Status dots | Hero bar, showcase, Contact, shell, exploring | Slow pulse ring, no neon |
+| Status dots | Hero bar, showcase, Contact, exploring | Slow pulse ring, no neon |
 | Footer progress | Every footer | 2px hairline on the footer edge, `scaleX` from scroll position |
 
 - A reveal releases its animation once it has played (`is-settled`), so the element's own `transform` is free for tilt and magnetism.
 - `html` and `body` clip horizontally, so a horizontal reveal can never widen the document.
 - Every effect is off under `prefers-reduced-motion`, and `html.motion-fallback` restores all revealed surfaces if the script never arrives.
-- Everything animated is disabled under `prefers-reduced-motion: reduce`. The additions (shell, exploring cards, footer motion) add no animation of their own: they change state instantly, so they stay fully usable with motion off.
+- Everything animated is disabled under `prefers-reduced-motion: reduce`. The additions (exploring cards, footer motion) add no animation of their own: they change state instantly, so they stay fully usable with motion off.
 - Visible focus ring on every interactive element; skip-to-content link; semantic landmarks; labelled form fields; alt text on every image.
 - Hover rules for the nav links are scoped with `:not(.nav-cv)` so the Resume capsule keeps its own fill/text pair on hover.
 
@@ -364,7 +363,7 @@ The page body never scrolls sideways.
 ## 11. Files
 
 ```
-index.html               Home (pine hero, sand sheet, work, shell, certificates, about/contact, footer)
+index.html               Home (pine hero, sand sheet, work, certificates, about/contact, footer)
 projects.html            Work
 about.html               About (hero, profile, skills matrix, technical ledger, exploring, journey, footer)
 certificates.html        Certificates (internship, Deloitte, vault, footer)
@@ -373,7 +372,7 @@ contact.html             Contact (no footer)
 assets/css/site.css      Tokens per page palette, components, layouts, scroll stage, footer, responsive rules
 assets/site.js           Mobile menu, hero scroll scrub, skills readout, nav indicator,
                          magnetic buttons, image parallax, footer progress, page fade,
-                         contact form, copy-email, demo shell
+                         contact form, copy-email
 assets/hero-particles.js WebGL portrait particle field (Home only)
 assets/arka-patra.webp   Portrait
 assets/cert-thiranex-preview.webp
@@ -428,6 +427,5 @@ assets/Thiranex_Certificate_Arka_Patra_THX-AUG0426-563.pdf
 - [ ] Work page: UniBridge featured; ledger rows Netraksha, URL Scanner, NexVault, Humanize AI, Assembly; no ALTRON Password Inspector or Website Security Copilot
 - [ ] About page: matrix (three columns, readout bar, keyboard-selectable chips) and all six technical groups
 - [ ] Footer present on Home, Work, About, Certificates; absent on Contact; Back to top returns to the hero
-- [ ] Shell answers only from the site record, with no fabricated scan output
 - [ ] Marquee strip is static; reduced motion verified
 - [ ] Mobile layout checked at 375px

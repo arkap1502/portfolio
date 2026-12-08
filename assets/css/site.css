@@ -3124,186 +3124,13 @@ html.is-page-leaving .site-footer { opacity: 0; }
 /* ==========================================================================
    Interactive feature layer
    --------------------------------------------------------------------------
-   The demo shell, the project case studies, the architecture diagrams, the
-   live GitHub feed, the exploring notes and the footer motion. Every surface
+   The project case studies, the architecture diagrams, the live GitHub feed,
+   the exploring notes and the footer motion. Every surface
    here is built from the tokens above — stone, black, on-dark, clay, the
    1px rule, the 999px pill, the mono label and --motion-ease. Nothing in this
    block restyles an existing component, and every new effect stands down
    under prefers-reduced-motion.
    ========================================================================== */
-
-/* ----------------------------------------------------------- demo shell -- */
-
-.terminal {
-  margin-top: 34px;
-  border: 1px solid var(--black);
-  background: var(--black);
-  color: var(--on-dark);
-}
-
-.terminal__bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 14px 22px;
-  border-bottom: 1px solid rgba(245, 241, 234, 0.22);
-}
-
-.terminal__bar-name,
-.terminal__bar-state {
-  font: 700 11px/1 var(--mono);
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--on-dark-muted);
-}
-
-.terminal__bar-state {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-}
-
-.terminal__log {
-  max-height: 320px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 20px 22px 6px;
-  font: 400 15px/1.7 var(--mono);
-}
-
-.terminal__line {
-  margin-bottom: 4px;
-  overflow-wrap: anywhere;
-}
-
-.terminal__line b { color: var(--on-dark); }
-.terminal__line--muted { color: var(--on-dark-muted); }
-.terminal__line--error { color: var(--clay); }
-
-.terminal__line a {
-  color: var(--sage-light);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.terminal__line a:hover { color: var(--on-dark); }
-
-/* Command / description pairs read as a two-column list, in the same rhythm
-   as the ledgers elsewhere on the site. */
-.terminal__pair {
-  display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
-  gap: 12px;
-}
-.terminal__pair b {
-  color: var(--clay);
-  letter-spacing: 0.06em;
-}
-.terminal__pair span { color: var(--on-dark-muted); }
-
-.terminal__no {
-  display: inline-block;
-  width: 34px;
-  color: var(--on-dark-muted);
-}
-
-.terminal__note {
-  margin-left: 12px;
-  color: var(--on-dark-muted);
-}
-
-.terminal__echo span {
-  margin-right: 10px;
-  color: var(--clay);
-}
-.terminal__echo b { color: var(--on-dark); }
-
-.terminal__form {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 8px 22px 0;
-}
-
-.terminal__prompt {
-  flex: none;
-  font: 700 15px/1 var(--mono);
-  color: var(--clay);
-}
-
-.terminal__input {
-  flex: 1 1 auto;
-  min-width: 0;
-  height: 40px;
-  padding: 0;
-  border: 0;
-  border-bottom: 1px solid rgba(245, 241, 234, 0.32);
-  border-radius: 0;
-  background: transparent;
-  color: var(--on-dark);
-  font: 400 15px/1.4 var(--mono);
-  caret-color: var(--clay);
-}
-.terminal__input:focus {
-  outline: 0;
-  border-bottom-color: var(--clay);
-}
-
-.terminal__submit {
-  flex: none;
-  height: 34px;
-  padding: 0 16px;
-  border: 1px solid rgba(245, 241, 234, 0.45);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--on-dark);
-  font: 700 12px/1 var(--sans);
-  cursor: pointer;
-  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
-}
-.terminal__submit:hover,
-.terminal__submit:focus-visible {
-  background: var(--on-dark);
-  border-color: var(--on-dark);
-  color: var(--black);
-}
-
-.terminal__hint {
-  margin: 10px 22px 0;
-  font: 400 12px/1.5 var(--mono);
-  letter-spacing: 0.06em;
-  color: var(--on-dark-muted);
-}
-
-.terminal__hints {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 14px 22px 20px;
-}
-
-.terminal__chip {
-  padding: 7px 14px;
-  border: 1px solid rgba(245, 241, 234, 0.35);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--on-dark-muted);
-  font: 700 12px/1 var(--mono);
-  letter-spacing: 0.08em;
-  cursor: pointer;
-  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
-}
-.terminal__chip:hover,
-.terminal__chip:focus-visible {
-  border-color: var(--clay);
-  background: var(--clay);
-  color: var(--black);
-}
-
-/* The shell sits on black, so its focus ring has to be the light one. */
-.terminal :focus-visible { outline-color: var(--on-dark); }
-.terminal__input:focus-visible { outline: 0; }
 
 /* -------------------------------------------------------- case studies --- */
 
@@ -3734,15 +3561,6 @@ html.is-page-leaving .site-footer { opacity: 0; }
 }
 
 @media (max-width: 639px) {
-  .terminal__bar { padding: 12px 18px; }
-  .terminal__log { max-height: 280px; padding: 18px 18px 4px; }
-  .terminal__form { padding: 6px 18px 0; gap: 10px; }
-  .terminal__prompt { display: none; }
-  .terminal__hint { margin-left: 18px; margin-right: 18px; }
-  .terminal__hints { padding: 12px 18px 18px; }
-
-  .terminal__pair { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-
   .studies__tab { padding: 9px 15px; font-size: 13px; }
   .arch { padding: 18px; }
   .explore__card { padding: 20px; }
@@ -3764,8 +3582,6 @@ html.is-page-leaving .site-footer { opacity: 0; }
   .arch__node,
   .arch__flow,
   .studies__tab,
-  .terminal__chip,
-  .terminal__submit,
   .showcase__shot img { transition: none; }
   .showcase__card:hover .showcase__shot img { transform: none; }
 }
