@@ -1206,6 +1206,12 @@ body.page-cinematic { background: var(--cream); }
   border: 1px solid var(--lux-line);
 }
 
+/* An odd number of credentials leaves one card alone on its row: let it close
+   the archive across both columns instead of leaving a half-empty cell. */
+.page-cinematic .cert-editorial__list > .cert-editorial__card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .page-cinematic .cert-editorial__card {
   display: flex;
   flex-direction: column;

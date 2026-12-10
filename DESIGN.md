@@ -216,7 +216,7 @@ Every page except Contact ends in the footer; Home's footer repeats the same rou
 ### Certificates
 1. **Thiranex internship certificate** (ID `THX-AUG0426-563`): first and main.
 2. **Deloitte cyber job simulation**: second, the main credential after the internship.
-3. Eight more credentials in the compact vault grid.
+3. Three more credentials in the compact vault grid.
 
 ### Home stats
 `10 Certificates`, `01 Internship`, Kolkata / GNIT identity in copy. No numeric builds count is shown.
@@ -228,7 +228,7 @@ Every page except Contact ends in the footer; Home's footer repeats the same rou
 ### 6.1 Home (`index.html`) — pine hero + sand sheet
 1. **Hero (one screen):** described in 3 "Home hero". Below 1024 it stacks: copy first, then the portrait card (max 470px) with the stats panel; mobile spacing is 24/28px with a 40px row gap so the hero still fits a 390 × 844 screen.
 2. **Selected work:** animated section rule, mono label `SELECTED WORK`, heading *Built to be checked, not trusted.*, one intro line, then the showcase — **UniBridge** as the full-width lead card (a screenshot of its landing page on the dark plate, with the mono index, the `UB` monogram and the category line kept around it; body right) and **Netraksha** and **URL Scanner** beneath it. **URL Scanner** carries a screenshot of its Sentinel ML page in the same framed treatment; **Netraksha** keeps its typographic plate (index, `NK` monogram, category) with no imagery, because no screenshot of that build is published. Plates grow to fill a stretched card, so a row of cards keeps one bottom edge. Each card carries a mono category line with a clay status dot, the project title, its description as written on the Work page, the technology line where one is documented (UniBridge only), and real actions (Live demo, GitHub, View project). Below the grid, a **Full archive ↗** button to Work.
-3. **Certificate portion** (the only entry point to certificates): an editorial two-column block on the sand sheet. Left: label `CERTIFICATES`, heading *Credentials, verified.*, one line, mono `10 credentials on file · PDFs verified`, solid **View all certificates ↗**. Right: the Thiranex card, then the Deloitte card — no preview images, just issuer, title, date/ID, one line, `PDF · VERIFIED` and a **View certificate** pill that opens the dark in-page viewer.
+3. **Certificate portion** (the only entry point to certificates): an editorial two-column block on the sand sheet. Left: label `CERTIFICATES`, heading *Credentials, verified.*, one line, mono `5 credentials on file · PDFs verified`, solid **View all certificates ↗**. Right: the Thiranex card, then the Deloitte card — no preview images, just issuer, title, date/ID, one line, `PDF · VERIFIED` and a **View certificate** pill that opens the dark in-page viewer.
 4. **About / Contact pair:** two `--pine-2` panels, each a label, heading, one line and a clay link.
 5. **Footer.**
 
@@ -273,7 +273,7 @@ Order: hero, marquee strip, profile and record, **skills matrix**, **technical s
 8. **Footer.**
 
 ### 6.4 Certificates (`certificates.html`) — brutalist
-Black nav band, mono `← BACK TO HOME`, title **CERTIFICATES**, Main card 1: Thiranex internship; Main card 2: Deloitte job simulation (text-only wide card); then the eight-credential vault grid with 1px rules; a mono total line; footer.
+Black nav band, mono `← BACK TO HOME`, title **CERTIFICATES**, Main card 1: Thiranex internship; Main card 2: Deloitte job simulation (text-only wide card); then the three-credential vault grid with 1px rules; a mono total line; footer.
 
 ### 6.5 Contact (`contact.html`) — pine and lime
 - **No footer on this page.**
