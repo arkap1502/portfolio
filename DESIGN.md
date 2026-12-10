@@ -205,13 +205,12 @@ Every page except Contact ends in the footer; Home's footer repeats the same rou
 
 | No | Project | What it does | Status |
 |---|---|---|---|
-| 01 | Netraksha | AI fake-identity & document screening. | SIH 2026 ↗ |
-| 02 | URL Scanner | Scores a link for phishing risk and traces its hosting IP. | LIVE ↗ / GITHUB ↗ |
-| 03 | NexVault | Secure vault for notes and credentials. | WEB APP ↗ |
-| 04 | Humanize AI | Turns AI text into natural writing. | LIVE ↗ / GITHUB ↗ |
-| 05 | Assembly | Multi-agent AI workspace that cross-examines models for cited answers. | LIVE ↗ / GITHUB ↗ |
+| 01 | URL Scanner | Scores a link for phishing risk and traces its hosting IP. | LIVE ↗ / GITHUB ↗ |
+| 02 | NexVault | Secure vault for notes and credentials. | WEB APP ↗ |
+| 03 | Humanize AI | Turns AI text into natural writing. | LIVE ↗ / GITHUB ↗ |
+| 04 | Assembly | Multi-agent AI workspace that cross-examines models for cited answers. | LIVE ↗ / GITHUB ↗ |
 
-**Excluded:** ALTRON Password Inspector and Website Security Copilot. Row 05 carries the `CONTRIBUTOR` tag and the disclosure line under the ledger.
+**Excluded:** ALTRON Password Inspector and Website Security Copilot. Row 04 carries the `CONTRIBUTOR` tag and the disclosure line under the ledger.
 
 ### Certificates
 1. **Thiranex internship certificate** (ID `THX-AUG0426-563`): first and main.
@@ -227,7 +226,7 @@ Every page except Contact ends in the footer; Home's footer repeats the same rou
 
 ### 6.1 Home (`index.html`) — pine hero + sand sheet
 1. **Hero (one screen):** described in 3 "Home hero". Below 1024 it stacks: copy first, then the portrait card (max 470px) with the stats panel; mobile spacing is 24/28px with a 40px row gap so the hero still fits a 390 × 844 screen.
-2. **Selected work:** animated section rule, mono label `SELECTED WORK`, heading *Built to be checked, not trusted.*, one intro line, then the showcase — **UniBridge** as the full-width lead card (a screenshot of its landing page on the dark plate, with the mono index, the `UB` monogram and the category line kept around it; body right) and **Netraksha** and **URL Scanner** beneath it. **URL Scanner** carries a screenshot of its Sentinel ML page in the same framed treatment; **Netraksha** keeps its typographic plate (index, `NK` monogram, category) with no imagery, because no screenshot of that build is published. Plates grow to fill a stretched card, so a row of cards keeps one bottom edge. Each card carries a mono category line with a clay status dot, the project title, its description as written on the Work page, the technology line where one is documented (UniBridge only), and real actions (Live demo, GitHub, View project). Below the grid, a **Full archive ↗** button to Work.
+2. **Selected work:** animated section rule, mono label `SELECTED WORK`, heading *Built to be checked, not trusted.*, one intro line, then the showcase — **UniBridge** as the full-width lead card (a screenshot of its landing page on the dark plate, with the mono index, the `UB` monogram and the category line kept around it; body right) and **NexVault** and **URL Scanner** beneath it. **URL Scanner** carries a screenshot of its Sentinel ML page in the same framed treatment; **NexVault** keeps its typographic plate (index, `NV` monogram, category) with no imagery, because no screenshot of that build is published. Plates grow to fill a stretched card, so a row of cards keeps one bottom edge. Each card carries a mono category line with a clay status dot, the project title, its description as written on the Work page, the technology line where one is documented (UniBridge only), and real actions (Live demo, GitHub, View project). Below the grid, a **Full archive ↗** button to Work.
 3. **Certificate portion** (the only entry point to certificates): a centred header on the sand sheet (label `CERTIFICATES`, heading *Credentials, verified.*, one line, mono `6 credentials on file · PDFs verified`) over a **floating gallery**: a pine stage holding six cream cards, built by `assets/certificates.js` from one data list. The cards overlap around a straight centre card (the Thiranex internship), each with its own rotation, width, float animation and depth. A card shows the number, category pill, icon, title, issuer, date and a **View certificate** button; nothing loads until that button is pressed. Selecting a card brings it forward, straightens it, dims the rest, adds the cream spotlight and reveals the full record, **Download** and **Back**. The viewer (site.js) shows the PDF and offers Download and Open in new tab. On a phone the deck stays compact and only the front card carries its button and record.
 4. **About / Contact pair:** two `--pine-2` panels, each a label, heading, one line and a clay link.
 5. **Footer.**
@@ -235,7 +234,7 @@ Every page except Contact ends in the footer; Home's footer repeats the same rou
 ### 6.2 Work (`projects.html`) — brutalist
 1. Black nav band (99px), then the title **WORK** (Arial 700, 120px).
 2. Featured panel: UniBridge (1px `--black` border on `--stone`), chips, solid + ghost buttons.
-3. Ledger with the black header strip, hover row, and rows Netraksha, URL Scanner, NexVault, Humanize AI and Assembly (with a `CONTRIBUTOR` tag and the disclosure line below the ledger).
+3. Ledger with the black header strip, hover row, and rows URL Scanner, NexVault, Humanize AI and Assembly (with a `CONTRIBUTOR` tag and the disclosure line below the ledger).
 4. **Footer.**
 
 ### 6.3 About (`about.html`) — brutalist
@@ -249,9 +248,9 @@ Order: hero, marquee strip, profile and record, **skills matrix**, **technical s
 
      | | Title | Line | Chips | Used in |
      |---|---|---|---|---|
-     | 01 | Security | Find, test and explain risk. | Threat detection, Password audit, Network recon, Phishing analysis, URL scanning, Access control | Netraksha · URL Scanner · NexVault · UniBridge |
+     | 01 | Security | Find, test and explain risk. | Threat detection, Password audit, Network recon, Phishing analysis, URL scanning, Access control | NexVault · URL Scanner · UniBridge |
      | 02 | Web & UI | Interfaces that look sharp and stay safe. | HTML5, CSS3, JavaScript, TypeScript, Responsive UI, Accessibility | UniBridge · NexVault · Humanize AI |
-     | 03 | AI & Automation | Small tools that think for you. | Python, Prompt design, ML basics, Text analysis, Multi-agent, Automation | Netraksha · Humanize AI · Assembly |
+     | 03 | AI & Automation | Small tools that think for you. | Python, Prompt design, ML basics, Text analysis, Multi-agent, Automation | NexVault · Humanize AI · Assembly |
 
    - `USED IN` builds link to their row on the Work page (the featured UniBridge article or a ledger row); the readout capsules link the same way.
 
@@ -428,7 +427,7 @@ assets/Thiranex_Certificate_Arka_Patra_THX-AUG0426-563.pdf
 - [ ] Home certificate portion shows Thiranex then Deloitte in the editorial cards, with a View all certificates button and no preview images
 - [ ] Home certificate viewer opens on demand, uses the dark chrome, and requests no PDF before a card is pressed
 - [ ] Certificates page order: Thiranex, Deloitte, then the vault
-- [ ] Work page: UniBridge featured; ledger rows Netraksha, URL Scanner, NexVault, Humanize AI, Assembly; no ALTRON Password Inspector or Website Security Copilot
+- [ ] Work page: UniBridge featured; ledger rows URL Scanner, NexVault, Humanize AI, Assembly; no ALTRON Password Inspector or Website Security Copilot
 - [ ] About page: matrix (three columns, readout bar, keyboard-selectable chips) and all six technical groups
 - [ ] Footer present on Home, Work, About, Certificates; absent on Contact; Back to top returns to the hero
 - [ ] Marquee strip is static; reduced motion verified

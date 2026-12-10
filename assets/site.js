@@ -189,8 +189,11 @@
     var introRevealed = false;
     var introCleaned = false;
     var introReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    /* The bar is deliberately left out of this list. The curtain is a visual
+       surface, never a click trap: navigation must stay live for the whole
+       two seconds it plays, otherwise the first taps on About / Projects /
+       Contact are discarded and the visitor has to click again. */
     var introInert = [
-      document.querySelector('.site-head'),
       document.querySelector('main'),
       document.querySelector('.site-footer'),
       document.querySelector('.skip-link')
@@ -275,6 +278,29 @@
       if (event.key === 'Escape' && !introRevealed) introReveal(true);
     });
 
+    /* Any interaction lifts the curtain at once, and the interaction itself is
+       never cancelled: a click on a navigation link is allowed to finish its
+       navigation while the intro gets out of the way. Passive visitors still
+       see the full sequence. */
+    function introInterrupt(event) {
+      if (introRevealed) return;
+      if (event && event.target && event.target.closest && event.target.closest('#introSkip')) return;
+      introReveal(true);
+    }
+
+    /* A click, not a pointerdown: the click's target has already been decided,
+       so revealing here can never arm a button the visitor did not mean to
+       press. */
+    document.addEventListener('click', introInterrupt, { capture: true });
+    document.addEventListener('keydown', introInterrupt, { capture: true });
+
+    /* Background tabs throttle timers to roughly once a minute. Returning to
+       the tab must not find the curtain still hanging, so the reveal is
+       triggered directly the moment the page is visible again. */
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && !introRevealed) introReveal(true);
+    });
+
     function introMotionChanged() {
       if (introReduced.matches) introReveal(true);
     }
@@ -313,6 +339,14 @@
         toggle.focus();
       }
     });
+
+    /* Rotating a phone or widening a window turns the desktop bar back on at
+       1024px (the cinematic breakpoint). Closing the sheet here stops an
+       orphaned overlay from sitting above the page and swallowing the first
+       click. */
+    window.addEventListener('resize', function () {
+      if (head.classList.contains('is-open') && window.innerWidth >= 1024) setMenu(false);
+    }, { passive: true });
 
     /* Following an in-page chapter link leaves the menu open otherwise.
        Defer closing until the current click dispatch finishes so mobile
@@ -634,7 +668,6 @@
      to them. Everything else is plain text. */
   var builds = {
     unibridge: { title: 'UniBridge', href: 'projects.html#project-unibridge' },
-    netraksha: { title: 'Netraksha', href: 'projects.html#project-netraksha' },
     nexvault: { title: 'NexVault', href: 'projects.html#project-nexvault' },
     humanize: { title: 'Humanize AI', href: 'projects.html#project-humanize' },
     urlScanner: { title: 'URL Scanner', href: 'projects.html#project-url-scanner' },
@@ -644,11 +677,11 @@
   /* Which builds each skill chip points at. A chip with no entry falls back to
      its column's USED IN builds (the data-used attribute). */
   var skillBuilds = {
-    'Threat detection': ['netraksha', 'urlScanner'],
+    'Threat detection': ['nexvault', 'urlScanner'],
     'Password audit': ['unibridge', 'nexvault'],
-    'Network recon': ['urlScanner', 'netraksha'],
-    'Phishing analysis': ['netraksha', 'urlScanner'],
-    'URL scanning': ['urlScanner', 'netraksha'],
+    'Network recon': ['urlScanner', 'nexvault'],
+    'Phishing analysis': ['nexvault', 'urlScanner'],
+    'URL scanning': ['urlScanner', 'nexvault'],
     'Access control': ['unibridge', 'nexvault'],
 
     'HTML5': ['unibridge', 'nexvault'],
@@ -658,12 +691,12 @@
     'Responsive UI': ['unibridge', 'nexvault'],
     'Accessibility': ['unibridge', 'nexvault'],
 
-    'Python': ['netraksha', 'humanize'],
+    'Python': ['nexvault', 'humanize'],
     'Prompt design': ['humanize', 'assembly'],
-    'ML basics': ['netraksha'],
-    'Text analysis': ['humanize', 'netraksha'],
+    'ML basics': ['humanize'],
+    'Text analysis': ['humanize', 'nexvault'],
     'Multi-agent': ['assembly'],
-    'Automation': ['assembly', 'netraksha']
+    'Automation': ['assembly', 'nexvault']
   };
 
   var DEFAULT_NAME = 'Awaiting input';
@@ -970,7 +1003,17 @@
       var url;
       try { url = new URL(href, window.location.href); } catch (error) { return false; }
       if (url.origin !== window.location.origin) return false;
-      if (url.pathname === window.location.pathname && url.hash) return false;
+
+      /* A link that points at the page already on screen is not a page
+         transition. Fading the document out before a plain reload (the active
+         navigation item, "Home" while on the home page) blanks the interface
+         for no reason and reads as a dead click, so leave it alone. */
+      function barePath(path) {
+        return path.replace(/\/index\.html$/, '/');
+      }
+
+      if (barePath(url.pathname) === barePath(window.location.pathname) &&
+          url.search === window.location.search) return false;
 
       return true;
     }
@@ -1000,6 +1043,15 @@
     /* Returning through the back/forward cache must never land on a faded
        page. */
     on(window, 'pageshow', function () {
+      root.classList.remove('is-page-leaving');
+      leaving = false;
+    });
+
+    /* A navigation can be cancelled (offline, a refused download, a gesture the
+       browser drops). Coming back to a visible tab must never leave the faded
+       document in place, so the state is cleared on the way back too. */
+    on(document, 'visibilitychange', function () {
+      if (document.hidden) return;
       root.classList.remove('is-page-leaving');
       leaving = false;
     });

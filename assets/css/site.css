@@ -1668,6 +1668,10 @@ html.intro-play .intro {
   color: var(--on-dark);
   isolation: isolate;
   touch-action: none;
+  /* The curtain is decorative. It must never receive the pointer itself:
+     navigation stays live underneath for the whole sequence, so the first
+     click is obeyed instead of being swallowed by an animation layer. */
+  pointer-events: none;
 }
 
 /* A single soft light source, well under the threshold of decoration. */
@@ -1778,6 +1782,7 @@ html.intro-play .intro {
   top: clamp(18px, 3vw, 30px);
   right: clamp(20px, 5vw, 65px);
   z-index: 3;
+  pointer-events: auto;
   padding: 10px 0;
   border: 0;
   background: none;
@@ -2250,6 +2255,16 @@ html.motion-fallback [data-reveal].is-revealed {
   animation: none !important;
   pointer-events: auto !important;
 }
+
+/* If the interaction script never arrives, the failsafe class also lifts the
+   opening curtain. A purely visual intro must never hold the site hostage. */
+html.motion-fallback.intro-play {
+  overflow: auto;
+  padding-right: 0;
+  background: transparent;
+}
+
+html.motion-fallback .intro { display: none !important; }
 
 @media (prefers-reduced-motion: reduce) {
   html.motion-ready [data-reveal],

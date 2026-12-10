@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Projects — Arka Patra</title>
-<meta name="description" content="Projects by Arka Patra — UniBridge, Netraksha, URL Scanner, NexVault, Humanize AI and Assembly, with case studies for the three featured builds.">
+<meta name="description" content="Projects by Arka Patra — UniBridge, URL Scanner, NexVault, Humanize AI and Assembly, with case studies for the three featured builds.">
 <meta name="theme-color" content="#0F2A22">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script>
@@ -22,7 +22,7 @@
   } catch (error) {}
 })();
 </script>
-<link rel="stylesheet" href="assets/css/site.css?v=38">
+<link rel="stylesheet" href="assets/css/site.css?v=39">
 <link rel="stylesheet" href="assets/css/cinematic.css?v=14">
 </head>
 <body class="page-brutal page-cinematic" id="top">
@@ -121,15 +121,8 @@
 
         <div class="ledger__rows">
 
-          <div class="ledger__row" id="project-netraksha">
-            <span class="ledger__no">01</span>
-            <span class="ledger__project">Netraksha</span>
-            <span class="ledger__what">AI fake-identity &amp; document screening.</span>
-            <span class="ledger__status">SIH 2026 <span aria-hidden="true">↗</span></span>
-          </div>
-
           <div class="ledger__row" id="project-url-scanner">
-            <span class="ledger__no">02</span>
+            <span class="ledger__no">01</span>
             <span class="ledger__project">URL Scanner</span>
             <span class="ledger__what">Scores a link for phishing risk and traces its hosting IP.</span>
             <span class="ledger__status ledger__status--stack">
@@ -139,14 +132,14 @@
           </div>
 
           <a class="ledger__row" id="project-nexvault" href="https://secure-vault-system.onrender.com/" target="_blank" rel="noopener">
-            <span class="ledger__no">03</span>
+            <span class="ledger__no">02</span>
             <span class="ledger__project">NexVault</span>
             <span class="ledger__what">Secure vault for notes and credentials.</span>
             <span class="ledger__status">Web app <span aria-hidden="true">↗</span></span>
           </a>
 
           <div class="ledger__row" id="project-humanize">
-            <span class="ledger__no">04</span>
+            <span class="ledger__no">03</span>
             <span class="ledger__project">Humanize AI</span>
             <span class="ledger__what">Turns AI text into natural writing.</span>
             <span class="ledger__status ledger__status--stack">
@@ -156,7 +149,7 @@
           </div>
 
           <div class="ledger__row" id="project-assembly">
-            <span class="ledger__no">05</span>
+            <span class="ledger__no">04</span>
             <span class="ledger__project">Assembly <span class="ledger__tag">Contributor</span></span>
             <span class="ledger__what">Multi-agent AI workspace that cross-examines models for cited answers.</span>
             <span class="ledger__status ledger__status--stack">
@@ -189,8 +182,8 @@
           <button class="studies__tab" id="study-tab-url-scanner" type="button" role="tab" aria-selected="false" aria-controls="study-url-scanner" tabindex="-1">
             <span class="studies__tab-no">02</span> URL Scanner
           </button>
-          <button class="studies__tab" id="study-tab-netraksha" type="button" role="tab" aria-selected="false" aria-controls="study-netraksha" tabindex="-1">
-            <span class="studies__tab-no">03</span> Netraksha
+          <button class="studies__tab" id="study-tab-nexvault" type="button" role="tab" aria-selected="false" aria-controls="study-nexvault" tabindex="-1">
+            <span class="studies__tab-no">03</span> NexVault
           </button>
         </div>
 
@@ -356,71 +349,75 @@
           </div>
         </div>
 
-        <div class="studies__panel" id="study-netraksha" role="tabpanel" aria-labelledby="study-tab-netraksha" tabindex="0" hidden>
+        <div class="studies__panel" id="study-nexvault" role="tabpanel" aria-labelledby="study-tab-nexvault" tabindex="0" hidden>
           <div class="studies__copy">
             <p class="label studies__label">Overview</p>
-            <p>AI fake-identity and document screening, built for Smart India Hackathon 2026.</p>
+            <p>A web app that keeps notes and credentials in one locked vault, behind a login, instead of spread across files, chats and browser storage.</p>
 
             <p class="label studies__label">Problem</p>
-            <p>Fake identities and altered documents are cheap to produce and slow to check by hand, and a reviewer under time pressure sees a clean PDF rather than the questions worth asking about it.</p>
+            <p>Notes and passwords end up in plain files and browser storage, each with its own copy and no clear record of who can open it. One vault with one door gives that data a single home.</p>
 
             <p class="label studies__label">Solution</p>
-            <p>An AI-assisted screening pass over identity claims and submitted documents, so a reviewer is pointed at the parts that do not add up instead of reading every page cold.</p>
+            <ul class="studies__points">
+              <li>One vault for notes and credentials, reached through a login.</li>
+              <li>Records kept on the server, not in the page.</li>
+              <li>Live as a deployed web app.</li>
+            </ul>
 
             <p class="label studies__label">Technology stack</p>
             <div class="studies__stack chip-row">
-              <span class="chip">Applied AI</span>
-              <span class="chip">Document screening</span>
-              <span class="chip">SIH 2026</span>
+              <span class="chip">Web app</span>
+              <span class="chip">Login and sessions</span>
+              <span class="chip">Hosted on Render</span>
             </div>
 
             <p class="label studies__label">My contribution</p>
-            <p>Built for Smart India Hackathon 2026 as part of the Netraksha entry; the build is not publicly deployed, so no demo or source link is published on this site.</p>
+            <p>Interface, login flow and the vault storage behind them. The build runs live, so the working app is the reference rather than a mock-up.</p>
 
             <p class="label studies__label">Challenges</p>
-            <p>Adversarial ML — how the screener behaves when the document in front of it was written to fool it. That question is still being studied, and it is now one of the notes on the About page.</p>
+            <p>A credential store is only as good as its door. The login, the session that follows it and the storage underneath each have to be checked rather than assumed, and that is the part still being hardened.</p>
 
             <div class="studies__actions">
-              <a class="btn btn--ghost btn--sm" href="about.html#exploring">Related notes <span aria-hidden="true">↗</span></a>
+              <a class="btn btn--solid btn--sm" href="https://secure-vault-system.onrender.com/" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
             </div>
           </div>
 
           <div>
             <figure class="arch" data-arch>
               <div class="arch__head">
-                <p class="arch__title">Screening concept</p>
+                <p class="arch__title">Vault layers</p>
                 <p class="arch__hint">Select a stage</p>
               </div>
               <div class="arch__stage">
                 <button class="arch__node" type="button" aria-pressed="true"
-                  data-arch-node data-arch-name="Submission"
-                  data-arch-desc="An identity claim and its supporting document arrive for review.">
-                  <b>Submission</b><span>Identity + document</span>
+                  data-arch-node data-arch-name="Login"
+                  data-arch-desc="A visitor signs in before any record is shown.">
+                  <b>Login</b><span>One door</span>
                 </button>
                 <span class="arch__flow" aria-hidden="true">↓</span>
                 <button class="arch__node" type="button" aria-pressed="false"
-                  data-arch-node data-arch-name="Signals"
-                  data-arch-desc="The document and the claim are read together for inconsistencies worth flagging.">
-                  <b>Signals</b><span>Cross-checks</span>
+                  data-arch-node data-arch-name="Session"
+                  data-arch-desc="The signed-in session carries the identity, so pages never trust the browser alone.">
+                  <b>Session</b><span>Who is asking</span>
                 </button>
                 <span class="arch__flow" aria-hidden="true">↓</span>
                 <button class="arch__node" type="button" aria-pressed="false"
-                  data-arch-node data-arch-name="AI screening"
-                  data-arch-desc="An AI-assisted pass ranks the suspicious parts instead of replacing the reviewer.">
-                  <b>AI screening</b><span>Applied AI</span>
+                  data-arch-node data-arch-name="Vault store"
+                  data-arch-desc="Notes and credentials sit in one store on the server rather than in the page.">
+                  <b>Vault store</b><span>Notes + credentials</span>
                 </button>
                 <span class="arch__flow" aria-hidden="true">↓</span>
                 <button class="arch__node" type="button" aria-pressed="false"
-                  data-arch-node data-arch-name="Reviewer"
-                  data-arch-desc="A human makes the call, with the flagged evidence in front of them.">
-                  <b>Reviewer</b><span>Human decision</span>
+                  data-arch-node data-arch-name="Record"
+                  data-arch-desc="A single vault record opens for reading or editing, and closes with the session.">
+                  <b>Record</b><span>Read or edit</span>
                 </button>
               </div>
-              <p class="arch__readout"><b data-arch-name-out>Submission</b><span data-arch-body>An identity claim and its supporting document arrive for review.</span></p>
+              <p class="arch__readout"><b data-arch-name-out>Login</b><span data-arch-body>A visitor signs in before any record is shown.</span></p>
             </figure>
 
             <div class="cine-study__shot" style="padding:22px">
-              <p class="cine-lede" style="max-width:none">No screenshot of Netraksha is published — the build is not publicly deployed, so this case study stays with what is documented rather than showing invented screens.</p>
+              <p class="cine-lede" style="max-width:none">No screenshot of NexVault is published on this site — open the live app to see the vault running.</p>
             </div>
           </div>
         </div>
@@ -480,6 +477,6 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=24" defer></script>
+<script src="assets/site.js?v=25" defer></script>
 </body>
 </html>
