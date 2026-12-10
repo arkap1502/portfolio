@@ -1,339 +1,355 @@
 /* ============================================================================
-   Certificates — Living Certificate Archive controller
+   Certificates — floating gallery controller
    ----------------------------------------------------------------------------
    Loaded by index.html only, after site.js.
 
-   Scope is exactly two nodes: #certificates (chapter 05) and #certViewer (that
-   chapter's document dialog).
+   Scope is exactly two nodes: #certificates (chapter 05) and the shared
+   #certViewer dialog. What this file does:
 
-   What this file drives:
-   - the chapter's entrance, via `.certificate-entered`
-   - each card's clipped unfold, its row-staggered delay and its number count
-   - the archive metadata line inside each card's foot
-   - the viewer's hinge point, its loading hairline and image documents
+   - builds every floating card from the data below (no card markup in the HTML)
+   - selects a card: it comes forward, straightens and reveals its record
+   - keeps the PDF hidden until View certificate is pressed, then lets site.js
+     open the shared viewer (which loads the document on demand)
+   - adds the viewer's download link and its loading hairline
 
-   It never opens or closes the viewer, never loads a document early and never
-   touches the shared reveal, scroll, theme or any other chapter. Without this
-   script the chapter renders exactly as it does today.
+   It never touches the shared reveal, scroll, theme or any other chapter.
    ========================================================================== */
 (function () {
   'use strict';
 
   var section = document.getElementById('certificates');
-  if (!section) return;
+  var stage = document.getElementById('certGallery');
+  if (!section || !stage) return;
 
+  var viewer = document.getElementById('certViewer');
+  var statusOut = stage.querySelector('[data-cert-status]');
   var motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var cards = Array.prototype.slice.call(section.querySelectorAll('.certificate-card'));
-  var list = section.querySelector('.cert-editorial__list');
+  var hoverQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
 
-  var observers = [];
-  var timers = [];
-  var frames = [];
-  var active = false;
+  /* ---------------------------------------------------------------- data -- */
 
-  function clearFrames() {
-    for (var i = 0; i < frames.length; i += 1) window.cancelAnimationFrame(frames[i]);
-    frames.length = 0;
+  var ICONS = {
+    shield: '<path d="M12 3 5 6v5.5c0 4.3 2.9 7.3 7 9.5 4.1-2.2 7-5.2 7-9.5V6l-7-3Z"/><path d="m9 12 2 2 4-4"/>',
+    briefcase: '<rect x="3" y="7.5" width="18" height="12.5"/><path d="M8.5 7.5V5h7v2.5"/><path d="M3 12.5h18"/>',
+    spark: '<path d="M12 3.5v3.6"/><path d="M12 16.9v3.6"/><path d="M3.5 12h3.6"/><path d="M16.9 12h3.6"/><path d="m6 6 2.5 2.5"/><path d="m15.5 15.5 2.5 2.5"/><path d="m18 6-2.5 2.5"/><path d="m8.5 15.5-2.5 2.5"/>',
+    cap: '<path d="m3 9 9-4 9 4-9 4-9-4Z"/><path d="M7 11v4.6c2.8 1.6 7.2 1.6 10 0V11"/>'
+  };
+
+  var CERTIFICATES = [
+    {
+      no: '01',
+      title: 'Thiranex Cyber Security Internship',
+      issuer: 'Thiranex Skill Development & Future Tech',
+      date: '04 Aug — 03 Sept 2026',
+      ref: 'ID THX-AUG0426-563',
+      category: 'Cybersecurity',
+      icon: 'shield',
+      desc: 'Certificate of achievement for successfully completing a Cyber Security internship.',
+      pdf: 'assets/Thiranex_Certificate_Arka_Patra_THX-AUG0426-563.pdf',
+      download: 'Thiranex-Certificate-Arka-Patra.pdf'
+    },
+    {
+      no: '02',
+      title: 'Deloitte Cyber Job Simulation',
+      issuer: 'Deloitte · Forage',
+      date: 'Jun — Jul 2026',
+      ref: 'Cyber job simulation',
+      category: 'Cybersecurity',
+      icon: 'shield',
+      desc: 'Security analysis, threat response and the way a consulting cyber team handles an incident.',
+      pdf: 'assets/cert-deloitte-cyber.pdf',
+      download: 'Deloitte-Cyber-Job-Simulation-Arka-Patra.pdf'
+    },
+    {
+      no: '03',
+      title: 'Partnering with AI in the Workplace',
+      issuer: 'Datacom',
+      date: 'Jul 2026',
+      ref: 'Applied AI simulation',
+      category: 'Professional Development',
+      icon: 'spark',
+      desc: 'Applied AI simulation on working alongside models without handing them the judgement.',
+      pdf: 'assets/cert-datacom-ai-workplace.pdf',
+      download: 'Datacom-AI-Workplace-Arka-Patra.pdf'
+    },
+    {
+      no: '04',
+      title: 'Career Readiness Job Simulation',
+      issuer: 'National Urban League',
+      date: 'Jul 2026',
+      ref: 'Professional skills',
+      category: 'Professional Development',
+      icon: 'briefcase',
+      desc: 'Professional skills for the first role — communication, structure and follow-through.',
+      pdf: 'assets/cert-nul-career-readiness.pdf',
+      download: 'National-Urban-League-Career-Readiness-Arka-Patra.pdf'
+    },
+    {
+      no: '05',
+      title: 'Interview Success Job Simulation',
+      issuer: 'BCLP',
+      date: 'Jul 2026',
+      ref: 'Client interview practice',
+      category: 'Professional Development',
+      icon: 'briefcase',
+      desc: 'Client interview practice with a professional-services team.',
+      pdf: 'assets/cert-bclp-interview-success.pdf',
+      download: 'BCLP-Interview-Success-Arka-Patra.pdf'
+    },
+    {
+      no: '06',
+      title: 'Malware Analysis & Cyber Forensics Training',
+      issuer: 'MiraTech Solutions',
+      date: '27 Jul — 07 Aug 2026',
+      ref: '30 hours · GNIT, JIS Group',
+      category: 'Training',
+      icon: 'cap',
+      desc: '30 hours on malware analysis techniques and cyber forensics for Arka Patra.',
+      pdf: 'assets/cert-miratech-training.pdf',
+      download: 'MiraTech-Training-Certificate-Arka-Patra.pdf'
+    }
+  ];
+
+  /* -------------------------------------------------------------- build -- */
+
+  function escapeText(value) {
+    return String(value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
   }
 
-  function clearTimers() {
-    for (var i = 0; i < timers.length; i += 1) window.clearTimeout(timers[i]);
-    timers.length = 0;
+  function iconMarkup(name) {
+    return '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" ' +
+      'stroke-width="1.4" focusable="false" aria-hidden="true">' + (ICONS[name] || ICONS.shield) + '</svg>';
   }
 
-  /* ------------------------------------------------------------ teardown -- */
+  function cardMarkup(item, index) {
+    var dur = 8.4 + (index % 3) * 1.4;
+    var delay = (index * -1.6).toFixed(1);
+    var meta = escapeText(item.date + ' · ' + item.ref);
+    var title = escapeText(item.title);
 
-  /* Returns the chapter to the untouched resting state: every node keeps the
-     content, classes and geometry it shipped with. */
-  function stop() {
-    if (!active) return;
-    active = false;
+    return '<article class="cert-card certificate-card" data-slot="' + (index + 1) + '" ' +
+      'style="--dur: ' + dur.toFixed(1) + 's; --delay: ' + delay + 's" ' +
+      'aria-labelledby="certName' + index + '">' +
+        '<div class="cert-card__float">' +
+          '<div class="cert-card__sheet">' +
+            '<button class="cert-card__select" type="button" aria-expanded="false" ' +
+              'aria-controls="certMore' + index + '">' +
+              '<span class="visually-hidden">Show details for ' + title + '</span>' +
+            '</button>' +
+            '<div class="cert-card__ident">' +
+              '<span class="cert-card__no">' + item.no + '</span>' +
+              '<span class="cert-card__cat">' + escapeText(item.category) + '</span>' +
+            '</div>' +
+            '<span class="cert-card__mark" aria-hidden="true">' + iconMarkup(item.icon) + '</span>' +
+            '<h3 class="cert-card__name" id="certName' + index + '">' + title + '</h3>' +
+            '<p class="cert-card__issuer">' + escapeText(item.issuer) + '</p>' +
+            '<p class="cert-card__date">' + escapeText(item.date) + ' · ' + escapeText(item.ref) + '</p>' +
+            '<div class="cert-card__more" id="certMore' + index + '">' +
+              '<p class="cert-card__desc">' + escapeText(item.desc) + '</p>' +
+              '<div class="cert-card__actions">' +
+                '<a class="cert-card__download" href="' + item.pdf + '" download="' + item.download + '">' +
+                  'Download <span aria-hidden="true">↓</span>' +
+                '</a>' +
+                '<button class="cert-card__close" type="button" data-cert-close>Back <span aria-hidden="true">✕</span></button>' +
+              '</div>' +
+            '</div>' +
+            '<button class="cert-card__view" type="button" data-cert-open ' +
+              'data-cert-no="' + item.no + '" ' +
+              'data-cert-title="' + title + '" ' +
+              'data-cert-issuer="' + escapeText(item.issuer) + '" ' +
+              'data-cert-meta="' + meta + '" ' +
+              'data-cert-src="' + item.pdf + '" ' +
+              'data-cert-download="' + item.download + '">' +
+              'View certificate <span aria-hidden="true">↗</span>' +
+            '</button>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+  }
 
-    for (var i = 0; i < observers.length; i += 1) observers[i].disconnect();
-    observers.length = 0;
-    clearFrames();
-    clearTimers();
+  stage.insertAdjacentHTML('beforeend', CERTIFICATES.map(cardMarkup).join(''));
 
-    section.classList.remove('certificate-motion', 'certificate-entered');
+  var cards = Array.prototype.slice.call(stage.querySelectorAll('.cert-card')).map(function (el, index) {
+    return {
+      el: el,
+      index: index,
+      data: CERTIFICATES[index],
+      select: el.querySelector('.cert-card__select')
+    };
+  });
 
-    for (var c = 0; c < cards.length; c += 1) {
-      cards[c].classList.remove('is-in', 'is-sending');
-      cards[c].style.removeProperty('--cert-delay');
+  var current = -1;
 
-      var number = cards[c].querySelector('.cert-editorial__no');
-      if (number && number.hasAttribute('data-cert-label')) {
-        number.textContent = number.getAttribute('data-cert-label');
-      }
+  /* --------------------------------------------------------- selection -- */
 
-      var frame = cards[c].querySelector('.cert-editorial__frame');
-      if (frame && frame.parentNode) frame.parentNode.removeChild(frame);
+  function setStatus(text) {
+    if (statusOut) statusOut.textContent = text;
+  }
+
+  function activate(index) {
+    if (index < 0 || index >= cards.length || index === current) return;
+
+    if (current > -1) {
+      cards[current].el.classList.remove('is-active');
+      cards[current].select.setAttribute('aria-expanded', 'false');
     }
 
-    if (list) list.classList.remove('cert-grid-lined');
+    current = index;
+    cards[index].el.classList.add('is-active');
+    cards[index].select.setAttribute('aria-expanded', 'true');
+    stage.classList.add('is-focused');
+    setStatus(cards[index].data.title + ' — ' + cards[index].data.issuer + '. Back returns the card.');
   }
 
-  /* --------------------------------------------------------------- typing -- */
+  function deactivate(returnFocus) {
+    if (current < 0) return;
 
-  /* Cards that share a row unfold together, left to right, so the archive
-     fills like a document being opened rather than a list fading in. */
-  function rowIndex(card) {
-    var top = Math.round(card.getBoundingClientRect().top);
-    var index = 0;
+    var card = cards[current];
+    card.el.classList.remove('is-active');
+    card.select.setAttribute('aria-expanded', 'false');
+    stage.classList.remove('is-focused');
+    current = -1;
+    setStatus('Select a card to bring it forward.');
 
+    if (returnFocus && card.select.focus) card.select.focus({ preventScroll: true });
+  }
+
+  function indexOf(node) {
     for (var i = 0; i < cards.length; i += 1) {
-      if (cards[i] === card) break;
-      if (Math.abs(Math.round(cards[i].getBoundingClientRect().top) - top) < 6) index += 1;
+      if (cards[i].el === node) return i;
     }
-
-    return Math.min(index, 2);
+    return -1;
   }
 
-  function countTo(node, delay) {
-    var label = node.getAttribute('data-cert-label') || node.textContent;
-    var digits = label.length;
-    var target = parseInt(label, 10);
-    if (isNaN(target)) return;
+  stage.addEventListener('click', function (event) {
+    var target = event.target;
+    if (!target || !target.closest) return;
 
-    var startedAt = 0;
-
-    function frame(now) {
-      if (motionQuery.matches) {
-        node.textContent = label;
-        return;
-      }
-
-      if (!startedAt) startedAt = now;
-      var progress = Math.min((now - startedAt) / 520, 1);
-      var eased = 1 - Math.pow(1 - progress, 3);
-
-      node.textContent = String(Math.round(target * eased)).padStart(digits, '0');
-
-      if (progress < 1) frames.push(window.requestAnimationFrame(frame));
-      else node.textContent = label;
+    if (target.closest('[data-cert-close]')) {
+      event.preventDefault();
+      deactivate(true);
+      return;
     }
 
-    timers.push(window.setTimeout(function () {
-      frames.push(window.requestAnimationFrame(frame));
-    }, delay || 0));
-  }
-
-  /* ------------------------------------------------------------- frame ink -- */
-
-  var SVG_NS = 'http://www.w3.org/2000/svg';
-
-  /* One hairline rect per card, drawn on hover. Declared here rather than in
-     the markup so the frame exists only while motion is being driven. */
-  function addFrame(card) {
-    if (card.querySelector('.cert-editorial__frame')) return;
-
-    var svg = document.createElementNS(SVG_NS, 'svg');
-    svg.setAttribute('class', 'cert-editorial__frame');
-    svg.setAttribute('viewBox', '0 0 100 100');
-    svg.setAttribute('preserveAspectRatio', 'none');
-    svg.setAttribute('aria-hidden', 'true');
-    svg.setAttribute('focusable', 'false');
-
-    var rect = document.createElementNS(SVG_NS, 'rect');
-    rect.setAttribute('x', '0.5');
-    rect.setAttribute('y', '0.5');
-    rect.setAttribute('width', '99');
-    rect.setAttribute('height', '99');
-    rect.setAttribute('pathLength', '1');
-
-    svg.appendChild(rect);
-    card.appendChild(svg);
-  }
-
-  /* -------------------------------------------------------------- entrance -- */
-
-  function begin() {
-    if (active) return;
-    if (motionQuery.matches || !('IntersectionObserver' in window)) return;
-
-    for (var c = 0; c < cards.length; c += 1) {
-      var card = cards[c];
-      var number = card.querySelector('.cert-editorial__no');
-
-      if (number) {
-        if (!number.hasAttribute('data-cert-label')) {
-          number.setAttribute('data-cert-label', number.textContent.trim());
-        }
-
-        var live = card.querySelector('.cert-editorial__format-live');
-        if (live) {
-          live.textContent = 'Archive ' + number.getAttribute('data-cert-label') +
-            ' / ' + cards.length + ' · On file';
-        }
-      }
-
-      addFrame(card);
-
-      var paths = card.querySelectorAll('.certificate-icon svg path');
-      for (var p = 0; p < paths.length; p += 1) {
-        if (!paths[p].hasAttribute('pathLength')) paths[p].setAttribute('pathLength', '1');
-      }
+    var open = target.closest('[data-cert-open]');
+    if (open) {
+      /* site.js opens the viewer from these attributes. Selecting the card
+         first keeps the composition tidy when the dialog closes. */
+      var openCard = open.closest('.cert-card');
+      if (openCard) activate(indexOf(openCard));
+      return;
     }
 
-    active = true;
-    section.classList.add('certificate-motion');
+    var select = target.closest('.cert-card__select');
+    if (select) {
+      var card = select.closest('.cert-card');
+      var index = indexOf(card);
+      if (index === current) deactivate(true);
+      else activate(index);
+      return;
+    }
 
-    /* Commit the resting state before anything is allowed to animate, so the
-       first frames of the chapter are never the end state. */
-    void section.offsetWidth;
+    if (target === stage) deactivate(false);
+  });
 
-    var head = section.querySelector('.cert-editorial__head') || section;
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape' || current < 0) return;
+    if (viewer && !viewer.hidden) return;
+    deactivate(true);
+  });
 
-    var enterObserver = new IntersectionObserver(function (entries) {
+  /* ------------------------------------------------------------ tilt -- */
+
+  if (hoverQuery.matches && !motionQuery.matches) {
+    cards.forEach(function (card) {
+      var sheet = card.el.querySelector('.cert-card__sheet');
+
+      card.el.addEventListener('pointermove', function (event) {
+        if (card.index === current) return;
+        var box = sheet.getBoundingClientRect();
+        if (!box.width || !box.height) return;
+
+        var px = (event.clientX - box.left) / box.width - 0.5;
+        var py = (event.clientY - box.top) / box.height - 0.5;
+
+        sheet.style.setProperty('--tilt-y', (px * 9).toFixed(2) + 'deg');
+        sheet.style.setProperty('--tilt-x', (-py * 9).toFixed(2) + 'deg');
+      });
+
+      card.el.addEventListener('pointerleave', function () {
+        sheet.style.removeProperty('--tilt-x');
+        sheet.style.removeProperty('--tilt-y');
+      });
+    });
+  }
+
+  /* ---------------------------------------------------------- entrance -- */
+
+  if ('IntersectionObserver' in window) {
+    var entrance = new IntersectionObserver(function (entries) {
       for (var i = 0; i < entries.length; i += 1) {
         if (!entries[i].isIntersecting) continue;
-        section.classList.add('certificate-entered');
-        enterObserver.disconnect();
+        stage.classList.add('is-entered');
+        entrance.disconnect();
         return;
       }
-    }, { rootMargin: '0px 0px -14% 0px', threshold: 0 });
+    }, { threshold: 0.05, rootMargin: '0px 0px -8% 0px' });
 
-    enterObserver.observe(head);
-    observers.push(enterObserver);
-
-    var revealObserver = new IntersectionObserver(function (entries) {
-      for (var i = 0; i < entries.length; i += 1) {
-        var entry = entries[i];
-        if (!entry.isIntersecting) continue;
-
-        var current = entry.target;
-        revealObserver.unobserve(current);
-
-        var row = rowIndex(current);
-        current.style.setProperty('--cert-delay', row * 110 + 'ms');
-        current.classList.add('is-in');
-
-        if (list) list.classList.add('cert-grid-lined');
-
-        var number = current.querySelector('.cert-editorial__no');
-        if (number) countTo(number, 240 + row * 70);
-      }
-    }, { rootMargin: '0px 0px 2% 0px', threshold: 0.01 });
-
-    for (var r = 0; r < cards.length; r += 1) revealObserver.observe(cards[r]);
-    observers.push(revealObserver);
-
-    function onMotionPreferenceChange() {
-      if (motionQuery.matches) stop();
-    }
-
-    if (motionQuery.addEventListener) motionQuery.addEventListener('change', onMotionPreferenceChange);
-    else if (motionQuery.addListener) motionQuery.addListener(onMotionPreferenceChange);
+    entrance.observe(stage);
+  } else {
+    stage.classList.add('is-entered');
   }
 
-  /* ------------------------------------------------------- document viewer -- */
+  /* ------------------------------------------------------------ viewer -- */
 
-  /* The viewer itself still belongs to site.js: it loads the frame only on
-     demand, traps focus, locks the page and clears the frame on close. This
-     layer only adds the unfold hinge, the loading hairline and image documents,
-     and it resets itself when the dialog hides. */
-  function initViewer() {
-    var viewer = document.getElementById('certViewer');
-    if (!viewer) return;
-
+  /* The dialog itself belongs to site.js. This layer only adds the download
+     target and the loading hairline, and keeps the PDF untouched until the
+     button is pressed. */
+  if (viewer) {
     var frame = viewer.querySelector('[data-cert-viewer-frame]');
-    var image = viewer.querySelector('[data-cert-viewer-image]');
-    var panel = viewer.querySelector('.cert-viewer__panel');
-    var viewerTimers = [];
-    var imagePattern = /\.(?:png|jpe?g|webp|gif|avif|svg)(?:[?#].*)?$/i;
+    var downloadOut = viewer.querySelector('[data-cert-viewer-download]');
+    var loadingTimer = 0;
 
     function clearLoading() {
       viewer.classList.remove('is-loading');
+      window.clearTimeout(loadingTimer);
     }
 
-    if (frame) {
-      frame.addEventListener('load', function () {
-        if (frame.getAttribute('src') && frame.getAttribute('src') !== 'about:blank') clearLoading();
-      });
-    }
-
-    if (image) image.addEventListener('load', clearLoading);
-
-    section.addEventListener('click', function (event) {
+    document.addEventListener('click', function (event) {
       var trigger = event.target && event.target.closest ? event.target.closest('[data-cert-open]') : null;
       if (!trigger) return;
 
       var src = trigger.getAttribute('data-cert-src') || '';
-      var title = trigger.getAttribute('data-cert-title') || 'Certificate';
-      var card = trigger.closest('.certificate-card');
-      var isImage = imagePattern.test(src);
 
-      viewer.classList.add('is-loading');
-      viewerTimers.push(window.setTimeout(clearLoading, 9000));
-
-      if (card) {
-        card.classList.add('is-sending');
-        viewerTimers.push(window.setTimeout(function () {
-          card.classList.remove('is-sending');
-        }, 820));
-      }
-
-      /* Image credentials share the viewer's document slot; the PDF frame is
-         hidden for them and cleared again on close. */
-      if (image) {
-        if (isImage) {
-          image.alt = title + ' — certificate document';
-          image.hidden = false;
-          image.src = src;
-          viewer.setAttribute('data-cert-media', 'image');
-        } else {
-          image.hidden = true;
-          image.removeAttribute('src');
-          viewer.removeAttribute('data-cert-media');
+      if (downloadOut && src) {
+        downloadOut.href = src;
+        if (trigger.getAttribute('data-cert-download')) {
+          downloadOut.setAttribute('download', trigger.getAttribute('data-cert-download'));
         }
       }
 
-      /* Hinge the unfolding sheet near the card that was pressed. The numbers
-         are the viewer's own fixed geometry, so no layout is read here. */
-      if (panel && card) {
-        var vw = window.innerWidth;
-        var vh = window.innerHeight;
-        var pad = Math.min(Math.max(12, vw * 0.03), 40);
-        var panelWidth = Math.min(1120, vw - pad * 2);
-        var panelHeight = Math.min(vh * 0.92, vh * 0.72 + 150);
-        var box = card.getBoundingClientRect();
+      viewer.classList.add('is-loading');
+      window.clearTimeout(loadingTimer);
+      loadingTimer = window.setTimeout(clearLoading, 9000);
+    }, true);
 
-        var x = ((box.left + box.width / 2) - (vw - panelWidth) / 2) / panelWidth * 100;
-        var y = 50 + ((box.top + box.height / 2) - vh / 2) / panelHeight * 100;
+    if (frame) {
+      frame.addEventListener('load', function () {
+        var src = frame.getAttribute('src');
+        if (src && src !== 'about:blank') clearLoading();
+      });
+    }
 
-        x = Math.min(92, Math.max(8, x));
-        y = Math.min(88, Math.max(6, y));
+    if ('MutationObserver' in window) {
+      new MutationObserver(function () {
+        if (viewer.hidden) clearLoading();
+      }).observe(viewer, { attributes: true, attributeFilter: ['hidden'] });
+    }
 
-        panel.style.transformOrigin = x.toFixed(2) + '% ' + y.toFixed(2) + '%';
-      }
-    }, false);
-
-    var hideObserver = new MutationObserver(function () {
-      if (!viewer.hidden) return;
-
-      clearLoading();
-      for (var i = 0; i < viewerTimers.length; i += 1) window.clearTimeout(viewerTimers[i]);
-      viewerTimers.length = 0;
-
-      if (image) {
-        image.hidden = true;
-        image.removeAttribute('src');
-        image.removeAttribute('alt');
-      }
-
-      viewer.removeAttribute('data-cert-media');
-      if (panel) panel.style.removeProperty('transform-origin');
-    });
-
-    hideObserver.observe(viewer, { attributes: true, attributeFilter: ['hidden'] });
-
-    window.addEventListener('pagehide', function () {
-      hideObserver.disconnect();
-      for (var i = 0; i < viewerTimers.length; i += 1) window.clearTimeout(viewerTimers[i]);
-      viewerTimers.length = 0;
-    }, { once: true });
+    window.addEventListener('pagehide', clearLoading, { once: true });
   }
-
-  initViewer();
-  begin();
-  window.addEventListener('pagehide', stop, { once: true });
 }());

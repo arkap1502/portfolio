@@ -228,7 +228,7 @@ Every page except Contact ends in the footer; Home's footer repeats the same rou
 ### 6.1 Home (`index.html`) — pine hero + sand sheet
 1. **Hero (one screen):** described in 3 "Home hero". Below 1024 it stacks: copy first, then the portrait card (max 470px) with the stats panel; mobile spacing is 24/28px with a 40px row gap so the hero still fits a 390 × 844 screen.
 2. **Selected work:** animated section rule, mono label `SELECTED WORK`, heading *Built to be checked, not trusted.*, one intro line, then the showcase — **UniBridge** as the full-width lead card (a screenshot of its landing page on the dark plate, with the mono index, the `UB` monogram and the category line kept around it; body right) and **Netraksha** and **URL Scanner** beneath it. **URL Scanner** carries a screenshot of its Sentinel ML page in the same framed treatment; **Netraksha** keeps its typographic plate (index, `NK` monogram, category) with no imagery, because no screenshot of that build is published. Plates grow to fill a stretched card, so a row of cards keeps one bottom edge. Each card carries a mono category line with a clay status dot, the project title, its description as written on the Work page, the technology line where one is documented (UniBridge only), and real actions (Live demo, GitHub, View project). Below the grid, a **Full archive ↗** button to Work.
-3. **Certificate portion** (the only entry point to certificates): an editorial two-column block on the sand sheet. Left: label `CERTIFICATES`, heading *Credentials, verified.*, one line, mono `6 credentials on file · PDFs verified`, solid **View all certificates ↗**. Right: the Thiranex card, then the Deloitte card — no preview images, just issuer, title, date/ID, one line, `PDF · VERIFIED` and a **View certificate** pill that opens the dark in-page viewer. The last card is the MiraTech Solutions training certificate, the only card with a scanned-document preview, plus a **Download** link beside **View certificate**.
+3. **Certificate portion** (the only entry point to certificates): a centred header on the sand sheet (label `CERTIFICATES`, heading *Credentials, verified.*, one line, mono `6 credentials on file · PDFs verified`) over a **floating gallery**: a pine stage holding six cream cards, built by `assets/certificates.js` from one data list. The cards overlap around a straight centre card (the Thiranex internship), each with its own rotation, width, float animation and depth. A card shows the number, category pill, icon, title, issuer, date and a **View certificate** button; nothing loads until that button is pressed. Selecting a card brings it forward, straightens it, dims the rest, adds the cream spotlight and reveals the full record, **Download** and **Back**. The viewer (site.js) shows the PDF and offers Download and Open in new tab. On a phone the deck stays compact and only the front card carries its button and record.
 4. **About / Contact pair:** two `--pine-2` panels, each a label, heading, one line and a clay link.
 5. **Footer.**
 
@@ -377,6 +377,10 @@ assets/hero-particles.js WebGL portrait particle field (Home only)
 assets/arka-patra.webp   Portrait
 assets/cert-thiranex-preview.webp
                          Thiranex certificate preview
+assets/cert-miratech-training-preview.webp
+                         MiraTech training certificate preview (page 1)
+assets/css/cert-gallery.css
+                         Floating certificate gallery (Home only)
 assets/unibridge-preview.webp
                          UniBridge showcase plate screenshot
 assets/url-scanner-preview.webp
