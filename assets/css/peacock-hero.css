@@ -381,51 +381,56 @@
   border-color: var(--pk-gold-b);
 }
 
-.pk-card__thumb {
+/* Text-only plate: the number takes the place of the old picture, in the
+   same 104px square, so the card keeps its size and rhythm. */
+.pk-card__plate {
   position: relative;
-  grid-row: 2 / span 2;
+  grid-row: 2 / span 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
   width: 104px;
   aspect-ratio: 1;
   overflow: hidden;
-  border-radius: 12px;
-  background:
-    radial-gradient(120% 120% at 24% 18%, rgba(255, 255, 255, 0.55), transparent 62%),
-    linear-gradient(150deg, var(--ghost, var(--pk-ghost)), #C9D2C6 58%, #AEB9AD 100%);
-}
-
-.pk-card__thumb::after {
-  content: "";
-  position: absolute;
-  inset: 0;
   border: 1px solid rgba(18, 40, 31, 0.14);
   border-radius: 12px;
-  pointer-events: none;
-}
-
-.pk-card__canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  transition: opacity 0.9s var(--pk-ease);
-}
-
-.pk-card__canvas[data-captured="1"] {
-  opacity: 1;
-}
-
-.pk-card__title {
-  align-self: start;
+  background:
+    radial-gradient(120% 120% at 24% 16%, rgba(255, 255, 255, 0.72), transparent 62%),
+    linear-gradient(150deg, rgba(244, 239, 228, 0.92), rgba(221, 228, 219, 0.9) 58%, rgba(197, 207, 194, 0.86) 100%);
   font-family: var(--pk-serif);
-  font-size: 21px;
-  line-height: 1.04;
-  letter-spacing: -0.015em;
+  color: var(--pk-ink);
+}
+
+.pk-card__plate span {
+  font-size: 34px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.pk-card__plate::after {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: rgba(18, 40, 31, 0.32);
+}
+
+.pk-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.pk-card__quote {
+  font-family: var(--pk-serif);
+  font-size: 19px;
+  line-height: 1.1;
+  letter-spacing: -0.012em;
   color: var(--pk-ink);
 }
 
 .pk-card__caption {
-  grid-column: 2;
-  align-self: start;
   font-size: 12px;
   line-height: 1.5;
   color: var(--pk-ink-soft);
@@ -631,6 +636,12 @@ html.pk-armed.pk-revealed .site-head {
     filter 0.9s var(--pk-ease);
 }
 
+/* Used for one style flush during a replay, so the word fades and tracks
+   again from its opening values instead of easing backwards first. */
+.pk-hero.is-resetting .pk-hero__word {
+  transition: none !important;
+}
+
 /* A quiet hero: reduced motion lands on the final frame and skips the rest. */
 .pk-hero.is-quiet .pk-r,
 .pk-hero.is-quiet .pk-hero__word {
@@ -706,6 +717,7 @@ body.pk-hero-page .site-head:not(.is-scrolled) .nav-indicator {
 .pk-hero .pk-hero__place { color: var(--pk-ink-mute); }
 .pk-hero .pk-hero__status { color: var(--pk-ink); }
 .pk-hero .pk-card__label { color: var(--pk-ink-mute); }
+.pk-hero .pk-card__quote { color: var(--pk-ink); }
 .pk-hero .pk-card__caption { color: var(--pk-ink-soft); }
 .pk-hero .pk-cta { color: var(--pk-cream); }
 .pk-hero .pk-scroll { color: var(--pk-ink-mute); }
@@ -736,7 +748,7 @@ body.pk-hero-page .site-head:not(.is-scrolled) .nav-indicator {
   .pk-card {
     grid-template-columns: 92px minmax(0, 1fr);
   }
-  .pk-card__thumb {
+  .pk-card__plate {
     width: 92px;
   }
 }
@@ -864,12 +876,16 @@ body.pk-hero-page .site-head:not(.is-scrolled) .nav-indicator {
     padding: 13px 13px 14px;
   }
 
-  .pk-card__thumb {
+  .pk-card__plate {
     width: 82px;
   }
 
-  .pk-card__title {
-    font-size: 18px;
+  .pk-card__plate span {
+    font-size: 28px;
+  }
+
+  .pk-card__quote {
+    font-size: 17px;
   }
 
   .pk-card__caption {

@@ -181,16 +181,83 @@
     }, FALLBACK_REVEAL * 1000);
   }
 
-  function restartSequence() {
+  /* Put the hero back to its first frame: interface hidden, word at its
+     opening opacity and tracking, film at zero. The no-transition flush keeps
+     the word from easing backwards before it rises again. */
+  function resetHero() {
     clearTimers();
     sequenceId += 1;
     started = false;
     fanned = false;
+
+    hero.classList.add('is-resetting');
     hero.classList.remove('is-revealed', 'is-fanned', 'is-word');
     root.classList.remove('pk-revealed');
     clearThumbs();
     hidePlayButton();
-    startSequence();
+
+    if (word) void word.offsetWidth;
+
+    hero.classList.remove('is-resetting');
+  }
+
+  /* The film drives the choreography: the sequence starts from the `playing`
+     event, or from the Play Intro button if autoplay is refused. */
+  function restartSequence() {
+    if (motion.matches) {
+      quiet();
+      return;
+    }
+
+    resetHero();
+
+    if (!video) {
+      startSequence();
+      return;
+    }
+
+    try {
+      video.pause();
+    } catch (error) {}
+    try {
+      video.currentTime = 0;
+    } catch (error) {}
+
+    attemptPlay();
+
+    /* A refused autoplay usually shows the button through the rejected
+       promise; this covers the browser that stalls without an error. */
+    later(function () {
+      if (!started) showPlayButton();
+    }, 2000);
+  }
+
+  /* ------------------------------------------------------------ re-entry -- */
+
+  /* The observer fires on threshold crossings only: the hero is marked as
+     left once it is fully out of view, and the sequence restarts when half of
+     it is back on screen. A hero that never left is never reset. */
+  function watchReturn() {
+    if (!('IntersectionObserver' in window)) return;
+
+    var left = false;
+
+    var watcher = new window.IntersectionObserver(function (entries) {
+      var entry = entries[0];
+      if (!entry) return;
+
+      if (!entry.isIntersecting) {
+        left = true;
+        return;
+      }
+
+      if (left && entry.intersectionRatio >= 0.5) {
+        left = false;
+        restartSequence();
+      }
+    }, { threshold: [0, 0.5, 1] });
+
+    watcher.observe(hero);
   }
 
   /* ------------------------------------------------------ final frame --- */
@@ -316,23 +383,7 @@
 
   if (replayBtn) {
     replayBtn.addEventListener('click', function () {
-      if (motion.matches) {
-        quiet();
-        return;
-      }
-
       restartSequence();
-
-      if (video) {
-        try {
-          video.pause();
-        } catch (error) {}
-        try {
-          video.currentTime = 0;
-        } catch (error) {}
-      }
-
-      attemptPlay();
     });
   }
 
@@ -353,6 +404,8 @@
       }
     });
   }
+
+  watchReturn();
 
   /* ---------------------------------------------------------- cleanup --- */
 
