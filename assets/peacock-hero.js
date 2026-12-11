@@ -12,6 +12,7 @@
   var REVEAL_AT = 6.0;   /* seconds — the bird has landed */
   var FAN_OPEN = 7.0;    /* seconds — the train starts to open */
   var FALLBACK_REVEAL = 12; /* seconds — the interface must never stay hidden */
+  var HELLO_KEY = 'helloIntroShown'; /* sessionStorage flag for the word */
 
   var hero = document.querySelector('.pk-hero');
   if (!hero) return;
@@ -30,12 +31,30 @@
 
   var timers = [];
   var sequenceId = 0;
+  var helloAllowed = !readHelloFlag(); /* only the first visit gets the word */
   var started = false;
   var fanned = false;
   var sampled = false;
   var metaSeeked = false;
 
   /* ------------------------------------------------------------ helpers -- */
+
+  /* The flag lives in sessionStorage, so it lasts for the tab session and no
+     longer: a fresh tab shows HELLO again, a reload or a replay does not. */
+  function readHelloFlag() {
+    try {
+      return !!window.sessionStorage.getItem(HELLO_KEY);
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function saveHelloFlag() {
+    helloAllowed = false;
+    try {
+      window.sessionStorage.setItem(HELLO_KEY, '1');
+    } catch (error) {}
+  }
 
   function later(fn, ms) {
     timers.push(window.setTimeout(fn, ms));
@@ -160,7 +179,12 @@
     var token = sequenceId;
     var animated = !motion.matches;
 
-    if (animated) hero.classList.add('is-word');
+    /* The word appears once per session, and the flag is saved with it. Every
+       later run skips the word but keeps the same reveal timings. */
+    if (animated && helloAllowed) {
+      hero.classList.add('is-word');
+      saveHelloFlag();
+    }
 
     later(function () {
       if (token !== sequenceId) return;
@@ -192,6 +216,7 @@
 
     hero.classList.add('is-resetting');
     hero.classList.remove('is-revealed', 'is-fanned', 'is-word');
+    helloAllowed = false; /* a replay is never a first visit */
     root.classList.remove('pk-revealed');
     clearThumbs();
     hidePlayButton();
