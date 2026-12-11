@@ -40,8 +40,12 @@
 <link rel="stylesheet" href="assets/css/cinematic.css?v=16">
 <link rel="stylesheet" href="assets/css/certificates.css?v=5">
 <link rel="stylesheet" href="assets/css/cert-gallery.css?v=10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="assets/css/peacock-hero.css?v=1">
 </head>
-<body class="page-brutal page-cinematic has-dark-hero" id="top">
+<body class="page-brutal page-cinematic has-dark-hero pk-hero-page" id="top">
 
 <div class="intro" id="intro" role="region" aria-label="Introduction">
   <button class="intro__skip" id="introSkip" type="button">Skip intro <span aria-hidden="true">↗</span></button>
@@ -102,54 +106,74 @@
 
 <main id="main">
 
-    <div class="hero-shell">
-    <section class="home-hero cine-hero" aria-labelledby="homeTitle">
-      <div class="cine-hero__bg" aria-hidden="true">
-        <video class="cine-hero__video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/hero-field.webp" tabindex="-1" disablepictureinpicture>
-          <source src="assets/gemini_generated_video_f224711c.mp4?v=2" type="video/mp4">
+    <section class="pk-hero" aria-labelledby="homeTitle">
+      <div class="pk-hero__media" aria-hidden="true">
+        <video class="pk-hero__video" id="peacockVideo" autoplay muted playsinline preload="auto" crossorigin="anonymous" tabindex="-1" disablepictureinpicture>
+          <source src="https://thinkingods.com/demos/peacock-hero/hero.mp4" type="video/mp4">
         </video>
       </div>
-      <div class="cine-hero__veil" aria-hidden="true"></div>
+      <span class="pk-hero__wash" aria-hidden="true"></span>
+      <p class="pk-hero__word" aria-hidden="true">Peacock</p>
 
-      <div class="wrap home-hero__grid cine-hero__grid">
-        <div class="home-hero__copy">
-          <p class="cine-hero__welcome">Welcome to my digital space</p>
-          <h1 id="homeTitle"><span>Arka Patra</span></h1>
-          <p class="cine-hero__tagline">Build it right. <em>Secure it first.</em></p>
-          <p class="home-hero__skills">
-            <span>Cybersecurity</span><i aria-hidden="true">|</i>
-            <span>Software Development</span><i aria-hidden="true">|</i>
-            <span>Innovation</span>
+      <div class="pk-hero__inner">
+        <div class="pk-hero__grid">
+          <div class="pk-hero__copy">
+            <p class="pk-hero__eyebrow pk-r" style="--d:0">
+              <span class="pk-eye" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" focusable="false"><path d="M12 1.6c3.3 3.2 6.5 6.5 6.5 10.3A6.5 6.5 0 0 1 12 18.4a6.5 6.5 0 0 1-6.5-6.5C5.5 8.1 8.7 4.8 12 1.6Z"/><circle cx="12" cy="11.9" r="2.3"/><path d="M12 18.4v4"/></svg>
+              </span>
+              Welcome to my digital space
+            </p>
+            <h1 class="pk-hero__title pk-r" id="homeTitle" style="--d:1">Arka <em>Patra</em></h1>
+            <p class="pk-hero__tagline pk-r" style="--d:2">Build it right. <em>Secure it first.</em></p>
+            <p class="pk-hero__lede pk-r" style="--d:3">Cybersecurity student and developer from Kolkata — security tools, clear interfaces and applied AI. I design the screen, build it with plain web technology, then test it the way an attacker would.</p>
+            <div class="pk-hero__actions pk-r" style="--d:4">
+              <a class="pk-cta" href="#work">Explore My Work <span aria-hidden="true">↗</span></a>
+              <a class="pk-link" href="#experience">Discover My Journey <span aria-hidden="true">↗</span></a>
+            </div>
+            <ul class="pk-hero__trust pk-r" style="--d:5">
+              <li>Cybersecurity</li>
+              <li>Software Development</li>
+              <li>Innovation</li>
+            </ul>
+          </div>
+
+          <div class="pk-hero__cards pk-r" style="--d:6">
+            <article class="pk-card">
+              <p class="pk-card__label">Security / 01<span class="pk-card__dots" aria-hidden="true"><i></i><i></i><i></i></span></p>
+              <div class="pk-card__thumb"><canvas class="pk-card__canvas" data-pk-thumb width="360" height="360" aria-hidden="true"></canvas></div>
+              <h2 class="pk-card__title">Threat-aware builds</h2>
+              <p class="pk-card__caption">URL Scanner scores a link for phishing risk before you click it.</p>
+            </article>
+
+            <article class="pk-card pk-card--b">
+              <p class="pk-card__label">Motion / 02<span class="pk-card__dots" aria-hidden="true"><i></i><i></i><i></i></span></p>
+              <div class="pk-card__thumb"><canvas class="pk-card__canvas" data-pk-thumb width="360" height="360" aria-hidden="true"></canvas></div>
+              <h2 class="pk-card__title">Interfaces in motion</h2>
+              <p class="pk-card__caption">UniBridge brings resumes, practice and placement cells into one secure platform.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="pk-hero__strip pk-r" style="--d:7">
+          <p class="pk-hero__place">Kolkata, India · 22.57° N 88.36° E</p>
+          <p class="pk-hero__stats">
+            <span><b>08</b>Builds</span>
+            <span><b>06</b>Certificates</span>
+            <span><b>01</b>Internship</span>
           </p>
-          <div class="home-hero__actions">
-            <a class="btn btn--solid" href="#work">Explore My Work <span aria-hidden="true">↗</span></a>
-            <a class="btn btn--ghost" href="#experience">Discover My Journey <span aria-hidden="true">↗</span></a>
+          <p class="pk-hero__status"><span class="pk-hero__dot" aria-hidden="true"></span>Open to work · 2026</p>
+          <div class="pk-hero__tools">
+            <button class="pk-replay" type="button" data-pk-replay>Replay intro <span aria-hidden="true">↻</span></button>
+            <a class="pk-scroll" href="#work">Scroll <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-
-        <aside class="cine-hero__aside" aria-label="Location and year">
-          <span>Kolkata, India</span>
-          <span>22.57° N <span aria-hidden="true">·</span> 88.36° E</span>
-          <span class="cine-hero__aside-rule" aria-hidden="true"></span>
-          <span>Portfolio 2026</span>
-        </aside>
       </div>
 
-      <div class="wrap cine-hero__foot">
-        <div class="hero-bar">
-          <div class="hero-bar__stats">
-            <p class="hero-bar__stat"><b>08</b><span>Builds</span></p>
-            <p class="hero-bar__stat"><b>06</b><span>Certificates</span></p>
-            <p class="hero-bar__stat"><b>01</b><span>Internship</span></p>
-          </div>
-          <p class="hero-bar__page">Open to work · 2026</p>
-        </div>
-        <a class="cine-scroll" href="#work">Scroll <span aria-hidden="true"></span></a>
-      </div>
+      <button class="pk-hero__play" type="button" data-pk-play hidden>Play Intro <span aria-hidden="true">▶</span></button>
     </section>
-  </div>
 
-<div class="home-flow">
+    <div class="home-flow">
 
         <!-- ================================================= chapter 01 — work -->
     <section class="wrap cine-chapter" id="work" aria-labelledby="workTitle">
@@ -539,5 +563,6 @@
 
 <script src="assets/site.js?v=25" defer></script>
 <script src="assets/certificates.js?v=5" defer></script>
+<script src="assets/peacock-hero.js?v=1" defer></script>
 </body>
 </html>
