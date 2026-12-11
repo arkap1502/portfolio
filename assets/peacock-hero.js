@@ -217,7 +217,9 @@
     hero.classList.add('is-resetting');
     hero.classList.remove('is-revealed', 'is-fanned', 'is-word');
     helloAllowed = false; /* a replay is never a first visit */
-    root.classList.remove('pk-revealed');
+    /* The navigation is not part of the replay: it stays in place and
+       clickable, so a visitor who scrolls back never faces a blank bar. */
+    root.classList.add('pk-revealed');
     clearThumbs();
     hidePlayButton();
 

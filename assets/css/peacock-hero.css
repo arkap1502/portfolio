@@ -537,33 +537,32 @@ html.pk-armed .pk-hero .pk-r {
   opacity: 0;
   transform: translateY(18px);
   filter: blur(6px);
+  /* An invisible control must not take a click: the visitor would navigate
+     from a page surface they cannot see. */
+  pointer-events: none;
 }
 
 html.pk-armed .pk-hero.is-revealed .pk-r {
   opacity: 1;
   transform: translateY(0);
   filter: blur(0);
+  pointer-events: auto;
   transition: opacity 0.9s var(--pk-ease), transform 0.9s var(--pk-ease),
     filter 0.9s var(--pk-ease);
   transition-delay: calc(var(--d, 0) * 90ms);
 }
 
-/* The navigation is fixed above the hero, so its reveal is timed with the
-   rest of the interface. !important keeps it out of the opening curtain's
-   own page animation, which would otherwise flash it on early. */
-html.pk-armed .site-head {
-  opacity: 0 !important;
-  transform: translateY(18px) !important;
-  filter: blur(6px);
-}
+/* The navigation is never hidden by the hero choreography. It is the way out
+   of the page: a bar that appears six seconds after the film, and again after
+   every return to the top, looks broken to the visitor. */
 
-html.pk-armed.pk-revealed .site-head {
-  opacity: 1 !important;
-  transform: translateY(0) !important;
-  filter: blur(0);
-  transition: opacity 0.9s var(--pk-ease), transform 0.9s var(--pk-ease),
-    filter 0.9s var(--pk-ease);
-}
+/* The Home header is fixed and transparent over the film. The bar itself must
+   never eat a tap: an empty strip above the content would swallow clicks the
+   visitor aimed at the page. Only the real controls take pointer events. */
+body.pk-hero-page .site-head { pointer-events: none; }
+body.pk-hero-page .site-head a,
+body.pk-hero-page .site-head button,
+body.pk-hero-page .site-head .mobile-menu { pointer-events: auto; }
 
 /* Used for one style flush during a replay, so the word fades and tracks
    again from its opening values instead of easing backwards first. */
@@ -825,14 +824,6 @@ body.pk-hero-page .site-head:not(.is-scrolled) .nav-indicator {
   html.pk-armed .pk-hero.is-revealed .pk-r {
     opacity: 1;
     transform: none;
-    filter: none;
-    transition: none;
-  }
-
-  html.pk-armed .site-head,
-  html.pk-armed.pk-revealed .site-head {
-    opacity: 1 !important;
-    transform: none !important;
     filter: none;
     transition: none;
   }

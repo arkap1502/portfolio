@@ -60,9 +60,17 @@
 </main>
 
 <script>
-  window.setTimeout(function () {
+  /* The automatic move must never eat a click: a visitor who presses one of
+     the buttons below keeps that click, and the redirect stands down. */
+  var redirect = window.setTimeout(function () {
     window.location.replace('index.html#certificates');
   }, 150);
+
+  ['pointerdown', 'keydown'].forEach(function (type) {
+    window.addEventListener(type, function () {
+      window.clearTimeout(redirect);
+    }, { once: true, passive: true });
+  });
 </script>
 </body>
 </html>

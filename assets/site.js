@@ -189,15 +189,6 @@
     var introRevealed = false;
     var introCleaned = false;
     var introReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    /* The bar is deliberately left out of this list. The curtain is a visual
-       surface, never a click trap: navigation must stay live for the whole
-       two seconds it plays, otherwise the first taps on About / Projects /
-       Contact are discarded and the visitor has to click again. */
-    var introInert = [
-      document.querySelector('main'),
-      document.querySelector('.site-footer'),
-      document.querySelector('.skip-link')
-    ];
 
     function introLater(callback, delay) {
       introTimers.push(window.setTimeout(callback, delay));
@@ -206,13 +197,6 @@
     function introClearTimers() {
       introTimers.forEach(function (timer) { window.clearTimeout(timer); });
       introTimers = [];
-    }
-
-    function introSetInert() {
-      if (introReduced.matches) return;
-      introInert.forEach(function (element) {
-        if (element) element.setAttribute('inert', '');
-      });
     }
 
     function introMeasureScrollbar() {
@@ -225,12 +209,6 @@
       introRoot.style.setProperty('--intro-scrollbar', Math.max(width, 0) + 'px');
     }
 
-    function introClearInert() {
-      introInert.forEach(function (element) {
-        if (element) element.removeAttribute('inert');
-      });
-    }
-
     function introRemoveOverlay() {
       if (introOverlay.parentNode) introOverlay.parentNode.removeChild(introOverlay);
       introRoot.classList.add('intro-unlocked');
@@ -241,7 +219,6 @@
       introCleaned = true;
       introClearTimers();
       introRemoveOverlay();
-      introClearInert();
       introRoot.classList.remove('intro-play', 'intro-reveal', 'intro-skip', 'intro-unlocked');
       introRoot.style.removeProperty('--intro-scrollbar');
     }
@@ -251,7 +228,6 @@
       introRevealed = true;
 
       introClearTimers();
-      introClearInert();
       introRoot.classList.add('intro-reveal');
       introOverlay.classList.add('is-leaving');
 
@@ -266,8 +242,10 @@
       introLater(introCleanup, 1600);
     }
 
+    /* The curtain is a visual surface only. Nothing inside the page is made
+       inert while it plays, because a dropped click reads as a dead button
+       and the visitor has to press again. */
     introMeasureScrollbar();
-    introSetInert();
     introLater(function () { introReveal(false); }, 2000);
 
     if (introSkip) {
