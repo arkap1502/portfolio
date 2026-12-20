@@ -125,14 +125,14 @@
     canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    /* Focal zone follows the portrait element: right side on desktop, top
-       band on phones. */
+    /* Focal zone follows the portrait element. It covers the whole hero, so
+       particles gather toward the full frame as the photograph reveals. */
     if (portrait) {
       var p = portrait.getBoundingClientRect();
-      focal.x = p.left - rect.left + p.width * (width <= 900 ? 0.5 : 0.53);
-      focal.y = p.top - rect.top + p.height * (width <= 900 ? 0.38 : 0.42);
-      focal.rx = p.width * (width <= 900 ? 0.34 : 0.3);
-      focal.ry = p.height * (width <= 900 ? 0.34 : 0.36);
+      focal.x = p.left - rect.left + p.width * 0.5;
+      focal.y = p.top - rect.top + p.height * 0.5;
+      focal.rx = p.width * 0.46;
+      focal.ry = p.height * 0.62;
     } else {
       focal.x = width * 0.65;
       focal.y = height * 0.45;
@@ -174,14 +174,28 @@
     }
   }
 
+  function ambientZone() {
+    return {
+      x0: clamp(focal.x - focal.rx * 1.9, 0, width),
+      x1: clamp(focal.x + focal.rx * 1.9, 0, width),
+      y0: clamp(focal.y - focal.ry * 1.7, 0, height),
+      y1: clamp(focal.y + focal.ry * 1.7, 0, height)
+    };
+  }
+
   function initAmbient() {
     ambient = [];
-    var count = width <= 900 ? 14 : Math.round(particleCount() * 0.6);
+    var count = width <= 900 ? 12 : Math.round(particleCount() * 0.55);
+    var zone = ambientZone();
     for (var i = 0; i < count; i += 1) {
       var tone = TONES[Math.random() < 0.5 ? 0 : Math.random() < 0.8 ? 1 : 2];
       ambient.push({
-        x: rand(0, width),
-        y: rand(0, height),
+        x: rand(zone.x0, zone.x1),
+        y: rand(zone.y0, zone.y1),
+        x0: zone.x0,
+        x1: zone.x1,
+        y0: zone.y0,
+        y1: zone.y1,
         vx: rand(-4, 4),
         vy: rand(-7, -2),
         size: rand(0.55, 1.5),
@@ -237,12 +251,14 @@
       p.x += p.vx * dt;
       p.y += p.vy * dt;
 
-      if (p.y < -6) {
-        p.y = height + 6;
-        p.x = rand(0, width);
+      if (p.y < p.y0) {
+        p.y = p.y1;
+        p.x = rand(p.x0, p.x1);
+      } else if (p.y > p.y1) {
+        p.y = p.y0;
       }
-      if (p.x < -6) p.x = width + 6;
-      else if (p.x > width + 6) p.x = -6;
+      if (p.x < p.x0) p.x = p.x1;
+      else if (p.x > p.x1) p.x = p.x0;
 
       var twinkle = 0.65 + 0.35 * Math.sin(p.phase + now * p.twinkle);
       var alpha = p.alpha * twinkle;
