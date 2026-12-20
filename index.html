@@ -43,7 +43,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="assets/css/peacock-hero.css?v=6">
+<link rel="stylesheet" href="assets/css/peacock-hero.css?v=7">
 </head>
 <body class="page-brutal page-cinematic has-dark-hero pk-hero-page" id="top">
 
@@ -108,9 +108,10 @@
 
     <section class="pk-hero" aria-labelledby="homeTitle">
       <div class="pk-hero__media" aria-hidden="true">
-        <video class="pk-hero__video" id="peacockVideo" autoplay muted playsinline preload="auto" crossorigin="anonymous" tabindex="-1" disablepictureinpicture>
-          <source src="https://thinkingods.com/demos/peacock-hero/hero.mp4" type="video/mp4">
-        </video>
+        <div class="pk-hero__portrait" id="heroPortrait">
+          <img src="assets/hero-portrait.jpg" alt="" width="960" height="540" decoding="async" fetchpriority="high">
+        </div>
+        <canvas class="pk-hero__particles" id="heroParticles"></canvas>
       </div>
       <span class="pk-hero__wash" aria-hidden="true"></span>
       <p class="pk-hero__word" aria-hidden="true">Hello</p>
@@ -559,6 +560,6 @@
 
 <script src="assets/site.js?v=26" defer></script>
 <script src="assets/certificates.js?v=5" defer></script>
-<script src="assets/peacock-hero.js?v=4" defer></script>
+<script src="assets/peacock-hero.js?v=5" defer></script>
 </body>
 </html>

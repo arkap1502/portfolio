@@ -1,18 +1,20 @@
 /* ==========================================================================
-   PEACOCK HERO — Home page only
-   Sequence: the film starts muted, the giant word rises behind the bird, the
-   interface arrives when the bird lands, and the word leaves when the train
-   opens. Isolated from site.js; nothing outside .pk-hero is controlled here
-   except the root classes that time the fixed navigation reveal.
+   CINEMATIC PORTRAIT HERO — Home page only
+   Sequence: particles gather from the hero field toward the portrait, the
+   portrait emerges through a soft feathered reveal, then quiet particles
+   keep drifting in the background. Isolated from site.js; nothing outside
+   .pk-hero is controlled here except the root classes that time the fixed
+   navigation reveal.
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  var REVEAL_AT = 6.0;   /* seconds — the bird has landed */
-  var FAN_OPEN = 7.0;    /* seconds — the train starts to open */
-  var FALLBACK_REVEAL = 12; /* seconds — the interface must never stay hidden */
-  var HELLO_KEY = 'helloIntroShown'; /* sessionStorage flag for the word */
+  var REVEAL_AT = 2.6;      /* seconds — interface arrives as portrait settles */
+  var FAN_OPEN = 3.4;       /* seconds — word leaves, hero settles */
+  var FALLBACK_REVEAL = 8;  /* seconds — the interface must never stay hidden */
+  var GATHER_MS = 3200;     /* particle gather and portrait reveal duration */
+  var HELLO_KEY = 'helloIntroShown';
 
   var hero = document.querySelector('.pk-hero');
   if (!hero) return;
@@ -22,25 +24,37 @@
   hero.setAttribute('data-pk-ready', '1');
 
   var root = document.documentElement;
-  var video = hero.querySelector('.pk-hero__video');
+  var portrait = hero.querySelector('.pk-hero__portrait');
+  var media = hero.querySelector('.pk-hero__media');
+  var canvas = hero.querySelector('.pk-hero__particles');
   var word = hero.querySelector('.pk-hero__word');
-  var thumbs = Array.prototype.slice.call(hero.querySelectorAll('[data-pk-thumb]'));
   var replayBtn = hero.querySelector('[data-pk-replay]');
   var playBtn = hero.querySelector('[data-pk-play]');
   var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
 
   var timers = [];
   var sequenceId = 0;
-  var helloAllowed = !readHelloFlag(); /* only the first visit gets the word */
+  var helloAllowed = !readHelloFlag();
   var started = false;
   var fanned = false;
-  var sampled = false;
-  var metaSeeked = false;
+  var quietMode = false;
+
+  var rafId = 0;
+  var phase = 'idle';           /* idle | gather | ambient */
+  var gatherStart = 0;
+  var lastTime = 0;
+  var inView = true;
+  var particles = [];
+  var ambient = [];
+  var width = 0;
+  var height = 0;
+  var dpr = 1;
+  var focal = { x: 0, y: 0, rx: 100, ry: 100 };
+  var resizeTimer = 0;
 
   /* ------------------------------------------------------------ helpers -- */
 
-  /* The flag lives in sessionStorage, so it lasts for the tab session and no
-     longer: a fresh tab shows HELLO again, a reload or a replay does not. */
   function readHelloFlag() {
     try {
       return !!window.sessionStorage.getItem(HELLO_KEY);
@@ -65,112 +79,243 @@
     timers = [];
   }
 
+  function clamp(value, min, max) {
+    return value < min ? min : value > max ? max : value;
+  }
+
+  function smoothstep(edge0, edge1, x) {
+    var t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
+    return t * t * (3 - 2 * t);
+  }
+
+  function easeInOutCubic(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  function rand(min, max) {
+    return min + Math.random() * (max - min);
+  }
+
   function reveal() {
     hero.classList.add('is-revealed');
     root.classList.add('pk-revealed');
-  }
-
-  function showPlayButton() {
-    if (playBtn) playBtn.hidden = false;
   }
 
   function hidePlayButton() {
     if (playBtn) playBtn.hidden = true;
   }
 
-  /* ------------------------------------------------------ film sampling -- */
+  function setPortrait(value) {
+    hero.style.setProperty('--pk-rv', value.toFixed(3));
+  }
 
-  /* One 4% × 4% patch at x 94%, y 12% is averaged into a 1×1 pixel and becomes
-     the hero's own --bg / --ghost. Nothing global is written, and a
-     cross-origin canvas error simply keeps the CSS fallback colours. */
-  function sampleBackground() {
-    if (sampled || !video) return;
-    sampled = true;
+  /* ------------------------------------------------------------ canvas --- */
 
-    try {
-      var vw = video.videoWidth;
-      var vh = video.videoHeight;
-      if (!vw || !vh) return;
+  function measure() {
+    if (!media || !ctx) return;
 
-      var patchW = Math.max(1, vw * 0.04);
-      var patchH = Math.max(1, vh * 0.04);
-      var patchX = Math.min(vw - patchW, vw * 0.94);
-      var patchY = Math.min(vh - patchH, vh * 0.12);
+    var rect = media.getBoundingClientRect();
+    width = Math.max(1, rect.width);
+    height = Math.max(1, rect.height);
 
-      var canvas = document.createElement('canvas');
-      canvas.width = 1;
-      canvas.height = 1;
+    var cap = width <= 900 ? 1.25 : 1.5;
+    dpr = Math.min(window.devicePixelRatio || 1, cap);
 
-      var ctx = canvas.getContext('2d', { willReadFrequently: true });
-      if (!ctx) return;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      ctx.drawImage(video, patchX, patchY, patchW, patchH, 0, 0, 1, 1);
-
-      var pixel = ctx.getImageData(0, 0, 1, 1).data;
-      if (!pixel[3]) return;
-
-      var r = pixel[0];
-      var g = pixel[1];
-      var b = pixel[2];
-
-      hero.style.setProperty('--bg', 'rgb(' + r + ', ' + g + ', ' + b + ')');
-      hero.style.setProperty(
-        '--ghost',
-        'rgb(' +
-          Math.round(r * 0.8) + ', ' +
-          Math.round(g * 0.8) + ', ' +
-          Math.round(b * 0.8) +
-        ')'
-      );
-    } catch (error) {
-      /* Tainted canvas or no 2D context: the fallback colours stay. */
+    /* Focal zone follows the portrait element: right side on desktop, top
+       band on phones. */
+    if (portrait) {
+      var p = portrait.getBoundingClientRect();
+      focal.x = p.left - rect.left + p.width * (width <= 900 ? 0.5 : 0.53);
+      focal.y = p.top - rect.top + p.height * (width <= 900 ? 0.38 : 0.42);
+      focal.rx = p.width * (width <= 900 ? 0.34 : 0.3);
+      focal.ry = p.height * (width <= 900 ? 0.34 : 0.36);
+    } else {
+      focal.x = width * 0.65;
+      focal.y = height * 0.45;
+      focal.rx = width * 0.2;
+      focal.ry = height * 0.3;
     }
   }
 
-  /* -------------------------------------------------------- thumbnails -- */
+  function particleCount() {
+    if (width <= 900) return 24;
+    return clamp(Math.round((width * height) / 17000), 42, 92);
+  }
 
-  function captureThumbs() {
-    if (!video || video.readyState < 2) return;
+  var TONES = [
+    [18, 40, 31],    /* deep green ink */
+    [176, 132, 60],  /* muted gold */
+    [244, 239, 228]  /* warm cream highlight */
+  ];
 
-    var vw = video.videoWidth;
-    var vh = video.videoHeight;
-    if (!vw || !vh) return;
+  function initGather() {
+    particles = [];
+    var count = particleCount();
+    for (var i = 0; i < count; i += 1) {
+      var angle = Math.random() * Math.PI * 2;
+      var radius = Math.sqrt(Math.random());
+      var tone = TONES[Math.random() < 0.45 ? 0 : Math.random() < 0.72 ? 1 : 2];
+      particles.push({
+        sx: rand(width * 0.04, width * 0.96),
+        sy: rand(height * 0.04, height * 0.88),
+        tx: focal.x + Math.cos(angle) * radius * focal.rx,
+        ty: focal.y + Math.sin(angle) * radius * focal.ry,
+        delay: rand(0, 0.32),
+        size: rand(0.7, 2.1),
+        alpha: rand(0.22, 0.62),
+        drift: rand(0, Math.PI * 2),
+        speed: rand(0.75, 1.3),
+        tone: tone
+      });
+    }
+  }
 
-    var side = Math.min(vw, vh);
-    var sx = (vw - side) / 2;
-    var sy = (vh - side) / 2;
+  function initAmbient() {
+    ambient = [];
+    var count = width <= 900 ? 14 : Math.round(particleCount() * 0.6);
+    for (var i = 0; i < count; i += 1) {
+      var tone = TONES[Math.random() < 0.5 ? 0 : Math.random() < 0.8 ? 1 : 2];
+      ambient.push({
+        x: rand(0, width),
+        y: rand(0, height),
+        vx: rand(-4, 4),
+        vy: rand(-7, -2),
+        size: rand(0.55, 1.5),
+        alpha: rand(0.07, 0.22),
+        phase: rand(0, Math.PI * 2),
+        twinkle: rand(0.0004, 0.0011),
+        tone: tone
+      });
+    }
+  }
 
-    thumbs.forEach(function (canvas) {
-      var ctx = canvas.getContext('2d');
-      if (!ctx) return;
-      try {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(video, sx, sy, side, side, 0, 0, canvas.width, canvas.height);
-        canvas.setAttribute('data-captured', '1');
-      } catch (error) {
-        canvas.removeAttribute('data-captured');
+  function clearCanvas() {
+    if (!ctx || !canvas) return;
+    ctx.clearRect(0, 0, width, height);
+  }
+
+  function drawGather(now) {
+    var progress = clamp((now - gatherStart) / GATHER_MS, 0, 1);
+
+    /* Portrait emerges as particles arrive, then stays visible. */
+    setPortrait(smoothstep(0.16, 0.78, progress));
+
+    clearCanvas();
+    for (var i = 0; i < particles.length; i += 1) {
+      var p = particles[i];
+      var local = clamp((progress - p.delay) / (1 - p.delay), 0, 1);
+      var eased = easeInOutCubic(local) * p.speed;
+      eased = clamp(eased, 0, 1);
+
+      var x = p.sx + (p.tx - p.sx) * eased;
+      var y = p.sy + (p.ty - p.sy) * eased;
+      var sway = (1 - eased) * 9;
+      x += Math.cos(p.drift + now * 0.0007) * sway;
+      y += Math.sin(p.drift + now * 0.0006) * sway;
+
+      /* Fade in on start, dissolve as each particle reaches the portrait. */
+      var fadeIn = clamp(local / 0.18, 0, 1);
+      var fadeOut = local > 0.78 ? 1 - (local - 0.78) / 0.22 : 1;
+      var alpha = p.alpha * fadeIn * fadeOut;
+      if (alpha <= 0.004) continue;
+
+      ctx.beginPath();
+      ctx.fillStyle = 'rgba(' + p.tone[0] + ',' + p.tone[1] + ',' + p.tone[2] + ',' + alpha.toFixed(3) + ')';
+      ctx.arc(x, y, p.size * (0.9 + 0.25 * (1 - eased)), 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function drawAmbient(now, dt) {
+    clearCanvas();
+    for (var i = 0; i < ambient.length; i += 1) {
+      var p = ambient[i];
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+
+      if (p.y < -6) {
+        p.y = height + 6;
+        p.x = rand(0, width);
       }
-    });
+      if (p.x < -6) p.x = width + 6;
+      else if (p.x > width + 6) p.x = -6;
+
+      var twinkle = 0.65 + 0.35 * Math.sin(p.phase + now * p.twinkle);
+      var alpha = p.alpha * twinkle;
+      ctx.beginPath();
+      ctx.fillStyle = 'rgba(' + p.tone[0] + ',' + p.tone[1] + ',' + p.tone[2] + ',' + alpha.toFixed(3) + ')';
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
   }
 
-  function clearThumbs() {
-    thumbs.forEach(function (canvas) {
-      canvas.removeAttribute('data-captured');
-      var ctx = canvas.getContext('2d');
-      if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
-    });
+  function tick(now) {
+    rafId = 0;
+    if (quietMode || motion.matches) return;
+    if (!inView || document.hidden) {
+      lastTime = 0;
+      return; /* paused; visibilitychange or observer resumes the loop */
+    }
+
+    var dt = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 0;
+    lastTime = now;
+
+    if (phase === 'gather') {
+      drawGather(now);
+      if (now - gatherStart >= GATHER_MS) {
+        phase = 'ambient';
+        setPortrait(1);
+        initAmbient();
+        clearCanvas();
+      }
+    } else if (phase === 'ambient') {
+      drawAmbient(now, dt);
+    }
+
+    if (phase !== 'idle') rafId = window.requestAnimationFrame(tick);
   }
 
-  /* --------------------------------------------------------- the fan ---- */
+  function startLoop() {
+    if (rafId || quietMode || motion.matches || !ctx) return;
+    if (phase === 'idle') return;
+    lastTime = 0;
+    rafId = window.requestAnimationFrame(tick);
+  }
+
+  function stopLoop() {
+    if (rafId) window.cancelAnimationFrame(rafId);
+    rafId = 0;
+  }
+
+  function startPortraitReveal() {
+    if (!portrait) return;
+
+    if (motion.matches || !ctx) {
+      setPortrait(1);
+      clearCanvas();
+      return;
+    }
+
+    measure();
+    phase = 'gather';
+    gatherStart = performance.now();
+    setPortrait(0);
+    initGather();
+    stopLoop();
+    startLoop();
+  }
+
+  /* --------------------------------------------------------- sequence --- */
 
   function fan() {
     if (fanned) return;
     fanned = true;
     hero.classList.add('is-fanned');
-    captureThumbs();
   }
-
-  /* --------------------------------------------------------- sequence --- */
 
   function startSequence() {
     if (started) return;
@@ -179,12 +324,12 @@
     var token = sequenceId;
     var animated = !motion.matches;
 
-    /* The word appears once per session, and the flag is saved with it. Every
-       later run skips the word but keeps the same reveal timings. */
     if (animated && helloAllowed) {
       hero.classList.add('is-word');
       saveHelloFlag();
     }
+
+    startPortraitReveal();
 
     later(function () {
       if (token !== sequenceId) return;
@@ -201,13 +346,10 @@
     later(function () {
       if (token !== sequenceId) return;
       reveal();
-      if (video && video.ended) fan();
+      fan();
     }, FALLBACK_REVEAL * 1000);
   }
 
-  /* Put the hero back to its first frame: interface hidden, word at its
-     opening opacity and tracking, film at zero. The no-transition flush keeps
-     the word from easing backwards before it rises again. */
   function resetHero() {
     clearTimers();
     sequenceId += 1;
@@ -217,10 +359,7 @@
     hero.classList.add('is-resetting');
     hero.classList.remove('is-revealed', 'is-fanned', 'is-word');
     helloAllowed = false; /* a replay is never a first visit */
-    /* The navigation is not part of the replay: it stays in place and
-       clickable, so a visitor who scrolls back never faces a blank bar. */
     root.classList.add('pk-revealed');
-    clearThumbs();
     hidePlayButton();
 
     if (word) void word.offsetWidth;
@@ -228,8 +367,6 @@
     hero.classList.remove('is-resetting');
   }
 
-  /* The film drives the choreography: the sequence starts from the `playing`
-     event, or from the Play Intro button if autoplay is refused. */
   function restartSequence() {
     if (motion.matches) {
       quiet();
@@ -237,77 +374,12 @@
     }
 
     resetHero();
+    stopLoop();
+    phase = 'idle';
+    setPortrait(0);
+    clearCanvas();
 
-    if (!video) {
-      startSequence();
-      return;
-    }
-
-    try {
-      video.pause();
-    } catch (error) {}
-    try {
-      video.currentTime = 0;
-    } catch (error) {}
-
-    attemptPlay();
-
-    /* A refused autoplay usually shows the button through the rejected
-       promise; this covers the browser that stalls without an error. */
-    later(function () {
-      if (!started) showPlayButton();
-    }, 2000);
-  }
-
-  /* ------------------------------------------------------------ re-entry -- */
-
-  /* The observer fires on threshold crossings only: the hero is marked as
-     left once it is fully out of view, and the sequence restarts when half of
-     it is back on screen. A hero that never left is never reset. */
-  function watchReturn() {
-    if (!('IntersectionObserver' in window)) return;
-
-    var left = false;
-
-    var watcher = new window.IntersectionObserver(function (entries) {
-      var entry = entries[0];
-      if (!entry) return;
-
-      if (!entry.isIntersecting) {
-        left = true;
-        return;
-      }
-
-      if (left && entry.intersectionRatio >= 0.5) {
-        left = false;
-        restartSequence();
-      }
-    }, { threshold: [0, 0.5, 1] });
-
-    watcher.observe(hero);
-  }
-
-  /* ------------------------------------------------------ final frame --- */
-
-  function seekToFinalFrame() {
-    if (!video) return;
-    if (!metaSeeked && video.readyState < 1) {
-      video.addEventListener('loadedmetadata', seekToFinalFrame, { once: true });
-      return;
-    }
-    metaSeeked = true;
-
-    var duration = video.duration;
-    try {
-      if (isFinite(duration) && duration > 0.2) {
-        video.currentTime = duration - 0.06;
-      } else {
-        video.currentTime = 0;
-      }
-    } catch (error) {
-      /* Seeking is a nicety; the poster still shows. */
-    }
-    if (!video.paused) video.pause();
+    later(startSequence, 60);
   }
 
   /* -------------------------------------------------------- quiet path -- */
@@ -317,131 +389,97 @@
     sequenceId += 1;
     started = true;
     fanned = true;
+    quietMode = true;
+
     root.classList.remove('pk-armed');
     root.classList.add('pk-revealed');
     hero.classList.add('is-revealed', 'is-fanned', 'is-quiet');
     hero.classList.remove('is-word');
     hidePlayButton();
-    seekToFinalFrame();
-    window.requestAnimationFrame(captureThumbs);
+
+    stopLoop();
+    phase = 'idle';
+    setPortrait(1);
+    clearCanvas();
     if (word) word.setAttribute('aria-hidden', 'true');
-  }
-
-  /* -------------------------------------------------------- playback ---- */
-
-  function attemptPlay() {
-    if (!video || motion.matches) return;
-
-    /* Muted must be set in script too: some browsers ignore the attribute
-       when the element is created before the policy check. */
-    video.muted = true;
-    video.loop = false;
-
-    var attempt = video.play();
-    if (attempt && typeof attempt.catch === 'function') {
-      attempt.catch(function () {
-        /* Autoplay refused: offer the frosted button, keep the UI alive. */
-        showPlayButton();
-      });
-    }
-  }
-
-  function bindVideo() {
-    if (!video) {
-      reveal();
-      return;
-    }
-
-    video.muted = true;
-    video.loop = false;
-
-    video.addEventListener('loadeddata', function () {
-      sampleBackground();
-      if (video.readyState >= 2) startSequence();
-    });
-
-    video.addEventListener('playing', function () {
-      hidePlayButton();
-      startSequence();
-    });
-
-    video.addEventListener('seeked', function () {
-      if (motion.matches) captureThumbs();
-    });
-
-    video.addEventListener('ended', function () {
-      /* The train is fully open: reveal, retire the word and keep the last
-         frame in both thumbnails. */
-      reveal();
-      fanned = true;
-      hero.classList.add('is-fanned');
-      captureThumbs();
-    });
-
-    video.addEventListener('error', function () {
-      reveal();
-      fan();
-    });
-
-    /* Paused by the browser (low power, tab switch): offer a way back in,
-       but never start a second playback on top of a running one. */
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden || motion.matches || !video.paused || video.ended) return;
-      attemptPlay();
-    });
   }
 
   /* ------------------------------------------------------------ start --- */
 
-  bindVideo();
+  bindEvents();
 
   if (motion.matches) {
     quiet();
   } else {
     root.classList.add('pk-armed');
-    attemptPlay();
-
-    /* The choreography is timed from the film, not from the document: start
-       as soon as the first frames are ready, otherwise when playback begins,
-       and after 2.5s regardless so a silent film still reveals the page. */
-    if (video && video.readyState >= 2) startSequence();
-    later(startSequence, 2500);
+    startSequence();
   }
 
-  if (replayBtn) {
-    replayBtn.addEventListener('click', function () {
-      restartSequence();
-    });
-  }
+  function bindEvents() {
+    if (replayBtn) {
+      replayBtn.addEventListener('click', function () {
+        restartSequence();
+      });
+    }
 
-  if (playBtn) {
-    playBtn.addEventListener('click', function () {
-      hidePlayButton();
-      attemptPlay();
-      startSequence();
-    });
-  }
-
-  if (motion.addEventListener) {
-    motion.addEventListener('change', function () {
-      if (motion.matches) {
-        quiet();
-      } else if (!started) {
+    if (playBtn) {
+      playBtn.addEventListener('click', function () {
+        hidePlayButton();
         startSequence();
+      });
+    }
+
+    if (motion.addEventListener) {
+      motion.addEventListener('change', function () {
+        if (motion.matches) {
+          quiet();
+        } else if (!started) {
+          quietMode = false;
+          startSequence();
+        }
+      });
+    }
+
+    /* Pause the canvas when the tab is hidden, resume when it returns. */
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        stopLoop();
+      } else if (!quietMode && phase !== 'idle') {
+        lastTime = 0;
+        startLoop();
       }
     });
-  }
 
-  watchReturn();
-
-  /* ---------------------------------------------------------- cleanup --- */
-
-  window.addEventListener('pagehide', function () {
-    clearTimers();
-    if (video) {
-      try {
-        video.pause();
-      } catch (error) {}
+    /* Pause when the hero scrolls out of view. */
+    if ('IntersectionObserver' in window) {
+      new window.IntersectionObserver(function (entries) {
+        var entry = entries[0];
+        if (!entry) return;
+        inView = entry.isIntersecting;
+        if (inView) {
+          lastTime = 0;
+          startLoop();
+        } else {
+          stopLoop();
+        }
+      }, { threshold: 0.02 }).observe(hero);
     }
-  });
+
+    /* Re-measure the canvas after a debounced resize. */
+    window.addEventListener('resize', function () {
+      if (quietMode || motion.matches || phase === 'idle') return;
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(function () {
+        if (phase === 'idle' || quietMode) return;
+        measure();
+        if (phase === 'gather') initGather();
+        else initAmbient();
+      }, 160);
+    });
+
+    window.addEventListener('pagehide', function () {
+      clearTimers();
+      stopLoop();
+    });
+  }
 })();

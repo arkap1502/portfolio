@@ -42,20 +42,56 @@
   pointer-events: none;
 }
 
-.pk-hero__video {
+/* Portrait: fills the right side, softened into the cream surface with a
+   radial feather mask. --pk-rv (0..1) is written by peacock-hero.js during
+   the particle reveal; the default of 1 keeps it visible without script. */
+.pk-hero__portrait {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 58%;
+  opacity: calc(0.98 * var(--pk-rv, 1));
+  transform: scale(calc(0.965 + 0.035 * var(--pk-rv, 1)));
+  transform-origin: 60% 46%;
+  will-change: opacity, transform;
+  -webkit-mask-image: radial-gradient(
+    116% 118% at 54% 43%,
+    #000 calc(26% + var(--pk-rv, 1) * 56%),
+    rgba(0, 0, 0, 0.55) calc(52% + var(--pk-rv, 1) * 46%),
+    transparent calc(74% + var(--pk-rv, 1) * 46%)
+  );
+  mask-image: radial-gradient(
+    116% 118% at 54% 43%,
+    #000 calc(26% + var(--pk-rv, 1) * 56%),
+    rgba(0, 0, 0, 0.55) calc(52% + var(--pk-rv, 1) * 46%),
+    transparent calc(74% + var(--pk-rv, 1) * 46%)
+  );
+}
+
+.pk-hero__portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 48% 40%;
+  filter: grayscale(1) contrast(1.05) brightness(0.97) sepia(0.06);
+  pointer-events: none;
+  user-select: none;
+}
+
+.pk-hero__particles {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center;
-  background: var(--bg, var(--pk-bg));
+  display: block;
   pointer-events: none;
 }
 
-/* A cream wash keeps the portfolio's identity and the copy readable without
-   hiding the bird. It sits under the word so the letters still blend with
-   the film. */
+/* A cream wash keeps the portfolio's identity and the copy readable over
+   the portrait. It sits under the word so the letters still blend with
+   the image. */
 .pk-hero__wash {
   position: absolute;
   inset: 0;
@@ -683,13 +719,39 @@ body.pk-hero-page .site-head:not(.is-scrolled) .nav-indicator {
     justify-content: flex-start;
   }
 
-  /* On a phone the film keeps the top of the screen and fades into the hero
-     surface, so the bird stays whole instead of being cropped to its centre. */
+  /* On a phone the portrait keeps the top of the screen and fades into the
+     hero surface, so the person stays whole instead of being cropped. */
   .pk-hero__media {
     inset: 0 0 auto 0;
     height: 58svh;
-    -webkit-mask-image: linear-gradient(180deg, #000 68%, transparent 100%);
-    mask-image: linear-gradient(180deg, #000 68%, transparent 100%);
+  }
+
+  .pk-hero__portrait {
+    width: 100%;
+    height: 100%;
+    transform-origin: 50% 44%;
+    -webkit-mask-image:
+      radial-gradient(
+        100% 100% at 50% 42%,
+        #000 calc(30% + var(--pk-rv, 1) * 52%),
+        rgba(0, 0, 0, 0.55) calc(56% + var(--pk-rv, 1) * 42%),
+        transparent calc(78% + var(--pk-rv, 1) * 42%)
+      ),
+      linear-gradient(180deg, #000 0%, #000 62%, transparent 96%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      radial-gradient(
+        100% 100% at 50% 42%,
+        #000 calc(30% + var(--pk-rv, 1) * 52%),
+        rgba(0, 0, 0, 0.55) calc(56% + var(--pk-rv, 1) * 42%),
+        transparent calc(78% + var(--pk-rv, 1) * 42%)
+      ),
+      linear-gradient(180deg, #000 0%, #000 62%, transparent 96%);
+    mask-composite: intersect;
+  }
+
+  .pk-hero__portrait img {
+    object-position: 50% 36%;
   }
 
   .pk-hero__grid {
@@ -722,10 +784,6 @@ body.pk-hero-page .site-head:not(.is-scrolled) .nav-indicator {
         rgba(244, 239, 228, 0.9) 56%,
         rgba(244, 239, 228, 0.96) 100%
       );
-  }
-
-  .pk-hero__video {
-    object-position: 50% 42%;
   }
 
   .pk-hero__title {
@@ -832,7 +890,14 @@ body.pk-hero-page .site-head:not(.is-scrolled) .nav-indicator {
     display: none;
   }
 
-  .pk-hero__video {
-    object-position: center;
+  .pk-hero__portrait {
+    opacity: 0.98 !important;
+    transform: none !important;
+    filter: none;
+    will-change: auto;
+  }
+
+  .pk-hero__portrait img {
+    object-position: 50% 38%;
   }
 }
