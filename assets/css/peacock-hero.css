@@ -63,7 +63,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 45% 35%;
+  object-position: 48% 10%;
   filter: grayscale(1) contrast(1.04) brightness(0.96);
   pointer-events: none;
   user-select: none;
@@ -712,7 +712,7 @@ body.pk-hero-page .site-head:not(.is-scrolled) .nav-indicator {
   /* On a phone the portrait still covers the whole hero; the crop is shifted
      so the face and body stay inside the narrow frame. */
   .pk-hero__portrait img {
-    object-position: 44% 50%;
+    object-position: 48% 50%;
   }
 
   .pk-hero__grid {
@@ -863,6 +863,6 @@ body.pk-hero-page .site-head:not(.is-scrolled) .nav-indicator {
   }
 
   .pk-hero__portrait img {
-    object-position: 45% 35%;
+    object-position: 48% 10%;
   }
 }
