@@ -883,6 +883,10 @@ body.page-cinematic { background: var(--cream); }
 
 .page-cinematic .cine-about__media { margin: 0; }
 
+/* The portrait reveal runs faster than the default, so the photo is in
+   place quickly when it scrolls into view. */
+.page-cinematic .cine-about__media[data-reveal] { --reveal-duration: 0.5s; }
+
 .page-cinematic .cine-about__frame {
   position: relative;
   overflow: hidden;
