@@ -7,17 +7,17 @@
    ========================================================================== */
 
 .pk-hero {
-  --pk-ink: #12281F;
-  --pk-ink-soft: rgba(18, 40, 31, 0.72);
-  --pk-ink-mute: rgba(18, 40, 31, 0.56);
+  --pk-ink: #F1EEE6;
+  --pk-ink-soft: rgba(241, 238, 230, 0.78);
+  --pk-ink-mute: rgba(241, 238, 230, 0.56);
   --pk-cream: #F4EFE4;
   --pk-gold-a: #E2C482;
   --pk-gold-b: #B0843C;
-  --pk-emerald: #0E6B54;
-  --pk-cobalt: #2B4A9B;
-  --pk-line: rgba(18, 40, 31, 0.16);
-  --pk-line-soft: rgba(18, 40, 31, 0.09);
-  --pk-bg: #F4EFE4; /* cream page surface */
+  --pk-emerald: #7CC7A8;
+  --pk-cobalt: #9ED4BD;
+  --pk-line: rgba(241, 238, 230, 0.18);
+  --pk-line-soft: rgba(241, 238, 230, 0.1);
+  --pk-bg: #141414; /* dark charcoal film surface */
   --pk-ghost: #B1B8B0;
   --pk-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --pk-serif: "Instrument Serif", "Times New Roman", Georgia, serif;
@@ -29,7 +29,7 @@
   min-height: 100vh;
   min-height: 100svh;
   overflow: hidden;
-  background: var(--pk-cream);
+  background: var(--pk-bg);
   color: var(--pk-ink);
 }
 
@@ -38,21 +38,20 @@
 .pk-hero__media {
   position: absolute;
   inset: 0;
-  z-index: 0;
   pointer-events: none;
 }
 
 /* Portrait: covers the whole Hero section as its background image, cropped
-   with object-fit: cover so it never stretches. The cream wash above it and
-   the hero copy, cards and strip (higher z-index) stay on top. --pk-rv (0..1)
-   is written by peacock-hero.js during the particle reveal; the default of 1
-   keeps the portrait visible without script. */
+   with object-fit: cover so it never stretches. The dark cinematic overlay
+   above it and the hero copy, cards and strip (higher z-index) stay on top.
+   --pk-rv (0..1) is written by peacock-hero.js during the particle reveal;
+   the default of 1 keeps the portrait visible without script. */
 .pk-hero__portrait {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  opacity: calc(0.94 * var(--pk-rv, 1));
+  opacity: var(--pk-rv, 1);
   transform: scale(calc(0.985 + 0.015 * var(--pk-rv, 1)));
   transform-origin: 50% 45%;
   will-change: opacity, transform;
@@ -63,8 +62,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 48% 10%;
-  filter: grayscale(1) contrast(1.04) brightness(0.96);
+  object-position: 45% 40%;
+  filter: grayscale(1) contrast(1.1) brightness(0.82);
   pointer-events: none;
   user-select: none;
 }
@@ -72,16 +71,17 @@
 .pk-hero__particles {
   position: absolute;
   inset: 0;
+  z-index: 2;
   width: 100%;
   height: 100%;
   display: block;
   pointer-events: none;
 }
 
-/* Cream gradient overlay that blends the full-bleed portrait into the cream
-   design: strongest behind the copy on the left, under the fixed navigation
-   at the top, and at the bottom into the strip. The right side stays clearer
-   so the photograph reads through. */
+/* Dark cinematic overlay over the full-bleed portrait: strongest behind the
+   copy on the left, under the fixed navigation at the top, and at the bottom
+   into the strip. The centre-right stays clearer so the face and photographic
+   texture read through, and a soft vignette adds depth at the edges. */
 .pk-hero__wash {
   position: absolute;
   inset: 0;
@@ -90,23 +90,25 @@
   background:
     linear-gradient(
       180deg,
-      rgba(244, 239, 228, 0.92) 0%,
-      rgba(244, 239, 228, 0.58) 5%,
-      rgba(244, 239, 228, 0) 14%
-    ),
-    linear-gradient(
-      0deg,
-      rgba(244, 239, 228, 0.95) 0%,
-      rgba(244, 239, 228, 0.6) 6%,
-      rgba(244, 239, 228, 0) 16%
+      rgba(10, 10, 10, 0.78) 0%,
+      rgba(10, 10, 10, 0.42) 7%,
+      rgba(10, 10, 10, 0) 18%,
+      rgba(10, 10, 10, 0) 58%,
+      rgba(10, 10, 10, 0.42) 84%,
+      rgba(10, 10, 10, 0.76) 100%
     ),
     linear-gradient(
       90deg,
-      rgba(244, 239, 228, 0.96) 0%,
-      rgba(244, 239, 228, 0.88) 24%,
-      rgba(244, 239, 228, 0.52) 42%,
-      rgba(244, 239, 228, 0.1) 60%,
-      rgba(244, 239, 228, 0) 72%
+      rgba(8, 8, 8, 0.88) 0%,
+      rgba(8, 8, 8, 0.74) 24%,
+      rgba(8, 8, 8, 0.42) 46%,
+      rgba(8, 8, 8, 0.16) 62%,
+      rgba(8, 8, 8, 0.42) 100%
+    ),
+    radial-gradient(
+      115% 95% at 54% 42%,
+      rgba(0, 0, 0, 0) 34%,
+      rgba(0, 0, 0, 0.5) 100%
     );
 }
 
@@ -128,8 +130,8 @@
   letter-spacing: 0.01em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: #AEB7AD;
-  mix-blend-mode: darken;
+  color: rgba(244, 239, 228, 0.16);
+  mix-blend-mode: normal;
   opacity: 0;
   pointer-events: none;
   transition: opacity 1.6s ease, letter-spacing 2.4s var(--pk-ease);
@@ -264,9 +266,9 @@
   gap: 12px;
   min-height: 54px;
   padding: 0 28px;
-  border: 1px solid rgba(15, 42, 34, 0.5);
+  border: 1px solid rgba(124, 199, 168, 0.55);
   border-radius: 999px;
-  background: linear-gradient(100deg, #163A2E 0%, #0F2A22 52%, #0B201A 100%);
+  background: linear-gradient(100deg, #1F5C48 0%, #164435 52%, #103328 100%);
   color: var(--pk-cream);
   font-family: var(--mono);
   font-size: 10px;
@@ -274,7 +276,7 @@
   letter-spacing: 0.22em;
   text-transform: uppercase;
   text-decoration: none;
-  box-shadow: 0 18px 34px -26px rgba(15, 42, 34, 0.55);
+  box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.75);
   transition: transform 0.3s var(--pk-ease), box-shadow 0.3s var(--pk-ease),
     filter 0.3s var(--pk-ease);
 }
@@ -282,7 +284,7 @@
 .pk-cta:hover {
   transform: translateY(-1px);
   filter: brightness(1.12);
-  box-shadow: 0 22px 40px -26px rgba(15, 42, 34, 0.7);
+  box-shadow: 0 24px 46px -24px rgba(0, 0, 0, 0.85);
 }
 
 .pk-cta span {
@@ -295,7 +297,7 @@
   align-items: center;
   gap: 8px;
   padding-bottom: 3px;
-  border-bottom: 1px solid rgba(18, 40, 31, 0.32);
+  border-bottom: 1px solid rgba(241, 238, 230, 0.42);
   font-family: var(--mono);
   font-size: 10px;
   line-height: 1;
@@ -366,10 +368,10 @@
   padding: 20px 22px;
   border: 1px solid var(--pk-line);
   border-radius: 18px;
-  background: rgba(250, 247, 240, 0.72);
-  -webkit-backdrop-filter: blur(16px) saturate(1.04);
-  backdrop-filter: blur(16px) saturate(1.04);
-  box-shadow: 0 28px 54px -40px rgba(9, 24, 19, 0.75);
+  background: rgba(16, 16, 16, 0.46);
+  -webkit-backdrop-filter: blur(16px) saturate(1);
+  backdrop-filter: blur(16px) saturate(1);
+  box-shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.8);
 }
 
 .pk-card--b {
@@ -402,10 +404,10 @@
   padding: 11px 18px;
   border: 1px solid var(--pk-line);
   border-radius: 14px;
-  background: rgba(244, 239, 228, 0.58);
-  -webkit-backdrop-filter: blur(16px) saturate(1.05);
-  backdrop-filter: blur(16px) saturate(1.05);
-  box-shadow: 0 22px 48px -42px rgba(9, 24, 19, 0.8);
+  background: rgba(14, 14, 14, 0.52);
+  -webkit-backdrop-filter: blur(16px) saturate(1);
+  backdrop-filter: blur(16px) saturate(1);
+  box-shadow: 0 22px 48px -42px rgba(0, 0, 0, 0.8);
 }
 
 .pk-hero__place,
@@ -430,7 +432,7 @@
   height: 5px;
   border-radius: 50%;
   background: var(--pk-emerald);
-  box-shadow: 0 0 0 3px rgba(14, 107, 84, 0.14);
+  box-shadow: 0 0 0 3px rgba(124, 199, 168, 0.16);
 }
 
 .pk-hero__stats {
@@ -473,13 +475,13 @@
   padding: 9px 16px;
   border: 1px solid rgba(176, 132, 60, 0.6);
   border-radius: 999px;
-  background: rgba(226, 196, 130, 0.16);
+  background: rgba(226, 196, 130, 0.1);
   font-family: var(--mono);
   font-size: 9px;
   line-height: 1;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #6F5220;
+  color: #E2C482;
   cursor: pointer;
   transition: background-color 0.3s var(--pk-ease), color 0.3s var(--pk-ease),
     border-color 0.3s var(--pk-ease);
@@ -525,9 +527,9 @@
   align-items: center;
   gap: 10px;
   padding: 14px 24px;
-  border: 1px solid rgba(18, 40, 31, 0.22);
+  border: 1px solid rgba(241, 238, 230, 0.24);
   border-radius: 999px;
-  background: rgba(244, 239, 228, 0.74);
+  background: rgba(14, 14, 14, 0.6);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
   font-family: var(--mono);
@@ -542,8 +544,8 @@
 }
 
 .pk-hero__play:hover {
-  background: var(--pk-ink);
-  color: var(--pk-cream);
+  background: var(--pk-cream);
+  color: #12281F;
 }
 
 .pk-hero__play[hidden] {
@@ -605,68 +607,71 @@ body.pk-hero-page .site-head .mobile-menu { pointer-events: auto; }
 /* ---------------------------------------------------- nav over the hero -- */
 
 body.pk-hero-page .site-head:not(.is-scrolled) {
-  color: var(--pk-ink, #12281F);
+  color: #F1EEE6;
 }
 
 body.pk-hero-page .site-head:not(.is-scrolled) .brand {
-  color: #12281F;
+  color: #F1EEE6;
 }
 
 body.pk-hero-page .site-head:not(.is-scrolled) .brand:hover .brand__mark {
-  background: #12281F;
-  color: #F4EFE4;
+  background: #F1EEE6;
+  color: #12281F;
 }
 
 body.pk-hero-page .site-head:not(.is-scrolled) .nav-links a:not(.nav-cv):not(.nav-social) {
-  color: rgba(18, 40, 31, 0.64);
+  color: rgba(241, 238, 230, 0.68);
 }
 
 body.pk-hero-page .site-head:not(.is-scrolled) .nav-links a:not(.nav-cv):not(.nav-social):hover,
 body.pk-hero-page .site-head:not(.is-scrolled) .nav-links a:not(.nav-cv):not(.nav-social):focus-visible {
-  color: #12281F;
+  color: #F1EEE6;
 }
 
 body.pk-hero-page .site-head:not(.is-scrolled) .nav-links a[aria-current="page"] {
-  color: #12281F;
+  color: #F1EEE6;
 }
 
 body.pk-hero-page .site-head:not(.is-scrolled) .nav-links a[aria-current="page"]::after {
-  background: #0E6B54;
+  background: #7CC7A8;
 }
 
 body.pk-hero-page .site-head:not(.is-scrolled) .nav-social {
-  color: rgba(18, 40, 31, 0.7);
+  color: rgba(241, 238, 230, 0.72);
 }
 
 body.pk-hero-page .site-head:not(.is-scrolled) .nav-social:hover {
-  color: #0E6B54;
+  color: #7CC7A8;
 }
 
 body.pk-hero-page .site-head:not(.is-scrolled) .nav-cv {
-  color: #12281F;
-  border-color: rgba(18, 40, 31, 0.42);
+  color: #F1EEE6;
+  border-color: rgba(241, 238, 230, 0.46);
 }
 
 body.pk-hero-page .site-head:not(.is-scrolled) .nav-cv:hover {
-  background: #12281F;
-  border-color: #12281F;
-  color: #F4EFE4;
-}
-
-body.pk-hero-page .site-head:not(.is-scrolled) .nav-toggle {
+  background: #F1EEE6;
+  border-color: #F1EEE6;
   color: #12281F;
 }
 
+body.pk-hero-page .site-head:not(.is-scrolled) .nav-toggle {
+  color: #F1EEE6;
+}
+
 body.pk-hero-page .site-head:not(.is-scrolled) .nav-indicator {
-  background: #0E6B54;
+  background: #7CC7A8;
 }
 
 /* The shared layers declare `p { color: inherit }` and `a { color: inherit }`
    with a higher specificity than a single class, so the hero's own colours are
    restated with the scope in front of them. */
-.pk-hero .pk-hero__word { color: #AEB7AD; }
+.pk-hero .pk-hero__word { color: rgba(244, 239, 228, 0.16); }
+.pk-hero .pk-hero__title { color: var(--pk-ink); }
+.pk-hero .pk-hero__title em { color: var(--pk-emerald); }
 .pk-hero .pk-hero__eyebrow { color: var(--pk-ink-soft); }
 .pk-hero .pk-hero__tagline { color: var(--pk-ink); }
+.pk-hero .pk-hero__tagline em { color: var(--pk-cobalt); }
 .pk-hero .pk-hero__lede { color: var(--pk-ink-soft); }
 .pk-hero .pk-hero__place { color: var(--pk-ink-mute); }
 .pk-hero .pk-hero__status { color: var(--pk-ink); }
@@ -684,11 +689,11 @@ body.pk-hero-page .site-head:not(.is-scrolled) .nav-indicator {
 }
 
 .pk-cta:focus-visible {
-  outline-color: #0F2A22;
+  outline-color: #F4EFE4;
 }
 
 .pk-replay:focus-visible {
-  outline-color: #6F5220;
+  outline-color: #E2C482;
 }
 
 /* --------------------------------------------------------- responsive ---- */
@@ -712,7 +717,7 @@ body.pk-hero-page .site-head:not(.is-scrolled) .nav-indicator {
   /* On a phone the portrait still covers the whole hero; the crop is shifted
      so the face and body stay inside the narrow frame. */
   .pk-hero__portrait img {
-    object-position: 48% 50%;
+    object-position: 50% 50%;
   }
 
   .pk-hero__grid {
@@ -729,25 +734,25 @@ body.pk-hero-page .site-head:not(.is-scrolled) .nav-indicator {
     font-size: 22vw;
   }
 
-  /* On a phone the copy starts halfway down the hero, so the cream wash rises
-     from the bottom behind the text and keeps the upper band clear. */
+  /* On a phone the copy starts halfway down the hero, so the dark overlay
+     rises from the bottom behind the text and keeps the face band clear. */
   .pk-hero__wash {
     background:
       linear-gradient(
         180deg,
-        rgba(244, 239, 228, 0.92) 0%,
-        rgba(244, 239, 228, 0.6) 6%,
-        rgba(244, 239, 228, 0) 14%
+        rgba(10, 10, 10, 0.8) 0%,
+        rgba(10, 10, 10, 0.46) 6%,
+        rgba(10, 10, 10, 0) 16%
       ),
       linear-gradient(
         0deg,
-        rgba(244, 239, 228, 0.98) 0%,
-        rgba(244, 239, 228, 0.95) 36%,
-        rgba(244, 239, 228, 0.82) 48%,
-        rgba(244, 239, 228, 0.6) 57%,
-        rgba(244, 239, 228, 0.36) 66%,
-        rgba(244, 239, 228, 0.12) 76%,
-        rgba(244, 239, 228, 0) 86%
+        rgba(10, 10, 10, 0.94) 0%,
+        rgba(10, 10, 10, 0.86) 36%,
+        rgba(10, 10, 10, 0.62) 48%,
+        rgba(10, 10, 10, 0.38) 57%,
+        rgba(10, 10, 10, 0.18) 66%,
+        rgba(10, 10, 10, 0.04) 76%,
+        rgba(10, 10, 10, 0) 86%
       );
   }
 
@@ -856,13 +861,13 @@ body.pk-hero-page .site-head:not(.is-scrolled) .nav-indicator {
   }
 
   .pk-hero__portrait {
-    opacity: 0.94 !important;
+    opacity: 1 !important;
     transform: none !important;
     filter: none;
     will-change: auto;
   }
 
   .pk-hero__portrait img {
-    object-position: 48% 10%;
+    object-position: 45% 40%;
   }
 }

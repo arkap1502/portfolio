@@ -147,9 +147,9 @@
   }
 
   var TONES = [
-    [18, 40, 31],    /* deep green ink */
-    [176, 132, 60],  /* muted gold */
-    [244, 239, 228]  /* warm cream highlight */
+    [226, 232, 226], /* pale mist */
+    [226, 196, 130], /* muted gold */
+    [124, 199, 168]  /* soft green accent */
   ];
 
   function initGather() {
