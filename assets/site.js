@@ -81,7 +81,7 @@
               return;
             }
             var word = document.createElement('span');
-            word.className = 'ap-word';
+            word.className = count % 2 ? 'ap-word ap-word--even' : 'ap-word';
             word.style.setProperty('--w', String(count));
             word.textContent = part;
             fragment.appendChild(word);
@@ -956,10 +956,13 @@
           var box = img.parentNode.getBoundingClientRect();
           if (box.bottom < -200 || box.top > viewport + 200) return;
 
-          /* -1 at the top of the travel, 1 at the bottom, 0 mid-screen. */
+          /* -1 at the top of the travel, 1 at the bottom, 0 mid-screen. An
+             attribute value sets a shorter travel for tightly framed images. */
+          var own = parseFloat(img.getAttribute('data-parallax'));
+          var travel = own > 0 ? own : depth;
           var mid = box.top + box.height / 2;
           var progress = Math.min(Math.max((mid - viewport / 2) / viewport, -1), 1);
-          var shift = Math.round(-progress * depth * 2) / 2;
+          var shift = Math.round(-progress * travel * 2) / 2;
 
           if (lastY[index] === shift) return;
           lastY[index] = shift;
@@ -980,6 +983,75 @@
         queueParallax();
       }, { passive: true });
       queueParallax();
+    }
+
+    /* --------------------------------------------- chapter exit drift */
+
+    /* Only the last sliver of a chapter fades and drifts up as the next one
+       takes the screen. The value is scrubbed from scroll position in the
+       same batched frame as the rest, so scrolling back up reverses it
+       without a restart. The certificate stage keeps its own motion and is
+       skipped. */
+
+    var exits = Array.prototype.slice.call(
+      document.querySelectorAll('.cine-chapter, .cine-section, section.section')
+    ).filter(function (node) {
+      return !node.matches('.cert-gallery, .certificate-section') &&
+        !node.querySelector('.cert-gallery, .cert-editorial__head');
+    });
+
+    var exitQueued = false;
+    var lastExit = [];
+
+    if (exits.length) {
+      function clearExit(node, index) {
+        lastExit[index] = 0;
+        node.style.removeProperty('--chapter-exit');
+        node.classList.remove('has-chapter-exit');
+      }
+
+      function paintExits() {
+        exitQueued = false;
+        if (reduced.matches) return;
+        var viewport = window.innerHeight || 1;
+        var start = viewport * 0.82;
+
+        exits.forEach(function (node, index) {
+          var box = node.getBoundingClientRect();
+          var value = 0;
+
+          if (box.bottom < start) {
+            value = Math.min(Math.max((start - box.bottom) / start, 0), 1);
+            value = Math.round(value * 100) / 100;
+          }
+
+          if (lastExit[index] === value) return;
+          lastExit[index] = value;
+
+          if (value === 0) {
+            clearExit(node, index);
+          } else {
+            node.style.setProperty('--chapter-exit', String(value));
+            node.classList.add('has-chapter-exit');
+          }
+        });
+      }
+
+      function queueExits() {
+        if (exitQueued) return;
+        exitQueued = true;
+        window.requestAnimationFrame(paintExits);
+      }
+
+      on(window, 'scroll', queueExits, { passive: true });
+      on(window, 'resize', function () { lastExit = []; queueExits(); }, { passive: true });
+      on(window, 'load', queueExits);
+      on(window, 'pageshow', function () { lastExit = []; queueExits(); });
+      on(document, 'visibilitychange', function () { if (!document.hidden) { lastExit = []; queueExits(); } });
+      teardown.push(function () {
+        exits.forEach(function (node, index) { clearExit(node, index); });
+      });
+      queueExits();
     }
 
     /* ------------------------------------------------- footer progress */
@@ -1138,6 +1210,7 @@
           button.style.removeProperty('--mag-y');
         });
         frames.forEach(function (img) { img.style.removeProperty('--px-y'); });
+        exits.forEach(function (node, index) { lastExit[index] = 0; node.style.removeProperty('--chapter-exit'); node.classList.remove('has-chapter-exit'); });
       });
     }
 

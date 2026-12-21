@@ -2203,18 +2203,92 @@ html.motion-ready [data-reveal="curtain"].is-revealed { animation-name: motion-c
   to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 
-/* Media clips upward into place behind a short rise. */
+/* Media opens along a slanted edge: the mask sweeps from the left with a
+   diagonal leading edge, then squares off as the content rises into place.
+   The last keyframe is the full box, and the settled state removes the clip
+   entirely, so the original layout and framing never change. */
 @keyframes motion-curtain {
-  from {
-    opacity: 0.4;
-    transform: translate3d(0, 18px, 0);
-    clip-path: inset(0 0 100% 0);
+  0% {
+    opacity: 0.35;
+    transform: translate3d(0, 20px, 0);
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
   }
-  to {
+  55% {
+    clip-path: polygon(0 0, 100% 0, 90% 100%, 0 100%);
+  }
+  100% {
     opacity: 1;
     transform: translate3d(0, 0, 0);
-    clip-path: inset(0 0 0 0);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
   }
+}
+
+/* Project media arrive as a sheet in perspective: a small turn on the Y axis
+   that squares up as the diagonal mask opens. Reverse rows turn the other
+   way, so each pair reads as one coordinated spread. After the entrance the
+   settled state frees the transform for the existing tilt and hover. */
+
+html.motion-ready .page-cinematic .cine-project__media[data-reveal="curtain"].is-revealed {
+  --reveal-duration: 1.15s;
+  animation-name: motion-spotlight;
+}
+
+html.motion-ready .page-cinematic .cine-project--reverse .cine-project__media[data-reveal="curtain"].is-revealed {
+  animation-name: motion-spotlight-reverse;
+}
+
+html.motion-ready .work-feature .cine-feature-shot[data-reveal="curtain"].is-revealed {
+  --reveal-duration: 1.15s;
+  animation-name: motion-spotlight;
+}
+
+@keyframes motion-spotlight {
+  0% {
+    opacity: 0.35;
+    transform: perspective(1200px) translate3d(0, 26px, 0) rotateY(-4deg) rotateX(1.5deg);
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  }
+  55% {
+    clip-path: polygon(0 0, 100% 0, 89% 100%, 0 100%);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+@keyframes motion-spotlight-reverse {
+  0% {
+    opacity: 0.35;
+    transform: perspective(1200px) translate3d(0, 26px, 0) rotateY(4deg) rotateX(1.5deg);
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  }
+  55% {
+    clip-path: polygon(0 0, 100% 0, 89% 100%, 0 100%);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+/* Images inside a curtain settle from a slight push-in as the mask opens.
+   The keyframe drives the independent `scale` property, so it composes with
+   each image's own transform (hover zoom, parallax) and ends at its exact
+   original size. */
+
+html.motion-ready [data-reveal="curtain"].is-revealed img,
+html.motion-ready [data-reveal="media"].is-revealed img {
+  --img-settle: 1.06;
+  animation: motion-image-settle 1.5s var(--motion-ease) both;
+}
+
+@keyframes motion-image-settle {
+  from { scale: var(--img-settle, 1.06); opacity: 0.55; }
+  55% { opacity: 0.92; }
+  to { scale: 1; opacity: 1; }
 }
 
 /* ------------------------------------------------------- word reveals ---- */
@@ -2223,11 +2297,19 @@ html.motion-ready [data-reveal="curtain"].is-revealed { animation-name: motion-c
    script. Each word rises on its own delay, so the line resolves word by
    word. Inline-block keeps the text baseline and line breaks unchanged. */
 
-html.motion-ready [data-reveal="mask"] { --word-step: 55ms; }
+html.motion-ready [data-reveal="mask"] { --word-step: 55ms; --word-drift: 0.16em; }
 
 html.motion-ready .ap-word { display: inline-block; }
 
-html.motion-ready [data-reveal="mask"] .ap-word { opacity: 0; }
+/* Neighbouring words start on opposite sides of their line and move in to
+   rest together: a small vertical rise plus a horizontal step. The words,
+   their order, weight and line breaks stay exactly as written. */
+html.motion-ready [data-reveal="mask"] .ap-word {
+  --word-x: calc(var(--word-drift) * -1);
+  opacity: 0;
+}
+
+html.motion-ready [data-reveal="mask"] .ap-word--even { --word-x: var(--word-drift); }
 
 html.motion-ready [data-reveal="mask"].is-revealed .ap-word {
   animation: motion-word 0.8s var(--motion-ease) both;
@@ -2235,12 +2317,18 @@ html.motion-ready [data-reveal="mask"].is-revealed .ap-word {
 }
 
 @keyframes motion-word {
-  from { opacity: 0; transform: translate3d(0, 0.36em, 0); }
+  from { opacity: 0; transform: translate3d(var(--word-x, 0px), 0.4em, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 @media (max-width: 767px) {
-  html.motion-ready [data-reveal="mask"] { --word-step: 32ms; }
+  html.motion-ready [data-reveal="mask"] { --word-step: 32ms; --word-drift: 0.09em; }
+
+  html.motion-ready [data-reveal="curtain"].is-revealed img,
+  html.motion-ready [data-reveal="media"].is-revealed img {
+    --img-settle: 1.035;
+    animation-duration: 1.05s;
+  }
 }
 
 /* ------------------------------------------------------- hero depth ----- */
@@ -2304,6 +2392,19 @@ html.motion-fallback .ap-word {
   animation: none !important;
 }
 
+html.motion-fallback [data-reveal="curtain"] img,
+html.motion-fallback [data-reveal="media"] img {
+  scale: none !important;
+  opacity: 1 !important;
+  animation: none !important;
+}
+
+html.motion-fallback .has-chapter-exit {
+  opacity: 1 !important;
+  transform: none !important;
+  will-change: auto !important;
+}
+
 /* If the interaction script never arrives, the failsafe class also lifts the
    opening curtain. A purely visual intro must never hold the site hostage. */
 html.motion-fallback.intro-play {
@@ -2328,6 +2429,19 @@ html.motion-fallback .intro { display: none !important; }
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;
+  }
+
+  html.motion-ready [data-reveal="curtain"] img,
+  html.motion-ready [data-reveal="media"] img {
+    scale: none !important;
+    opacity: 1 !important;
+    animation: none !important;
+  }
+
+  html.motion-ready .has-chapter-exit {
+    opacity: 1 !important;
+    transform: none !important;
+    will-change: auto !important;
   }
 
   html.no-intro .home-hero__copy > *,
@@ -3119,6 +3233,13 @@ html .nav-links.has-indicator a[aria-current="page"] { text-decoration: none; }
   will-change: transform;
 }
 
+/* The About print is framed tight to the photo, so its drift uses a smaller
+   zoom and, through the attribute value, a shorter travel than the archive
+   frames. */
+.about-hero__photo img[data-parallax] {
+  transform: translate3d(0, var(--px-y, 0px), 0) scale(1.03);
+}
+
 /* ---------------------------------------------------- page transitions --- */
 
 main,
@@ -3556,6 +3677,25 @@ html.is-page-leaving .site-footer { opacity: 0; }
 @media (hover: hover) {
   .explore__card:hover { background: rgba(11, 11, 11, 0.04); }
   .explore__card:hover .explore__title { text-decoration: underline; text-underline-offset: 4px; }
+}
+
+/* --------------------------------------------------- chapter exit -------- */
+
+/* A chapter that has almost left the top of the viewport drifts up a little
+   and dims a little as the next one takes the screen. The value is scrubbed
+   from scroll position, so scrolling back up reverses it without a restart. */
+
+html.motion-ready .has-chapter-exit {
+  opacity: calc(1 - var(--chapter-exit, 0) * 0.12);
+  transform: translate3d(0, calc(var(--chapter-exit, 0) * -14px), 0);
+  will-change: opacity, transform;
+}
+
+@media (max-width: 767px) {
+  html.motion-ready .has-chapter-exit {
+    opacity: calc(1 - var(--chapter-exit, 0) * 0.08);
+    transform: translate3d(0, calc(var(--chapter-exit, 0) * -8px), 0);
+  }
 }
 
 /* --------------------------------------------------- scroll progress ----- */
