@@ -2129,9 +2129,47 @@ body.page-cinematic { background: var(--cream); }
   .page-cinematic .cine-timeline__item { grid-template-columns: 150px minmax(0, 1fr); }
   .page-cinematic .cine-timeline__what { grid-column: 2; }
   .page-cinematic .ledger__head { display: none; }
-  .page-cinematic .ledger__row { grid-template-columns: 46px minmax(0, 1fr) 60px; }
-  .page-cinematic .ledger__what { grid-column: 2; }
+  /* Explicit placement: number in its own column, then title, description and
+     links stacked in the content column. Auto-placement put the title in the
+     narrow number column and the description beside it on the same row. */
+  .page-cinematic .ledger__row {
+    grid-template-columns: 46px minmax(0, 1fr);
+    row-gap: 6px;
+    padding: 16px 0;
+  }
+  .page-cinematic .ledger__no { grid-column: 1; grid-row: 1; }
+  .page-cinematic .ledger__project { grid-column: 2; grid-row: 1; min-width: 0; }
+  .page-cinematic .ledger__what { grid-column: 2; grid-row: 2; min-width: 0; }
+  .page-cinematic .ledger__status { grid-column: 2; grid-row: 3; text-align: left; justify-self: start; }
+  .page-cinematic .ledger__status--stack { align-items: flex-start; }
+  .page-cinematic .ledger__status a { display: inline-flex; align-items: center; min-height: 38px; }
   .page-cinematic .ledger__tag { display: none; }
+
+  /* Invisible tap padding: keeps the look, widens the touch area. */
+  .page-cinematic .cine-link,
+  .page-cinematic .site-footer__col a,
+  .page-cinematic .site-footer__top,
+  .page-cinematic .cine-footer__cta,
+  .page-cinematic .contact-mail__value { position: relative; }
+  .page-cinematic .cine-link::after {
+    content: "";
+    position: absolute;
+    inset: -12px -8px;
+  }
+  .page-cinematic .site-footer__col a::after {
+    content: "";
+    position: absolute;
+    inset: -8px -6px;
+  }
+  .page-cinematic .site-footer__top::after,
+  .page-cinematic .cine-footer__cta::after,
+  .page-cinematic .contact-mail__value::after {
+    content: "";
+    position: absolute;
+    inset: -10px -4px;
+  }
+  .page-cinematic .chip-btn { min-height: 36px; }
+
   .page-cinematic .site-footer__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 
@@ -2177,10 +2215,49 @@ body.page-cinematic { background: var(--cream); }
   .page-cinematic .cine-footer__cta { font-size: 1.1rem; }
   .page-cinematic .site-footer__base .wrap { flex-direction: column; align-items: flex-start; }
   .page-cinematic .cine-footer__wordmark span { font-size: clamp(3rem, 20vw, 5.4rem); }
-  .page-cinematic .ledger__row { grid-template-columns: 34px minmax(0, 1fr); padding: 15px 0; }
-  .page-cinematic .ledger__status { grid-column: 2; }
-  .page-cinematic .ledger__project { font-size: 17px; }
+  /* Mobile archive: one column. Number, title, description, links, divider. */
+  .page-cinematic .ledger__row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 8px;
+    padding: 18px 0;
+  }
+  .page-cinematic .ledger__no,
+  .page-cinematic .ledger__project,
+  .page-cinematic .ledger__what,
+  .page-cinematic .ledger__status {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: stretch;
+  }
+  .page-cinematic .ledger__project {
+    font-size: 18px;
+    line-height: 1.25;
+    overflow-wrap: break-word;
+  }
+  .page-cinematic .ledger__what { font-size: 14px; line-height: 1.55; }
+
+  /* About portrait: the fixed 386px print was wider than the phone column,
+     so the figure now tracks the column and the pin stays centred on it. */
+  .page-cinematic .about-hero { row-gap: 48px; }
+  .page-cinematic .about-hero__figure {
+    container-type: inline-size;
+    width: 100%;
+    max-width: 386px;
+    min-width: 0;
+    --about-photo-center: 50%;
+  }
+  .page-cinematic .about-hero__photo { width: 100%; max-width: 100%; }
+  .page-cinematic .about-swing::before {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 386 / 481;
+  }
+  .page-cinematic .about-hero__figure figcaption {
+    transform-origin: 50% calc(-1 * (100cqi * 481 / 386 + var(--about-cap-gap)));
+  }
+
   .page-cinematic .studies__tabs { flex-direction: column; align-items: stretch; }
+  .page-cinematic .studies__tab { min-height: 44px; }
   .page-cinematic .studies__tab { justify-content: space-between; }
   .page-cinematic .cine-page-title { font-size: clamp(2.5rem, 12vw, 3.6rem); }
   .page-cinematic .cine-contact { padding-top: 64px; padding-bottom: 64px; }
