@@ -2138,6 +2138,7 @@ html.motion-ready [data-reveal="scale"] { --reveal-duration: 0.95s; }
 html.motion-ready [data-reveal="mask"] { --reveal-duration: 1s; }
 html.motion-ready [data-reveal="media"] { --reveal-duration: 1.1s; }
 html.motion-ready [data-reveal="chip"] { --reveal-duration: 0.55s; }
+html.motion-ready [data-reveal="curtain"] { --reveal-duration: 1.05s; }
 
 html.motion-ready [data-reveal="fade"].is-revealed { animation-name: motion-fade; }
 html.motion-ready [data-reveal="left"].is-revealed { animation-name: motion-left; }
@@ -2147,6 +2148,7 @@ html.motion-ready [data-reveal="scale"].is-revealed { animation-name: motion-sca
 html.motion-ready [data-reveal="mask"].is-revealed { animation-name: motion-mask; }
 html.motion-ready [data-reveal="media"].is-revealed { animation-name: motion-media; }
 html.motion-ready [data-reveal="chip"].is-revealed { animation-name: motion-chip; }
+html.motion-ready [data-reveal="curtain"].is-revealed { animation-name: motion-curtain; }
 
 @keyframes motion-up {
   from { opacity: 0; transform: translate3d(0, 30px, 0); }
@@ -2199,6 +2201,46 @@ html.motion-ready [data-reveal="chip"].is-revealed { animation-name: motion-chip
 @keyframes motion-chip {
   from { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.94); }
   to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+/* Media clips upward into place behind a short rise. */
+@keyframes motion-curtain {
+  from {
+    opacity: 0.4;
+    transform: translate3d(0, 18px, 0);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* ------------------------------------------------------- word reveals ---- */
+
+/* Headings marked `mask` are split into `.ap-word` spans by the motion
+   script. Each word rises on its own delay, so the line resolves word by
+   word. Inline-block keeps the text baseline and line breaks unchanged. */
+
+html.motion-ready [data-reveal="mask"] { --word-step: 55ms; }
+
+html.motion-ready .ap-word { display: inline-block; }
+
+html.motion-ready [data-reveal="mask"] .ap-word { opacity: 0; }
+
+html.motion-ready [data-reveal="mask"].is-revealed .ap-word {
+  animation: motion-word 0.8s var(--motion-ease) both;
+  animation-delay: calc(var(--reveal-delay, 0ms) + 80ms + var(--w, 0) * var(--word-step));
+}
+
+@keyframes motion-word {
+  from { opacity: 0; transform: translate3d(0, 0.36em, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@media (max-width: 767px) {
+  html.motion-ready [data-reveal="mask"] { --word-step: 32ms; }
 }
 
 /* ------------------------------------------------------- hero depth ----- */
@@ -2256,6 +2298,12 @@ html.motion-fallback [data-reveal].is-revealed {
   pointer-events: auto !important;
 }
 
+html.motion-fallback .ap-word {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+}
+
 /* If the interaction script never arrives, the failsafe class also lifts the
    opening curtain. A purely visual intro must never hold the site hostage. */
 html.motion-fallback.intro-play {
@@ -2273,6 +2321,13 @@ html.motion-fallback .intro { display: none !important; }
     clip-path: none !important;
     animation: none !important;
     pointer-events: auto !important;
+  }
+
+  html.motion-ready .ap-word,
+  html.motion-ready [data-reveal="mask"] .ap-word {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
   }
 
   html.no-intro .home-hero__copy > *,
@@ -3128,6 +3183,7 @@ html.is-page-leaving .site-footer { opacity: 0; }
   .btn { transform: none !important; }
   [data-parallax] { transform: none !important; }
   .nav-indicator { display: none; }
+  .ap-scroll-progress { display: none !important; }
 
   main,
   .site-footer { transition: none; }
@@ -3501,6 +3557,35 @@ html.is-page-leaving .site-footer { opacity: 0; }
   .explore__card:hover { background: rgba(11, 11, 11, 0.04); }
   .explore__card:hover .explore__title { text-decoration: underline; text-underline-offset: 4px; }
 }
+
+/* --------------------------------------------------- scroll progress ----- */
+
+/* A 2px hairline fixed to the top edge of the viewport, written by site.js.
+   The navigation keeps its own height and position underneath. The fill is a
+   single transform, coloured from each page's own palette. */
+
+.ap-scroll-progress {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 130;
+  height: 2px;
+  pointer-events: none;
+}
+
+.ap-scroll-progress::after {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--pine);
+  transform: scaleX(var(--ap-scroll, 0));
+  transform-origin: 0 50%;
+  will-change: transform;
+}
+
+.has-dark-hero .ap-scroll-progress::after { background: var(--clay); }
+body:has(.cine-contact-page) .ap-scroll-progress::after { background: var(--lime); }
 
 /* --------------------------------------------------- footer additions ---- */
 

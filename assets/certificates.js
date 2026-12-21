@@ -226,6 +226,8 @@
   }
 
   stage.addEventListener('click', function (event) {
+    if (stage.classList.contains('is-entering')) stage.classList.remove('is-entering');
+
     var target = event.target;
     if (!target || !target.closest) return;
 
@@ -293,7 +295,8 @@
     var entrance = new IntersectionObserver(function (entries) {
       for (var i = 0; i < entries.length; i += 1) {
         if (!entries[i].isIntersecting) continue;
-        stage.classList.add('is-entered');
+        stage.classList.add('is-entered', 'is-entering');
+        window.setTimeout(function () { stage.classList.remove('is-entering'); }, 1700);
         entrance.disconnect();
         return;
       }

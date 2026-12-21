@@ -30,16 +30,20 @@
       }
 
       var revealNodes = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+      var compact = window.matchMedia('(max-width: 767px)');
 
       /* `data-stagger` turns a group into measured delays on its direct reveal
-         children. A `data-delay` on the child still wins. */
+         children. A `data-delay` on the child still wins. On small screens the
+         step and the ceiling are shortened so a group never trails the scroll. */
       Array.prototype.forEach.call(document.querySelectorAll('[data-stagger]'), function (group) {
         var step = parseFloat(group.getAttribute('data-stagger')) || 80;
         var index = 0;
 
         Array.prototype.forEach.call(group.children, function (child) {
           if (!child.hasAttribute('data-reveal')) return;
-          child.style.setProperty('--reveal-delay', Math.min(index * step, 700) + 'ms');
+          var scaled = compact.matches ? step * 0.6 : step;
+          var ceiling = compact.matches ? 380 : 700;
+          child.style.setProperty('--reveal-delay', Math.round(Math.min(index * scaled, ceiling)) + 'ms');
           index += 1;
         });
       });
@@ -47,6 +51,47 @@
       revealNodes.forEach(function (node) {
         var delay = node.getAttribute('data-delay');
         if (delay) node.style.setProperty('--reveal-delay', delay + 'ms');
+      });
+
+      /* Section headings marked `mask` split into single words, so the existing
+         clip reveal reads as a staggered line. Only text nodes are wrapped, so
+         the wording, inline tags, weight and wrapping stay as written. The
+         Hero has its own opening sequence and is never touched. */
+      var wordNodes = Array.prototype.slice.call(document.querySelectorAll('[data-reveal="mask"]'))
+        .filter(function (node) { return !node.closest('.pk-hero'); });
+
+      wordNodes.forEach(function (node) {
+        var walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT, null);
+        var texts = [];
+        while (walker.nextNode()) texts.push(walker.currentNode);
+
+        var count = 0;
+
+        texts.forEach(function (textNode) {
+          var value = textNode.nodeValue;
+          if (!value || !/\S/.test(value)) return;
+
+          var parts = value.split(/(\s+)/);
+          var fragment = document.createDocumentFragment();
+
+          parts.forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              fragment.appendChild(document.createTextNode(part));
+              return;
+            }
+            var word = document.createElement('span');
+            word.className = 'ap-word';
+            word.style.setProperty('--w', String(count));
+            word.textContent = part;
+            fragment.appendChild(word);
+            count += 1;
+          });
+
+          textNode.parentNode.replaceChild(fragment, textNode);
+        });
+
+        if (count) node.classList.add('has-words');
       });
 
       var observer;
@@ -898,7 +943,8 @@
     var frames = Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
 
     if (frames.length) {
-      var depth = 14;
+      /* Half the travel on small screens keeps the drift quiet on a phone. */
+      var depth = window.innerWidth < 768 ? 7 : 14;
       var parallaxQueued = false;
       var lastY = [];
 
@@ -928,7 +974,11 @@
       }
 
       on(window, 'scroll', queueParallax, { passive: true });
-      on(window, 'resize', function () { lastY = []; queueParallax(); }, { passive: true });
+      on(window, 'resize', function () {
+        depth = window.innerWidth < 768 ? 7 : 14;
+        lastY = [];
+        queueParallax();
+      }, { passive: true });
       queueParallax();
     }
 
@@ -965,6 +1015,50 @@
       on(window, 'load', queueProgress);
       queueProgress();
     }
+
+    /* ------------------------------------------------ scroll progress */
+
+    /* One hairline fixed to the top edge of the viewport. It is its own
+       element, so the navigation keeps its height and position; the fill is a
+       single transform on its pseudo-element, written in batched frames. */
+
+    var topProgress = document.createElement('div');
+    topProgress.className = 'ap-scroll-progress';
+    topProgress.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(topProgress);
+
+    var topQueued = false;
+    var lastTopProgress = -1;
+
+    function paintTopProgress() {
+      topQueued = false;
+      var scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      var value = scrollable > 0 ? Math.min(Math.max(window.scrollY / scrollable, 0), 1) : 0;
+      value = Math.round(value * 1000) / 1000;
+      if (value === lastTopProgress) return;
+      lastTopProgress = value;
+      topProgress.style.setProperty('--ap-scroll', String(value));
+    }
+
+    function queueTopProgress() {
+      if (document.hidden) {
+        paintTopProgress();
+        return;
+      }
+      if (topQueued) return;
+      topQueued = true;
+      window.requestAnimationFrame(paintTopProgress);
+    }
+
+    on(window, 'scroll', queueTopProgress, { passive: true });
+    on(window, 'resize', function () { lastTopProgress = -1; queueTopProgress(); }, { passive: true });
+    on(window, 'load', queueTopProgress);
+    on(window, 'pageshow', function () { lastTopProgress = -1; queueTopProgress(); });
+    on(document, 'visibilitychange', function () { if (!document.hidden) queueTopProgress(); });
+    teardown.push(function () {
+      if (topProgress.parentNode) topProgress.parentNode.removeChild(topProgress);
+    });
+    queueTopProgress();
 
     /* ------------------------------------------------ page transitions */
 
