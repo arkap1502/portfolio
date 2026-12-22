@@ -2,9 +2,12 @@
    HERO EDITORIAL — Home page only
    Foreground upgrade for .pk-hero and the new opening sequence overlay.
    Loaded after peacock-hero.css and cinematic-scroll.css; every rule is scoped
-   to .hero-intro, html.intro-play, or body.pk-hero-page .pk-hero so the
-   locked Hero background (media, portrait, particles, wash, word) and every
-   other page are untouched.
+   to .hero-intro, html.intro-play, or body.pk-hero-page .pk-hero / .site-head
+   so the locked Hero background (media, portrait, particles, wash, word) and
+   every other page are untouched.
+
+   Palette: warm ivory #F3EDE0, deep forest #0F2A22 / #1E3A30, muted sage
+   #9DB0A5 / #C9D4CC, restrained soft brass #C9AD7C.
    ========================================================================== */
 
 html.intro-play {
@@ -25,9 +28,9 @@ html.intro-play .hero-intro {
   --hi-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --hi-out: cubic-bezier(0.76, 0, 0.24, 1);
   --hi-serif: "Instrument Serif", "Times New Roman", Georgia, serif;
-  --hi-ink: #F1EEE6;
-  --hi-emerald: #7CC7A8;
-  --hi-gold: #E2C482;
+  --hi-ink: #F3EDE0;
+  --hi-sage: #C9D4CC;
+  --hi-brass: #C9AD7C;
   position: fixed;
   inset: 0;
   z-index: 250;
@@ -47,22 +50,22 @@ html.intro-play .hero-intro {
   left: 0;
   z-index: 0;
   height: 50.5%;
-  background: #0B0B0B;
+  background: #08120E; /* deep forest ink */
   will-change: transform;
 }
 
 .hero-intro__curtain--top {
   top: 0;
   background:
-    radial-gradient(62% 90% at 50% 100%, rgba(226, 196, 130, 0.08), rgba(226, 196, 130, 0) 70%),
-    #0B0B0B;
+    radial-gradient(62% 90% at 50% 100%, rgba(201, 173, 124, 0.09), rgba(201, 173, 124, 0) 70%),
+    #08120E;
 }
 
 .hero-intro__curtain--bottom {
   bottom: 0;
   background:
-    radial-gradient(62% 90% at 50% 0%, rgba(124, 199, 168, 0.07), rgba(124, 199, 168, 0) 70%),
-    #0B0B0B;
+    radial-gradient(62% 90% at 50% 0%, rgba(157, 176, 165, 0.08), rgba(157, 176, 165, 0) 70%),
+    #08120E;
 }
 
 .hero-intro__seam {
@@ -72,7 +75,7 @@ html.intro-play .hero-intro {
   left: 0;
   z-index: 1;
   height: 1px;
-  background: linear-gradient(90deg, rgba(226, 196, 130, 0), rgba(226, 196, 130, 0.7) 50%, rgba(226, 196, 130, 0));
+  background: linear-gradient(90deg, rgba(201, 173, 124, 0), rgba(201, 173, 124, 0.65) 50%, rgba(201, 173, 124, 0));
   transform: scaleX(0);
   transform-origin: 50% 50%;
   animation: hi-seam 1.25s var(--hi-ease) 0.42s both;
@@ -115,8 +118,8 @@ html.intro-play .hero-intro {
   width: clamp(44px, 6vw, 76px);
   height: 1px;
   margin: clamp(18px, 2.4vw, 26px) 0 clamp(16px, 2.2vw, 22px);
-  background: var(--hi-gold);
-  opacity: 0.75;
+  background: var(--hi-brass);
+  opacity: 0.7;
   transform: scaleX(0);
   transform-origin: 50% 50%;
   animation: hi-rule 0.85s var(--hi-ease) 0.7s both;
@@ -152,7 +155,7 @@ html.intro-play .hero-intro {
 
 .hero-intro__name i.is-alt {
   font-style: italic;
-  color: var(--hi-emerald);
+  color: var(--hi-sage);
   padding-right: 0.03em;
 }
 
@@ -170,7 +173,7 @@ html.intro-play .hero-intro {
   font-size: clamp(1.12rem, 2.2vw, 1.65rem);
   line-height: 1.2;
   letter-spacing: 0.004em;
-  color: rgba(241, 238, 230, 0.9);
+  color: rgba(243, 237, 224, 0.9);
   text-wrap: balance;
 }
 
@@ -183,7 +186,7 @@ html.intro-play .hero-intro {
 
 .hero-intro__tagline em {
   font-style: italic;
-  color: #9ED4BD;
+  color: var(--hi-sage);
 }
 
 .hero-intro__note {
@@ -193,7 +196,7 @@ html.intro-play .hero-intro {
   line-height: 1.6;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: rgba(241, 238, 230, 0.46);
+  color: rgba(243, 237, 224, 0.46);
   opacity: 0;
   animation: hi-fade 0.8s var(--hi-ease) 1.76s both;
 }
@@ -201,7 +204,7 @@ html.intro-play .hero-intro {
 .hero-intro__note i {
   font-style: normal;
   margin: 0 0.5em;
-  color: var(--hi-gold);
+  color: var(--hi-brass);
 }
 
 .hero-intro__meta {
@@ -218,7 +221,7 @@ html.intro-play .hero-intro {
   line-height: 1;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: rgba(241, 238, 230, 0.42);
+  color: rgba(243, 237, 224, 0.42);
   opacity: 0;
   animation: hi-fade 0.8s ease 1.02s both;
 }
@@ -236,7 +239,7 @@ html.intro-play .hero-intro {
   line-height: 1;
   letter-spacing: 0.26em;
   text-transform: uppercase;
-  color: rgba(241, 238, 230, 0.55);
+  color: rgba(243, 237, 224, 0.58);
   cursor: pointer;
   opacity: 0;
   pointer-events: auto;
@@ -261,7 +264,7 @@ html.intro-play .hero-intro {
   display: inline-block;
   margin-left: 6px;
   letter-spacing: 0;
-  color: var(--hi-gold);
+  color: var(--hi-brass);
   transition: transform 0.4s var(--hi-ease);
 }
 
@@ -282,7 +285,7 @@ html.intro-play .hero-intro {
 }
 
 .hero-intro__skip:focus-visible {
-  outline: 1px solid var(--hi-gold);
+  outline: 1px solid var(--hi-brass);
   outline-offset: 6px;
 }
 
@@ -293,14 +296,14 @@ html.intro-play .hero-intro {
   left: 0;
   z-index: 3;
   height: 1px;
-  background: rgba(241, 238, 230, 0.1);
+  background: rgba(243, 237, 224, 0.1);
 }
 
 .hero-intro__progress::after {
   content: "";
   display: block;
   height: 100%;
-  background: var(--hi-gold);
+  background: var(--hi-brass);
   transform: scaleX(0);
   transform-origin: 0 50%;
   animation: hi-progress 2.6s cubic-bezier(0.65, 0, 0.35, 1) 0.1s both;
@@ -357,7 +360,7 @@ html.intro-play .hero-intro {
 
 @keyframes hi-rule {
   from { transform: scaleX(0); opacity: 0; }
-  to { transform: scaleX(1); opacity: 0.75; }
+  to { transform: scaleX(1); opacity: 0.7; }
 }
 
 @keyframes hi-letter {
@@ -390,77 +393,103 @@ html.intro-play .hero-intro {
   to { opacity: 0; transform: translate3d(0, -12px, 0); }
 }
 
+/* ------------------------------------------- editorial palette (scoped) --- */
+
+/* Tokens apply to the Home page only: the hero foreground and the navbar
+   that sits over the hero (both live inside body.pk-hero-page). */
+body.pk-hero-page {
+  --he-ivory: #F3EDE0;
+  --he-forest: #0F2A22;
+  --he-forest-2: #1E3A30;
+  --he-sage: #9DB0A5;
+  --he-sage-light: #C9D4CC;
+  --he-brass: #C9AD7C;
+  --he-line: rgba(243, 237, 224, 0.14);
+  --he-hover: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 /* ------------------------------------------- hero foreground: typography -- */
 
 body.pk-hero-page .pk-hero__copy {
-  max-width: 660px;
+  max-width: 650px;
 }
 
 body.pk-hero-page .pk-hero__eyebrow {
   gap: 11px;
   font-size: 10px;
-  letter-spacing: 0.32em;
-  color: rgba(241, 238, 230, 0.72);
+  letter-spacing: 0.3em;
+  color: rgba(243, 237, 224, 0.72);
 }
 
 body.pk-hero-page .pk-hero__eyebrow::after {
   content: "";
   width: clamp(26px, 4vw, 58px);
   height: 1px;
-  background: linear-gradient(90deg, rgba(226, 196, 130, 0.72), rgba(226, 196, 130, 0));
+  background: linear-gradient(90deg, rgba(201, 173, 124, 0.6), rgba(201, 173, 124, 0));
 }
 
 body.pk-hero-page .pk-eye {
   width: 15px;
   height: 15px;
+  color: var(--he-sage);
 }
 
 body.pk-hero-page .pk-hero__title {
-  margin-top: clamp(16px, 2.6vh, 28px);
-  font-size: clamp(3.25rem, 8.2vw, 7.3rem);
-  line-height: 0.88;
-  letter-spacing: -0.028em;
+  margin-top: clamp(16px, 2.4vh, 26px);
+  color: var(--he-ivory);
+  font-size: clamp(3.3rem, 7.9vw, 6.9rem);
+  line-height: 0.9;
+  letter-spacing: -0.026em;
   text-transform: uppercase;
   text-wrap: balance;
 }
 
 body.pk-hero-page .pk-hero__title em {
   font-style: italic;
-  color: var(--pk-emerald);
+  color: var(--he-sage-light);
   padding-right: 0.03em;
 }
 
 body.pk-hero-page .pk-hero__tagline {
   margin-top: clamp(14px, 2vh, 22px);
-  font-size: clamp(1.18rem, 1.9vw, 1.62rem);
-  line-height: 1.2;
-  color: rgba(241, 238, 230, 0.9);
+  font-size: clamp(1.14rem, 1.75vw, 1.5rem);
+  line-height: 1.22;
+  letter-spacing: -0.006em;
+  color: rgba(243, 237, 224, 0.88);
+}
+
+body.pk-hero-page .pk-hero__tagline em {
+  font-style: italic;
+  color: var(--he-brass);
 }
 
 body.pk-hero-page .pk-hero__lede {
-  margin-top: clamp(14px, 2vh, 22px);
+  margin-top: clamp(14px, 2vh, 20px);
   max-width: 46ch;
-  font-size: clamp(14.5px, 1.1vw, 16px);
-  line-height: 1.68;
-  color: rgba(241, 238, 230, 0.72);
+  font-size: clamp(14.5px, 1.05vw, 15.5px);
+  line-height: 1.7;
+  color: rgba(243, 237, 224, 0.7);
 }
 
 body.pk-hero-page .pk-hero__actions {
-  gap: 14px 24px;
+  gap: 12px 14px;
   margin-top: clamp(22px, 3.2vh, 32px);
 }
 
-/* CTA — same palette and radius, now with a sheen sweep and arrow slide. */
+/* Primary button — deep forest, capsule, quiet sheen and arrow slide. */
 body.pk-hero-page .pk-cta {
   position: relative;
   overflow: hidden;
   min-height: 52px;
   padding: 0 28px;
-  border-color: rgba(124, 199, 168, 0.42);
-  box-shadow: 0 18px 38px -24px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(241, 238, 230, 0.1);
+  border: 1px solid rgba(157, 176, 165, 0.42);
+  border-radius: 999px;
+  background: linear-gradient(100deg, #1E3A30 0%, #18352B 55%, #0F2A22 100%);
+  color: var(--he-ivory);
+  box-shadow: 0 18px 38px -24px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(243, 237, 224, 0.1);
   isolation: isolate;
-  transition: transform 0.35s var(--pk-ease), box-shadow 0.35s var(--pk-ease),
-    border-color 0.35s var(--pk-ease);
+  transition: transform 0.35s var(--he-hover), box-shadow 0.35s var(--he-hover),
+    border-color 0.35s var(--he-hover);
 }
 
 body.pk-hero-page .pk-cta::before {
@@ -471,16 +500,16 @@ body.pk-hero-page .pk-cta::before {
   left: -60%;
   z-index: -1;
   width: 45%;
-  background: linear-gradient(100deg, rgba(241, 238, 230, 0), rgba(241, 238, 230, 0.16), rgba(241, 238, 230, 0));
+  background: linear-gradient(100deg, rgba(243, 237, 224, 0), rgba(243, 237, 224, 0.13), rgba(243, 237, 224, 0));
   transform: skewX(-18deg) translateX(0);
-  transition: transform 0.65s var(--pk-ease);
+  transition: transform 0.65s var(--he-hover);
 }
 
 body.pk-hero-page .pk-cta:hover,
 body.pk-hero-page .pk-cta:focus-visible {
   transform: translateY(-2px);
-  border-color: rgba(226, 196, 130, 0.62);
-  box-shadow: 0 24px 44px -22px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(241, 238, 230, 0.16);
+  border-color: rgba(201, 173, 124, 0.55);
+  box-shadow: 0 24px 44px -22px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(243, 237, 224, 0.16);
   filter: none;
 }
 
@@ -491,7 +520,7 @@ body.pk-hero-page .pk-cta:focus-visible::before {
 
 body.pk-hero-page .pk-cta span {
   display: inline-block;
-  transition: transform 0.35s var(--pk-ease);
+  transition: transform 0.35s var(--he-hover);
 }
 
 body.pk-hero-page .pk-cta:hover span,
@@ -499,51 +528,36 @@ body.pk-hero-page .pk-cta:focus-visible span {
   transform: translate(3px, -3px);
 }
 
-/* Secondary link — a gold rule draws over the quiet base line. */
+/* Secondary button — the same capsule system, quiet outline, no fill. */
 body.pk-hero-page .pk-link {
   position: relative;
-  padding-bottom: 6px;
-  border-bottom: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 26px;
+  border: 1px solid rgba(243, 237, 224, 0.28);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--he-ivory);
   font-size: 10px;
   letter-spacing: 0.22em;
-}
-
-body.pk-hero-page .pk-link::before,
-body.pk-hero-page .pk-link::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 1px;
-}
-
-body.pk-hero-page .pk-link::after {
-  background: rgba(241, 238, 230, 0.34);
-}
-
-body.pk-hero-page .pk-link::before {
-  z-index: 1;
-  background: var(--pk-gold-a);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  transition: transform 0.45s var(--pk-ease);
+  transition: transform 0.35s var(--he-hover), border-color 0.35s var(--he-hover),
+    background-color 0.35s var(--he-hover), color 0.35s var(--he-hover);
 }
 
 body.pk-hero-page .pk-link:hover,
 body.pk-hero-page .pk-link:focus-visible {
-  border-color: transparent;
-  color: var(--pk-ink);
-}
-
-body.pk-hero-page .pk-link:hover::before,
-body.pk-hero-page .pk-link:focus-visible::before {
-  transform: scaleX(1);
+  transform: translateY(-2px);
+  border-color: rgba(201, 173, 124, 0.5);
+  background: rgba(243, 237, 224, 0.06);
+  color: var(--he-ivory);
 }
 
 body.pk-hero-page .pk-link span {
   display: inline-block;
-  transition: transform 0.35s var(--pk-ease);
+  transition: transform 0.35s var(--he-hover);
 }
 
 body.pk-hero-page .pk-link:hover span,
@@ -557,13 +571,13 @@ body.pk-hero-page .pk-hero__trust {
   margin-top: clamp(20px, 2.8vh, 28px);
   font-size: 8.5px;
   letter-spacing: 0.26em;
-  color: rgba(241, 238, 230, 0.5);
+  color: rgba(243, 237, 224, 0.48);
 }
 
 body.pk-hero-page .pk-hero__trust li {
   gap: 0;
   padding: 0 15px;
-  border-left: 1px solid rgba(241, 238, 230, 0.16);
+  border-left: 1px solid rgba(243, 237, 224, 0.14);
 }
 
 body.pk-hero-page .pk-hero__trust li:first-child {
@@ -582,18 +596,20 @@ body.pk-hero-page .pk-hero__cards {
   max-width: 328px;
 }
 
+/* Editorial panel: a thin border, a soft forest-tinted veil and one brass
+   hairline. Low blur so the photograph stays present behind it. */
 body.pk-hero-page .pk-card {
   position: relative;
   gap: 10px;
-  padding: 21px 24px 20px;
-  border: 1px solid rgba(241, 238, 230, 0.13);
+  padding: 22px 24px 21px;
+  border: 1px solid var(--he-line);
   border-radius: 14px;
-  background: linear-gradient(160deg, rgba(22, 24, 22, 0.56), rgba(12, 12, 12, 0.38));
-  -webkit-backdrop-filter: blur(18px) saturate(1.05);
-  backdrop-filter: blur(18px) saturate(1.05);
-  box-shadow: 0 28px 60px -38px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(241, 238, 230, 0.05);
-  transition: transform 0.5s var(--pk-ease), border-color 0.45s var(--pk-ease),
-    box-shadow 0.5s var(--pk-ease);
+  background: linear-gradient(165deg, rgba(15, 42, 34, 0.58), rgba(10, 18, 16, 0.42));
+  -webkit-backdrop-filter: blur(8px) saturate(1);
+  backdrop-filter: blur(8px) saturate(1);
+  box-shadow: 0 26px 52px -38px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(243, 237, 224, 0.06);
+  transition: transform 0.5s var(--he-hover), border-color 0.45s var(--he-hover),
+    box-shadow 0.5s var(--he-hover);
 }
 
 body.pk-hero-page .pk-card::before {
@@ -601,31 +617,32 @@ body.pk-hero-page .pk-card::before {
   position: absolute;
   top: 0;
   left: 24px;
-  width: 36px;
+  width: 34px;
   height: 1px;
-  background: linear-gradient(90deg, var(--pk-gold-a), rgba(226, 196, 130, 0));
+  background: linear-gradient(90deg, rgba(201, 173, 124, 0.72), rgba(201, 173, 124, 0));
 }
 
 body.pk-hero-page .pk-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(226, 196, 130, 0.3);
-  box-shadow: 0 34px 64px -38px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(241, 238, 230, 0.08);
+  border-color: rgba(201, 173, 124, 0.32);
+  box-shadow: 0 32px 58px -38px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(243, 237, 224, 0.09);
 }
 
 body.pk-hero-page .pk-card--b {
-  margin-top: 34px;
+  margin-top: 30px;
 }
 
 body.pk-hero-page .pk-card__quote {
-  font-size: 20px;
-  line-height: 1.1;
-  letter-spacing: -0.012em;
+  font-size: 21px;
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+  color: var(--he-ivory);
 }
 
 body.pk-hero-page .pk-card__caption {
-  font-size: 11.5px;
-  line-height: 1.62;
-  color: rgba(241, 238, 230, 0.62);
+  font-size: 12px;
+  line-height: 1.65;
+  color: rgba(243, 237, 224, 0.64);
 }
 
 /* --------------------------------------------- hero foreground: strip ---- */
@@ -633,15 +650,17 @@ body.pk-hero-page .pk-card__caption {
 body.pk-hero-page .pk-hero__strip {
   gap: 12px 28px;
   padding: 13px 20px;
-  border-color: rgba(241, 238, 230, 0.13);
-  border-radius: 16px;
-  background: rgba(12, 12, 12, 0.54);
-  box-shadow: 0 24px 50px -42px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(241, 238, 230, 0.05);
+  border: 1px solid var(--he-line);
+  border-radius: 14px;
+  background: rgba(11, 24, 20, 0.56);
+  -webkit-backdrop-filter: blur(10px) saturate(1);
+  backdrop-filter: blur(10px) saturate(1);
+  box-shadow: 0 24px 50px -42px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(243, 237, 224, 0.05);
 }
 
 body.pk-hero-page .pk-hero__place {
   letter-spacing: 0.24em;
-  color: rgba(241, 238, 230, 0.5);
+  color: rgba(243, 237, 224, 0.5);
 }
 
 body.pk-hero-page .pk-hero__stats {
@@ -651,38 +670,78 @@ body.pk-hero-page .pk-hero__stats {
 body.pk-hero-page .pk-hero__stats b {
   margin-right: 2px;
   font-size: 18px;
+  color: var(--he-ivory);
 }
 
 body.pk-hero-page .pk-hero__status {
   letter-spacing: 0.22em;
-  color: rgba(241, 238, 230, 0.9);
+  color: rgba(243, 237, 224, 0.9);
 }
 
 body.pk-hero-page .pk-hero__dot {
   width: 6px;
   height: 6px;
-  box-shadow: 0 0 0 3px rgba(124, 199, 168, 0.14);
+  background: var(--he-sage);
+  box-shadow: 0 0 0 3px rgba(157, 176, 165, 0.16);
 }
 
+/* Replay Intro — a quiet outline control, no brass fill, so it sits beside
+   the forest-green primary button instead of competing with it. */
 body.pk-hero-page .pk-replay {
-  padding: 9px 17px;
-  transition: background-color 0.35s var(--pk-ease), color 0.35s var(--pk-ease),
-    border-color 0.35s var(--pk-ease), box-shadow 0.35s var(--pk-ease);
+  padding: 9px 16px;
+  border: 1px solid rgba(243, 237, 224, 0.26);
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(243, 237, 224, 0.82);
+  transition: background-color 0.35s var(--he-hover), color 0.35s var(--he-hover),
+    border-color 0.35s var(--he-hover);
+}
+
+body.pk-hero-page .pk-replay span {
+  display: inline-block;
+  transition: transform 0.4s var(--he-hover);
 }
 
 body.pk-hero-page .pk-replay:hover,
 body.pk-hero-page .pk-replay:focus-visible {
-  box-shadow: 0 10px 24px -14px rgba(226, 196, 130, 0.6);
+  background: rgba(157, 176, 165, 0.14);
+  border-color: rgba(157, 176, 165, 0.55);
+  color: var(--he-ivory);
+  box-shadow: none;
+}
+
+body.pk-hero-page .pk-replay:hover span,
+body.pk-hero-page .pk-replay:focus-visible span {
+  transform: rotate(45deg);
+}
+
+body.pk-hero-page .pk-scroll {
+  color: rgba(243, 237, 224, 0.58);
+}
+
+body.pk-hero-page .pk-scroll:hover,
+body.pk-hero-page .pk-scroll:focus-visible {
+  color: var(--he-ivory);
 }
 
 body.pk-hero-page .pk-scroll span {
   display: inline-block;
-  transition: transform 0.4s var(--pk-ease);
+  transition: transform 0.4s var(--he-hover);
 }
 
 body.pk-hero-page .pk-scroll:hover span,
 body.pk-hero-page .pk-scroll:focus-visible span {
   transform: translateY(3px);
+}
+
+body.pk-hero-page .pk-hero a:focus-visible,
+body.pk-hero-page .pk-hero button:focus-visible {
+  outline: 2px solid var(--he-ivory);
+  outline-offset: 3px;
+}
+
+body.pk-hero-page .pk-replay:focus-visible {
+  outline-color: var(--he-sage-light);
 }
 
 /* ------------------------------------------- hero foreground: entrance --- */
@@ -741,8 +800,8 @@ html.pk-armed body.pk-hero-page .pk-hero.hero-enter .pk-card {
   opacity: 1;
   translate: 0 0;
   transition: opacity 0.9s var(--pk-ease), translate 1s var(--pk-ease),
-    transform 0.5s var(--pk-ease), border-color 0.45s var(--pk-ease),
-    box-shadow 0.5s var(--pk-ease);
+    transform 0.5s var(--he-hover), border-color 0.45s var(--he-hover),
+    box-shadow 0.5s var(--he-hover);
   transition-delay: calc(520ms + var(--cd, 0) * 110ms), calc(520ms + var(--cd, 0) * 110ms), 0s, 0s, 0s;
 }
 
@@ -750,6 +809,65 @@ html.pk-armed body.pk-hero-page .pk-hero.hero-enter .pk-card:nth-child(2) { --cd
 
 html.pk-armed body.pk-hero-page .pk-hero.hero-enter .pk-card:hover {
   transform: translateY(-3px);
+}
+
+/* ---------------------------------------- navbar over the hero (Home) --- */
+
+body.pk-hero-page .site-head:not(.is-scrolled) {
+  color: var(--he-ivory);
+}
+
+body.pk-hero-page .site-head:not(.is-scrolled) .brand {
+  color: var(--he-ivory);
+}
+
+body.pk-hero-page .site-head:not(.is-scrolled) .brand:hover .brand__mark {
+  background: var(--he-ivory);
+  color: var(--he-forest);
+}
+
+body.pk-hero-page .site-head:not(.is-scrolled) .nav-links a:not(.nav-cv):not(.nav-social) {
+  color: rgba(243, 237, 224, 0.66);
+}
+
+body.pk-hero-page .site-head:not(.is-scrolled) .nav-links a:not(.nav-cv):not(.nav-social):hover,
+body.pk-hero-page .site-head:not(.is-scrolled) .nav-links a:not(.nav-cv):not(.nav-social):focus-visible {
+  color: var(--he-ivory);
+}
+
+body.pk-hero-page .site-head:not(.is-scrolled) .nav-links a[aria-current="page"] {
+  color: var(--he-ivory);
+}
+
+body.pk-hero-page .site-head:not(.is-scrolled) .nav-links a[aria-current="page"]::after {
+  background: var(--he-sage);
+}
+
+body.pk-hero-page .site-head:not(.is-scrolled) .nav-social {
+  color: rgba(243, 237, 224, 0.7);
+}
+
+body.pk-hero-page .site-head:not(.is-scrolled) .nav-social:hover {
+  color: var(--he-sage-light);
+}
+
+body.pk-hero-page .site-head:not(.is-scrolled) .nav-cv {
+  color: var(--he-ivory);
+  border-color: rgba(243, 237, 224, 0.42);
+}
+
+body.pk-hero-page .site-head:not(.is-scrolled) .nav-cv:hover {
+  background: var(--he-ivory);
+  border-color: var(--he-ivory);
+  color: var(--he-forest);
+}
+
+body.pk-hero-page .site-head:not(.is-scrolled) .nav-toggle {
+  color: var(--he-ivory);
+}
+
+body.pk-hero-page .site-head:not(.is-scrolled) .nav-indicator {
+  background: var(--he-sage);
 }
 
 /* ------------------------------------------------------------ responsive -- */
@@ -785,13 +903,18 @@ html.pk-armed body.pk-hero-page .pk-hero.hero-enter .pk-card:hover {
 
   body.pk-hero-page .pk-card {
     padding: 18px 20px;
+    border-radius: 14px;
   }
 
   body.pk-hero-page .pk-card__quote {
-    font-size: 18px;
+    font-size: 19px;
   }
 
   body.pk-hero-page .pk-cta {
+    min-height: 50px;
+  }
+
+  body.pk-hero-page .pk-link {
     min-height: 50px;
   }
 
