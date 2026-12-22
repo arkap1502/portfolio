@@ -400,7 +400,6 @@ html.intro-play .hero-intro {
 body.pk-hero-page {
   --he-ivory: #F3EDE0;
   --he-forest: #0F2A22;
-  --he-forest-2: #1E3A30;
   --he-sage: #9DB0A5;
   --he-sage-light: #C9D4CC;
   --he-brass: #C9AD7C;
@@ -410,14 +409,7 @@ body.pk-hero-page {
 
 /* ------------------------------------------- hero foreground: typography -- */
 
-body.pk-hero-page .pk-hero__copy {
-  max-width: 650px;
-}
-
 body.pk-hero-page .pk-hero__eyebrow {
-  gap: 11px;
-  font-size: 10px;
-  letter-spacing: 0.3em;
   color: rgba(243, 237, 224, 0.72);
 }
 
@@ -466,7 +458,6 @@ body.pk-hero-page .pk-hero__tagline em {
 body.pk-hero-page .pk-hero__lede {
   margin-top: clamp(14px, 2vh, 20px);
   max-width: 46ch;
-  font-size: clamp(14.5px, 1.05vw, 15.5px);
   line-height: 1.7;
   color: rgba(243, 237, 224, 0.7);
 }
@@ -481,7 +472,6 @@ body.pk-hero-page .pk-cta {
   position: relative;
   overflow: hidden;
   min-height: 52px;
-  padding: 0 28px;
   border: 1px solid rgba(157, 176, 165, 0.42);
   border-radius: 999px;
   background: linear-gradient(100deg, #1E3A30 0%, #18352B 55%, #0F2A22 100%);
@@ -541,8 +531,6 @@ body.pk-hero-page .pk-link {
   border-radius: 999px;
   background: transparent;
   color: var(--he-ivory);
-  font-size: 10px;
-  letter-spacing: 0.22em;
   transition: transform 0.35s var(--he-hover), border-color 0.35s var(--he-hover),
     background-color 0.35s var(--he-hover), color 0.35s var(--he-hover);
 }
@@ -569,8 +557,6 @@ body.pk-hero-page .pk-link:focus-visible span {
 body.pk-hero-page .pk-hero__trust {
   gap: 10px 0;
   margin-top: clamp(20px, 2.8vh, 28px);
-  font-size: 8.5px;
-  letter-spacing: 0.26em;
   color: rgba(243, 237, 224, 0.48);
 }
 
@@ -648,7 +634,6 @@ body.pk-hero-page .pk-card__caption {
 /* --------------------------------------------- hero foreground: strip ---- */
 
 body.pk-hero-page .pk-hero__strip {
-  gap: 12px 28px;
   padding: 13px 20px;
   border: 1px solid var(--he-line);
   border-radius: 14px;
@@ -659,22 +644,15 @@ body.pk-hero-page .pk-hero__strip {
 }
 
 body.pk-hero-page .pk-hero__place {
-  letter-spacing: 0.24em;
   color: rgba(243, 237, 224, 0.5);
 }
 
-body.pk-hero-page .pk-hero__stats {
-  gap: 8px 24px;
-}
-
 body.pk-hero-page .pk-hero__stats b {
-  margin-right: 2px;
   font-size: 18px;
   color: var(--he-ivory);
 }
 
 body.pk-hero-page .pk-hero__status {
-  letter-spacing: 0.22em;
   color: rgba(243, 237, 224, 0.9);
 }
 
@@ -688,7 +666,6 @@ body.pk-hero-page .pk-hero__dot {
 /* Replay Intro — a quiet outline control, no brass fill, so it sits beside
    the forest-green primary button instead of competing with it. */
 body.pk-hero-page .pk-replay {
-  padding: 9px 16px;
   border: 1px solid rgba(243, 237, 224, 0.26);
   border-radius: 999px;
   background: transparent;
@@ -903,7 +880,6 @@ body.pk-hero-page .site-head:not(.is-scrolled) .nav-indicator {
 
   body.pk-hero-page .pk-card {
     padding: 18px 20px;
-    border-radius: 14px;
   }
 
   body.pk-hero-page .pk-card__quote {
