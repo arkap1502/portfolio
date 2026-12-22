@@ -28,7 +28,6 @@
   var media = hero.querySelector('.pk-hero__media');
   var canvas = hero.querySelector('.pk-hero__particles');
   var word = hero.querySelector('.pk-hero__word');
-  var replayBtn = hero.querySelector('[data-pk-replay]');
   var playBtn = hero.querySelector('[data-pk-play]');
   var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
@@ -432,11 +431,8 @@
   }
 
   function bindEvents() {
-    if (replayBtn) {
-      replayBtn.addEventListener('click', function () {
-        restartSequence();
-      });
-    }
+    /* Replay Intro is handled by hero-editorial.js: it replays only the
+       foreground opening sequence and never resets the background. */
 
     if (playBtn) {
       playBtn.addEventListener('click', function () {
