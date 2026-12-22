@@ -1,0 +1,222 @@
+/* ==========================================================================
+   ARKA PATRA — cinematic scroll layer
+   --------------------------------------------------------------------------
+   Additive only. Every effect composes through independent CSS transform
+   properties (`translate`, `scale`) or a temporary veil, and rests at the
+   original design values. The Hero opening and the certificate card logic are
+   never targeted. The layer is switched on only when the interaction script
+   is alive; reduced motion keeps the plain page.
+   ========================================================================== */
+
+/* ----------------------------------------------------- scene containers -- */
+
+/* Only scenes that are still waiting for their entrance paint a veil, and the
+   script removes that class before the mask finishes opening. */
+html.cine-scroll-ready .cine-scene { position: relative; }
+
+html.cine-scroll-ready .cine-scene__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: block;
+  pointer-events: none;
+  background: var(--cine-scene-bg, #F2EEE6);
+  opacity: 0;
+}
+
+html.cine-scroll-ready .cine-scene.is-scene-pending > .cine-scene__veil {
+  opacity: 1;
+}
+
+/* The mask leaves a hole that grows with scroll progress: a circle for
+   portrait / certificate / journey chapters and a slanted sweep for the
+   others. Progress is one unitless number written by the scroll script. */
+html.cine-scroll-ready .cine-scene[data-cine-scene="circle"] > .cine-scene__veil {
+  -webkit-mask-image: radial-gradient(circle at 50% 44%, transparent 0 calc(var(--cine-progress, 0) * 145%), #000 calc(var(--cine-progress, 0) * 145% + 12%));
+  mask-image: radial-gradient(circle at 50% 44%, transparent 0 calc(var(--cine-progress, 0) * 145%), #000 calc(var(--cine-progress, 0) * 145% + 12%));
+}
+
+html.cine-scroll-ready .cine-scene[data-cine-scene="diag-left"] > .cine-scene__veil {
+  -webkit-mask-image: linear-gradient(102deg, transparent 0 calc(var(--cine-progress, 0) * 135%), #000 calc(var(--cine-progress, 0) * 135% + 12%));
+  mask-image: linear-gradient(102deg, transparent 0 calc(var(--cine-progress, 0) * 135%), #000 calc(var(--cine-progress, 0) * 135% + 12%));
+}
+
+html.cine-scroll-ready .cine-scene[data-cine-scene="diag-right"] > .cine-scene__veil {
+  -webkit-mask-image: linear-gradient(258deg, transparent 0 calc(var(--cine-progress, 0) * 135%), #000 calc(var(--cine-progress, 0) * 135% + 12%));
+  mask-image: linear-gradient(258deg, transparent 0 calc(var(--cine-progress, 0) * 135%), #000 calc(var(--cine-progress, 0) * 135% + 12%));
+}
+
+/* The eyebrow rule draws open with the scene mask instead of appearing at
+   full length under a covering sheet. At progress 1 it is the original rule. */
+html.cine-scroll-ready .cine-scene .cine-eyebrow__rule {
+  transform-origin: 0 50%;
+  scale: calc(0.5 + var(--cine-progress, 1) * 0.5) 1;
+}
+
+/* ------------------------------------------- horizontal storytelling ---- */
+
+/* A vertical scroll drives every horizontal move. Elements below the reading
+   band arrive from the left or right according to their lane; above it they
+   leave through the opposite side. `--cine-hx` is the lane travel in pixels
+   and `--cine-x` / `--cine-y` are the older depth offsets. Independent
+   `translate` leaves existing reveals, hover zooms, tilt and the pinned Hero
+   transform untouched. All values are zero while the element is read. */
+html.cine-scroll-ready .cine-depth {
+  translate: calc(var(--cine-x, 0px) + var(--cine-hx, 0px)) var(--cine-y, 0px);
+}
+
+html.cine-scroll-ready .cine-drift:not(.cine-depth) {
+  translate: var(--cine-hx, 0px) 0;
+}
+
+/* Kinetic heading words: each word inherits the heading's small wave value
+   and travels by its own index. At rest the wave is 0px and the words sit
+   exactly on their original baseline and line breaks. */
+html.cine-scroll-ready .cine-wordwave .ap-word {
+  translate: calc(var(--w, 0) * var(--cine-wave, 0px)) 0;
+}
+
+/* Image lens: a clip wipe from the leading edge, a small uniform scale and a
+   slight dim, all driven by the image's position on the page. At rest the
+   clip is empty, the scale is 1 and the image is at full opacity. */
+html.cine-scroll-ready img.cine-lens {
+  scale: var(--cine-s, 1);
+  clip-path: inset(0 var(--cine-clip-r, 0%) 0 var(--cine-clip-l, 0%));
+  opacity: calc(1 - var(--cine-dim, 0));
+}
+
+/* Labels widen a hair on entry and tighten on exit. The base tracking is
+   measured once from the stylesheet, so the resting state is exact. */
+html.cine-scroll-ready .cine-scroll-label {
+  letter-spacing: calc(var(--cine-ls-base, 0.28em) + var(--cine-track, 0) * 0.045em);
+}
+
+/* ---------------------------------------------------- project 3D detail --- */
+
+/* A temporary shadow lifts the project sheet while its diagonal spotlight
+   entrance runs, then leaves before the card settles. Resting surface keeps
+   its original flat border and shadow. */
+html.cine-scroll-ready .page-cinematic .cine-project__media {
+  transition: box-shadow 0.7s var(--motion-ease);
+}
+
+html.cine-scroll-ready .page-cinematic .cine-project__media.is-revealed:not(.is-settled) {
+  box-shadow: 0 30px 64px -38px rgba(9, 24, 19, 0.58);
+}
+
+/* ------------------------------------------------- certificate stage ----- */
+
+/* The stage's existing spotlight and rule grid drift against the scroll
+   position, and the cards split to alternate sides with the same value before
+   converging into their original floating fan. The click-to-front transform
+   and the card design are not changed. */
+html.cine-scroll-ready .cert-gallery__stage.is-entered .cert-card {
+  translate: var(--cine-card-hx, 0px) calc(var(--cine-stage-shift, 0) * -5px);
+}
+
+html.cine-scroll-ready .cert-gallery__stage::before {
+  translate: calc(var(--cine-stage-shift, 0) * -16px) calc(var(--cine-stage-shift, 0) * -12px);
+}
+
+html.cine-scroll-ready .cert-gallery__stage::after {
+  background-position: calc(var(--cine-stage-shift, 0) * 26px) calc(var(--cine-stage-shift, 0) * 22px);
+}
+
+@media (max-width: 1023px) {
+  html.cine-scroll-ready .cert-gallery__stage.is-entered .cert-card {
+    translate: var(--cine-card-hx, 0px) calc(var(--cine-stage-shift, 0) * -3px);
+  }
+
+  html.cine-scroll-ready .cert-gallery__stage::before {
+    translate: calc(var(--cine-stage-shift, 0) * -8px) calc(var(--cine-stage-shift, 0) * -7px);
+  }
+
+  html.cine-scroll-ready .cert-gallery__stage::after {
+    background-position: calc(var(--cine-stage-shift, 0) * 14px) calc(var(--cine-stage-shift, 0) * 12px);
+  }
+}
+
+/* --------------------------------------------------------- phones -------- */
+
+/* Phones keep the existing reveal system and its lighter image parallax. The
+   cinematic horizontal lanes stay on with a shorter travel, while the scene
+   veils, vertical depth, label tracking and 3D-styled project entrance are
+   removed so scrolling stays native and content never overlaps. */
+@media (max-width: 760px) {
+  html.cine-scroll-ready .cine-scene__veil { display: none !important; }
+  html.cine-scroll-ready .cine-wordwave .ap-word { translate: none; }
+  html.cine-scroll-ready .cine-scene .cine-eyebrow__rule { scale: none; }
+
+  html.cine-scroll-ready .cine-depth,
+  html.cine-scroll-ready .cine-drift:not(.cine-depth) {
+    translate: var(--cine-hx, 0px) 0;
+  }
+
+  html.cine-scroll-ready .cine-scroll-label { letter-spacing: var(--cine-ls-base, normal); }
+
+  html.cine-scroll-ready .page-cinematic .cine-project__media.is-revealed:not(.is-settled) {
+    box-shadow: none;
+  }
+
+  html.cine-scroll-ready .cert-gallery__stage.is-entered .cert-card {
+    translate: var(--cine-card-hx, 0px) 0;
+  }
+
+  html.cine-scroll-ready .cert-gallery__stage::before {
+    translate: calc(var(--cine-stage-shift, 0) * -6px) 0;
+  }
+
+  html.cine-scroll-ready .cert-gallery__stage::after {
+    background-position: calc(var(--cine-stage-shift, 0) * 10px) 0;
+  }
+}
+
+/* Replace the desktop perspective sheet entrance with a flat diagonal mask
+   on phones, so the 3D turn is reduced without losing the reveal style. */
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  html.motion-ready .page-cinematic .cine-project__media[data-reveal="curtain"].is-revealed,
+  html.motion-ready .page-cinematic .cine-project--reverse .cine-project__media[data-reveal="curtain"].is-revealed,
+  html.motion-ready .work-feature .cine-feature-shot[data-reveal="curtain"].is-revealed {
+    --reveal-duration: 0.95s;
+    animation-name: cine-mobile-mask;
+  }
+}
+
+@keyframes cine-mobile-mask {
+  0% {
+    opacity: 0.45;
+    transform: translate3d(0, 14px, 0);
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+/* ---------------------------------------------------- reduced motion ----- */
+
+/* The script stands down when reduced motion is requested; these rules keep
+   the layer inert even if a browser toggles the preference mid-visit. */
+@media (prefers-reduced-motion: reduce) {
+  html.cine-scroll-ready .cine-scene__veil { display: none !important; }
+  html.cine-scroll-ready .cine-depth,
+  html.cine-scroll-ready .cine-drift:not(.cine-depth) { translate: none !important; }
+  html.cine-scroll-ready .cine-wordwave .ap-word { translate: none !important; }
+  html.cine-scroll-ready img.cine-lens {
+    scale: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+  html.cine-scroll-ready .cine-scroll-label { letter-spacing: var(--cine-ls-base, normal) !important; }
+  html.cine-scroll-ready .cine-scene .cine-eyebrow__rule { scale: none !important; }
+  html.cine-scroll-ready .page-cinematic .cine-project__media,
+  html.cine-scroll-ready .page-cinematic .cine-project__media.is-revealed:not(.is-settled) {
+    box-shadow: none !important;
+    transition: none !important;
+  }
+  html.cine-scroll-ready .cert-gallery__stage.is-entered .cert-card { translate: none !important; }
+  html.cine-scroll-ready .cert-gallery__stage::before { translate: none !important; }
+  html.cine-scroll-ready .cert-gallery__stage::after { background-position: 0 0 !important; }
+}
